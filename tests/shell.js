@@ -6,7 +6,7 @@ import { boot } from '../engine/boot.js';
 import { clocks, onFrame, onPause } from '../engine/clocks.js';
 import { on } from '../engine/input.js';
 
-const g = boot({ place: 'ayodhya-roof', time: 10 });
+const g = await boot({ place: 'ayodhya-roof', time: 10 });
 document.getElementById('dbg').classList.add('on');
 const log = document.createElement('div');
 log.id = 'note';

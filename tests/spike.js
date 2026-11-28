@@ -18,7 +18,7 @@ import { useHeights, setLift } from '../engine/height.js';
 
 const CASE = new URLSearchParams(location.search).get('case') || location.hash.slice(1) || 'freeze';
 const PLACE = { freeze: 'lanka-throne', height: 'tamasa', mouth: 'lanka-throne', 'frozen-render': 'tamasa', memory: 'tamasa' }[CASE] || 'lanka-throne';
-const g = boot({ place: PLACE, time: CASE === 'freeze' ? 20 : 8 });
+const g = await boot({ place: PLACE, time: CASE === 'freeze' ? 20 : 8 });
 const { w, frontStage } = g;
 const result = (window.__spike = { case: CASE, done: false, pass: null, notes: [] });
 const note = (s) => { result.notes.push(s); hud.textContent = `Spike: ${CASE}\n` + result.notes.join('\n'); };

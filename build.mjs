@@ -24,7 +24,7 @@ const alias = {
   'bhava-js/world': join(bhava, 'bhava-world.js'),
   'bhava-js/ravana': join(bhava, 'addons/bhava-ravana.js'),
 };
-const base = { bundle: true, minify: true, format: 'iife', logLevel: 'warning', target: 'es2020', legalComments: 'none', alias, nodePaths: [join(root, 'node_modules')] };
+const base = { bundle: true, minify: true, format: 'esm', logLevel: 'warning', target: 'es2022', legalComments: 'none', alias, nodePaths: [join(root, 'node_modules')] };
 const worker = (await build({ ...base, entryPoints: [join(bhava, 'world/bake-worker.js')], write: false })).outputFiles[0].text;
 
 let rev = 'local';

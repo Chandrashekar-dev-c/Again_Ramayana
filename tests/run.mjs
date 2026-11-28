@@ -100,7 +100,8 @@ TESTS['shell:input'] = async () => {
   const during = await p.evaluate(() => document.querySelector('#note').textContent);
   const card = await p.evaluate(() => document.getElementById('rotate').classList.contains('on'));
   await p.setViewportSize({ width: 960, height: 540 });
-  await p.evaluate(() => window.__step(60));
+  await p.waitForTimeout(400); // Bhava repaints after a resize on its own 200 ms real-time delay
+  await p.evaluate(() => window.__step(120));
   const story = (t) => Number((t.match(/story ([\d.]+)/) || [])[1]);
   lines.push(`rotate card ${card}, story clock ${story(before)} s then ${story(during)} s upright`);
   if (!card || Math.abs(story(during) - story(before)) > 0.05) lines.push(fail('shell: upright phone did not pause the story clock'));
@@ -108,6 +109,20 @@ TESTS['shell:input'] = async () => {
   if (errors.length) lines.push(fail('shell: page errors: ' + errors.slice(0, 3).join(' | ')));
   await p.close();
   return lines;
+};
+TESTS['layout:late-frame'] = async () => {
+  // Regression for the blank screen in the Stage 0 preview: the page opens before its frame has a size (as inside
+  // the preview viewer), then gets one. The World must wait and then fill the frame.
+  const p = await ctx.newPage();
+  await p.setViewportSize({ width: 300, height: 1 });
+  await p.goto(url('spike', 'case=height'));
+  await p.waitForTimeout(300);
+  await p.setViewportSize({ width: 960, height: 540 });
+  await p.waitForFunction(() => typeof window.__step === 'function');
+  await p.evaluate(() => window.__step(30));
+  const r = await p.evaluate(() => { const g = document.getElementById('game'), c = document.querySelector('#world canvas'); return { g: g.clientHeight, c: c ? c.clientHeight : 0 }; });
+  await p.close();
+  return [Math.abs(r.g - r.c) <= 1 ? `world canvas ${r.c} px high fills the ${r.g} px frame` : fail(`layout: world canvas ${r.c} px high in a ${r.g} px frame`)];
 };
 TESTS['speed:spike-freeze'] = async () => {
   // frame cost with a painted place, Ravana walking and Narada live; desktop headless, so only a guard rail
