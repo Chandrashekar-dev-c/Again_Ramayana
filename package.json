@@ -1,0 +1,32 @@
+{
+  "name": "again-ramayana",
+  "version": "0.0.1",
+  "description": "Again Ramayana, a Bhava.js game",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node tools/check.mjs && node build.mjs && node tests/run.mjs",
+    "snap": "node build.mjs && node tests/run.mjs --update"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chandrashekar-dev-c/again_ramayana.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/Chandrashekar-dev-c/again_ramayana/issues"
+  },
+  "homepage": "https://github.com/Chandrashekar-dev-c/again_ramayana#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "perfect-freehand": "^1.2.3",
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.63.0",
+    "pngjs": "^7.0.0",
+    "roughjs": "^4.6.6",
+    "simplex-noise": "^4.0.3"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,141 @@
+// The painted places of the cold open and Level 1.
+import { definePlace, definePalette } from 'bhava-js/world';
+
+definePalette('lanka', {
+  wall: '#d9b878', wallDark: '#a8783a', trim: '#8a2a1e', gold: '#e8b23a', floor: '#b8925a', floorLine: '#7a5a34',
+  stone: '#d8c08a', wood: '#4a2a1a', cloth: '#8a1f22', cloth2: '#c8742f', ceiling: '#3a1e14',
+  hillFar: '#a88aa0', hillMid: '#8a6a7a', meadow: '#9a7a5a', ground: '#a8865a', grass: '#8a7a4a', sand: '#d8b880',
+  rock: '#8a7466', dirt: '#9a7a52', water: '#4a6a8a',
+}, 'palace');
+
+// Shot 1: the void around Mahati. A quiet twilight with stars and cloud floor.
+definePlace('mahati-void', {
+  kind: 'outdoor', realm: 'celestial', palette: 'heaven', length: 1,
+  sky: { clouds: 0.25, stars: 1 },
+  background: [
+    { type: 'cloudbank', color: '#cdbbd8', height: 150, parallax: 0.2 },
+    { type: 'cloudbank', color: '#e8d8e8', height: 80, parallax: 0.4 },
+  ],
+  terrain: { points: [[0, 0], [0.5, 6], [1, 0]], surfaces: [[0, 1, 'cloud']] },
+  life: [{ type: 'sparkles', count: 30 }],
+  items: [],
+});
+
+// Shot 3: the hermitage on the Tamasa river at dawn.
+definePlace('tamasa', {
+  kind: 'outdoor', palette: 'ashram', length: 1,
+  sky: { clouds: 0.45 },
+  background: [
+    { type: 'hills', color: '#9fb0b0', height: 190, parallax: 0.1 },
+    { type: 'hills', color: '#8aa094', height: 120, parallax: 0.22 },
+  ],
+  water: { x0: 0.56, x1: 1, level: 0, color: '#6a9aa8' },
+  terrain: { points: [[0, 0], [0.45, 2], [0.55, -14], [0.6, -26], [1, -26]], surfaces: [[0, 0.56, 'grass'], [0.53, 0.6, 'sand']] },
+  life: [{ type: 'birds', count: 5 }, { type: 'butterflies', count: 4, x0: 0.05, x1: 0.5 }],
+  items: [
+    { type: 'tree', x: 0.05, h: 400 },
+    { type: 'hut', x: 0.2, w: 170 },
+    { type: 'palm', x: 0.31, h: 330, lean: 0.06 },
+    { type: 'bush', x: 0.4 },
+    { type: 'flowers', x: 0.45 },
+    { type: 'reeds', x: 0.55 },
+    { type: 'lotus', x: 0.72 },
+    { type: 'reeds', x: 0.93 },
+    { type: 'tree', x: 0.98, h: 360 },
+  ],
+});
+
+// Shot 5: Lanka on the war's last day, dusk. The palace stair climbs to the right.
+definePlace('lanka-dusk', {
+  kind: 'outdoor', palette: 'lanka', length: 1,
+  sky: { clouds: 0.7 },
+  background: [
+    { type: 'temples', color: '#5a3a3a', height: 300, parallax: 0.08 },
+    { type: 'hills', color: '#4a3434', height: 200, parallax: 0.16 },
+    { type: 'hills', color: '#3a2a2a', height: 120, parallax: 0.26 },
+  ],
+  terrain: {
+    points: [[0, 120], [0.14, 120], [0.17, 0], [0.42, 0], [0.46, 14], [0.5, 30], [0.54, 46], [0.58, 62], [0.62, 78], [0.66, 94], [0.7, 110], [1, 110]],
+    surfaces: [[0, 0.16, 'rock'], [0.16, 1, 'rock']],
+  },
+  items: [
+    { type: 'pillar', x: 0.03 },
+    { type: 'pillar', x: 0.13 },
+    { type: 'flag', x: 0.3, h: 200, color: '#8a1f22' },
+    { type: 'fire', x: 0.09, s: 0.5 },
+    { type: 'wall', x0: 0.7, x1: 1, top: 120, ceiling: false },
+    { type: 'arch', x: 0.86, w: 150, h: 230 },
+    { type: 'pillar', x: 0.74 },
+    { type: 'pillar', x: 0.98 },
+    { type: 'lamp', x: 0.78, h: 110 },
+  ],
+});
+
+// The slip and Level 1: Ravana's throne room at night. Empty seats for his sons and brothers.
+definePlace('lanka-throne', {
+  kind: 'indoor', palette: 'lanka', length: 1,
+  items: [
+    { type: 'wall', top: 64 },
+    { type: 'window', x: 0.1 },
+    { type: 'arch', x: 0.5, w: 170, h: 280 },
+    { type: 'window', x: 0.9 },
+    { type: 'floor' },
+    { type: 'banner', x: 0.3 },
+    { type: 'banner', x: 0.7 },
+    { type: 'throne', x: 0.19, s: 0.62 },
+    { type: 'throne', x: 0.3, s: 0.6 },
+    { type: 'throne', x: 0.41, s: 0.58 },
+    { type: 'throne', x: 0.6, s: 0.58 },
+    { type: 'throne', x: 0.12, s: 0.98 },
+    { type: 'lamp', x: 0.25 },
+    { type: 'lamp', x: 0.55 },
+    { type: 'fire', x: 0.92, s: 0.7 },
+    { type: 'pillar', x: 0.02, front: true },
+    { type: 'pillar', x: 0.98, front: true },
+    { type: 'curtain', side: 'left' },
+    { type: 'curtain', side: 'right' },
+  ],
+});
+
+// The ending: a rooftop in Ayodhya at dawn. The roof runs to its edge at 0.3, then the city falls away below:
+// houses, banners, the Sarayu and, on the far right, the palace.
+definePalette('ayodhya', {
+  wall: '#ecd2a4', wallDark: '#c79a62', trim: '#b5562e', gold: '#e8b23a', floor: '#c8875a', floorLine: '#8a5434',
+  stone: '#e8d2a8', wood: '#6b4a33', cloth: '#d8742f', cloth2: '#f2c14e', ceiling: '#7a4a2e',
+  hillFar: '#d8c0b0', hillMid: '#c2a898', meadow: '#c2b27a', ground: '#c98a5a', grass: '#9aa55a', sand: '#c98a5a',
+  rock: '#b08a6a', dirt: '#b39b6a', water: '#6a9ab8',
+}, 'palace');
+definePlace('ayodhya-roof', {
+  kind: 'outdoor', palette: 'ayodhya', length: 2.4,
+  sky: { clouds: 0.35 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 170, parallax: 0.06 },
+    { type: 'temples', color: '#f0d8b4', height: 300, parallax: 0.12 },
+    { type: 'palaces', color: '#e6c8a0', height: 220, parallax: 0.22 },
+    { type: 'palaces', color: '#d8b088', height: 160, parallax: 0.34 },
+  ],
+  water: { x0: 0.5, x1: 0.68, level: -150, color: '#6a9ab8' },
+  terrain: {
+    points: [[0, 150], [0.3, 150], [0.305, -120], [0.5, -130], [0.52, -150], [0.68, -150], [0.7, -110], [1, -110]],
+    surfaces: [[0, 0.305, 'sand'], [0.305, 1, 'dirt']],
+  },
+  life: [{ type: 'birds', count: 7 }],
+  items: [
+    { type: 'flag', x: 0.02, h: 170, color: '#d8742f' },
+    { type: 'bush', x: 0.06 },
+    { type: 'lamp', x: 0.14, h: 90 },
+    { type: 'flowers', x: 0.22 },
+    { type: 'bush', x: 0.28 },
+    { type: 'wall', x0: 0.33, x1: 0.4, top: 200, ceiling: false },
+    { type: 'flag', x: 0.37, h: 240, color: '#f2c14e' },
+    { type: 'wall', x0: 0.42, x1: 0.48, top: 160, ceiling: false },
+    { type: 'palm', x: 0.49, h: 300 },
+    { type: 'reeds', x: 0.53 }, { type: 'boat', x: 0.63 }, { type: 'reeds', x: 0.67 },
+    { type: 'tree', x: 0.71, h: 320 },
+    { type: 'wall', x0: 0.74, x1: 1, top: 300, ceiling: false },
+    { type: 'arch', x: 0.82, w: 170, h: 250 },
+    { type: 'arch', x: 0.93, w: 150, h: 220 },
+    { type: 'pillar', x: 0.76 }, { type: 'pillar', x: 0.88 }, { type: 'pillar', x: 0.99 },
+    { type: 'flag', x: 0.78, h: 360, color: '#d8742f' }, { type: 'flag', x: 0.9, h: 380, color: '#f2c14e' },
+  ],
+});
