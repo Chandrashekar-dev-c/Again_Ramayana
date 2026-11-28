@@ -16,7 +16,7 @@ import { nextTap } from '../engine/input.js';
 import { debugLine } from '../engine/debug.js';
 import { useHeights, setLift } from '../engine/height.js';
 
-const CASE = new URLSearchParams(location.search).get('case') || 'freeze';
+const CASE = new URLSearchParams(location.search).get('case') || location.hash.slice(1) || 'freeze';
 const PLACE = { freeze: 'lanka-throne', height: 'tamasa', mouth: 'lanka-throne', 'frozen-render': 'tamasa', memory: 'tamasa' }[CASE] || 'lanka-throne';
 const g = boot({ place: PLACE, time: CASE === 'freeze' ? 20 : 8 });
 const { w, frontStage } = g;

@@ -53,7 +53,7 @@ for (const p of PAGES) {
 // The preview hub: one page per branch that lists every page and case, so a phone can open any of them.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const rows = PAGES.map((p) => `<li><a href="${p.id}.html">${esc(p.title)}</a><span>${esc(p.note)}</span>${
-  p.cases ? `<div class="cases">${p.cases.map((c) => `<a href="${p.id}.html?case=${c}">${c}</a>`).join('')}</div>` : ''}</li>`).join('');
+  p.cases ? `<div class="cases">${p.cases.map((c) => `<a href="${p.id}.html#${c}">${c}</a>`).join('')}</div>` : ''}</li>`).join('');
 writeFileSync(join(dist, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Again Ramayana previews</title><style>body{font:16px/1.4 system-ui,sans-serif;background:#f3e8d2;color:#2a1d17;margin:0;padding:20px;max-width:720px}
 h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px;color:#6b5848}ul{list-style:none;padding:0;margin:0}li{background:#fbf3e2;border:1px solid #d9c7a8;border-radius:10px;padding:12px 14px;margin:0 0 10px}
