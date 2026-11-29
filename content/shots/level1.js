@@ -132,7 +132,7 @@ const L1 = {
 
 /* ---------- L2: the nine heads and the floor ---------- */
 const TILES = 7, tileX = (i) => G.world.X(0.3 + (i - 1) * 0.075);
-const HEADS = [{ id: 'L2.1', name: 'Strategist', head: 2 }, { id: 'L2.2', name: 'Poet', head: 5 }, { id: 'L2.3', name: 'Hungry one', head: 6 }, { id: 'L2.4', name: 'Self-narrator', head: 3, loud: true }];
+/* uses L2.1 L2.2 L2.3 L2.4 */ const HEADS = [{ id: 'L2.1', name: 'Strategist', head: 2 }, { id: 'L2.2', name: 'Poet', head: 5 }, { id: 'L2.3', name: 'Hungry one', head: 6 }, { id: 'L2.4', name: 'Self-narrator', head: 3, loud: true }];
 const CREAKY = [3]; // third tile from the throne: the Strategist's hint
 function floor() {
   const g = svgEl('g', { class: 'tiles' }, G.under);

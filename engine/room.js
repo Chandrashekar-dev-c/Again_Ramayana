@@ -12,6 +12,7 @@
 //     intro(R)   the opening beat (the cart breaks loose)
 //     tick(R, dt) the problem moving while the world runs (call R.fail() when it wins)
 //     thaw(R)    read what was lent (thing.lent) after it played; return 'solved' | 'fail' | null
+//     tear: { line, map }  what the tear shows when the room fails (engine/tear.js)
 //     take(R) / give(R, s)  the room's own state for rewind snapshots }
 import * as Bhava from 'bhava-js';
 import { G, gsap, wait, A_, guard, each, svgEl, div, onClear, Abort } from './game.js';
@@ -27,11 +28,12 @@ import { cue } from './audio.js';
 import { carryVeena } from './scene.js';
 import { P, habit, favourite, addFragment, loadProfile } from './profile.js';
 import { deck } from './deck.js';
+import { tear } from './tear.js';
 
 export class Room {
   constructor(def) {
     this.def = def; this.things = []; this.state = {}; this.frozen = null; this.done = false; this.fails = 0; this.breaths = 0;
-    this.ground = new Ground(def.ground);
+    this.ground = new Ground(typeof def.ground === 'function' ? def.ground() : def.ground); // a function when it needs stage units
   }
   thing(spec) { const t = new Thing(spec); this.things.push(t); return t; }
   /** stage units from a tap (fractions of the frame), through the camera */
@@ -64,11 +66,14 @@ export class Room {
     this.rewinder = new Rewinder(() => ({ room: d.take ? d.take(this) : null, m: this.moments.snapshot() }), (s) => this.restore(s));
     // walk in from the left
     await A_(n.walkTo((d.start?.walk ?? 0.12) * G.W, { speed: 140 }));
+    // the room can be solved from here on (even during the intro), so the promise exists before anything plays
+    const solved = new Promise((res, rej) => { this.solved = res; this.abort = rej; each(() => { if (run !== G.run) rej(new Abort()); }); });
+    solved.catch(() => {});
     await this.inkBlot();
     if (d.intro) await d.intro(this);
     this.bindInput();
     if (d.tick) each((dt) => { if (!clocks.frozen && !this.busy && !this.done) d.tick(this, dt); });
-    await new Promise((res, rej) => { this.solved = res; this.abort = rej; each(() => { if (run !== G.run) rej(new Abort()); }); });
+    await solved;
     guard(run);
     await this.cleared();
   }
@@ -170,6 +175,7 @@ export class Room {
     if (this.frozen) this.frozen.thaw('fail');
     try {
       if (this.def.failBeat) await this.def.failBeat(this);
+      if (this.def.tear) await tear(this.def.tear); // TR*: the wrong Ramayana, for a moment
       await this.rewinder.fail();
     } finally { this.failing = false; this.busy = false; }
   }

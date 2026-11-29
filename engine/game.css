@@ -292,3 +292,60 @@ html[data-quality=low] .room-string .str{filter:none}
 .lab-panel b{font-family:Kalam;color:#f2c14e}
 .lab-panel select,.lab-panel button{font:inherit;background:#3a2a20;color:#fbf3e2;border:1px solid #8a6a4a;border-radius:6px;padding:.1em .4em}
 .lab-note{position:absolute;left:50%;top:40%;transform:translateX(-50%);z-index:45;background:#1b1410;color:#fbf3e2;padding:.5em 1em;border-radius:10px;font:600 clamp(11px,1.6cqw,18px) Kalam}
+/* the cast sheet (P2) */
+.sheet-labels { position: absolute; inset: auto 0 4% 0; height: 12%; pointer-events: none; }
+.sheet-label { position: absolute; transform: translateX(-50%); text-align: center; color: #2a1d17; font: 600 clamp(10px, 1.6vw, 16px)/1.2 system-ui; }
+.sheet-label small { display: block; font-weight: 400; opacity: .75; }
+.sheet-label.waiting small { color: #a0522d; } .sheet-label.approved small { color: #3f6f3a; }
+.sheet-labels{z-index:44}
+/* tears (TR*): the wrong Ramayana on the right of a torn frame */
+.tear{position:absolute;inset:0;z-index:40;pointer-events:none}
+.tear-right{position:absolute;left:50%;right:0;top:0;bottom:0;background:#3a2448;display:flex;align-items:center;justify-content:center}
+.tear-edge{position:absolute;left:calc(50% - 1.5%);width:3%;top:0;height:100%}
+.tear-edge path{fill:none;stroke:#fbf3e2;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.warmap{width:82%;max-height:80%}
+.warmap .paper{fill:#e8d6a0;stroke:#6b4a33;stroke-width:.8}
+.warmap .grid{stroke:#a08a5a;stroke-width:.3;fill:none}
+.warmap .lane{stroke:#6b4a33;stroke-width:1.2;fill:none;stroke-dasharray:2 1.5}
+.warmap .stall,.warmap .sq{fill:none;stroke:#6b4a33;stroke-width:.8}
+.warmap .piece{fill:#7a1f22;stroke:#2a1d17;stroke-width:.5}
+.warmap .flame{fill:#e8b23a;stroke:#2a1d17;stroke-width:.5}
+.warmap .g{fill:#5a3a7a}
+.warmap .flag{fill:#7a1f22;stroke:#2a1d17;stroke-width:.6}
+.play-cart .run{animation:tear-cart 1.8s ease-in forwards;offset-path:path('M10,70 L80,30')}
+@keyframes tear-cart{from{offset-distance:0%}to{offset-distance:92%}}
+.play-awning .sq{animation:tear-shade .5s forwards}.play-awning .b{animation-delay:.7s}.play-awning .c{animation-delay:1.4s}
+@keyframes tear-shade{to{fill:#b5562e}}
+.play-guests .g{animation:tear-scatter 1.4s .3s ease-out forwards}.play-guests .g2{--dx:-30px;--dy:20px}.play-guests .g3{--dx:-40px;--dy:-18px}
+@keyframes tear-scatter{to{transform:translate(var(--dx,-26px),var(--dy,8px))}}
+.play-flags .flag{transform:scaleY(0);transform-origin:bottom;transform-box:fill-box;animation:tear-flag .4s forwards}.play-flags .f2{animation-delay:.6s}
+@keyframes tear-flag{to{transform:scaleY(1)}}
+/* hubs: people with something to say glow; the torn card flickers at the far end */
+.hub-glow{fill:#f2c14e;stroke:#fbf3e2;stroke-width:2;pointer-events:none}
+.hub-card{position:absolute;right:4%;top:14%;width:6%;aspect-ratio:2/3;border-radius:6px;background:linear-gradient(135deg,#f2c14e,#d9662a);box-shadow:0 0 18px #f2c14e;clip-path:polygon(0 0,100% 0,100% 82%,80% 90%,62% 84%,40% 96%,18% 88%,0 100%);pointer-events:none}
+/* Chapter 2A: the rewrite's purple ink, the war table, the purple tear, the restored leaf, the insert, the lamp, the deck */
+.purple-ink{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at 20% 70%,rgba(110,60,170,.55),transparent 55%),radial-gradient(ellipse at 60% 75%,rgba(110,60,170,.45),transparent 50%),radial-gradient(ellipse at 85% 65%,rgba(90,40,140,.4),transparent 45%);mix-blend-mode:multiply}
+.war-table{position:absolute;left:8%;right:30%;bottom:4%;height:22%;z-index:7;pointer-events:none;display:flex}
+.war-table i{flex:1;background:#e8d6a0 repeating-linear-gradient(90deg,transparent 0 18%,rgba(107,74,51,.35) 18% 18.6%);border:2px solid #6b4a33}
+.war-table .l{clip-path:polygon(0 0,100% 0,96% 30%,100% 55%,95% 80%,100% 100%,0 100%)}
+.war-table .r{clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,5% 80%,0 55%,4% 30%)}
+.purple-tear{position:absolute;left:22%;top:20%;width:7%;height:58%;z-index:7;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#e2d6f2 0,#7a4ab0 45%,rgba(58,36,72,0) 70%);transform-origin:center}
+.purple-tear.at-window{left:72%;top:22%}
+.restored-leaf{position:absolute;left:4%;right:4%;top:30%;height:40%;z-index:8;pointer-events:none}
+.restored-leaf svg{width:100%;height:100%}
+.restored-leaf .lf{fill:#e8d6a0;stroke:#6b4a33;stroke-width:.4}
+.restored-leaf .ink{fill:none;stroke:#2a1d17;stroke-width:.6}
+.restored-leaf .tip{fill:#2a1d17}
+.restored-insert{position:absolute;inset:0;z-index:8;background:#f2e2c4;pointer-events:none}
+.restored-insert svg{width:100%;height:100%}
+.restored-insert .fi{fill:#c98d62;stroke:#2a1d17;stroke-width:.5}
+.restored-insert .ha{fill:#5a7aa8;stroke:#2a1d17;stroke-width:.5}
+.lamp-lean{position:absolute;left:61.1%;top:51%;width:1.4%;height:4%;z-index:7;pointer-events:none;border-radius:50% 50% 40% 40%;background:#f2a03a;box-shadow:0 0 22px #f2c14e;transform-origin:bottom}
+.deck-fan{position:absolute;left:50%;top:44%;width:0;height:0;z-index:30}
+.deck-fan i{position:absolute;width:9vw;max-width:110px;aspect-ratio:2/3;left:-4.5vw;top:-12vw;border-radius:8px;border:2px solid #2a1d17;background:#7a1f22 repeating-linear-gradient(45deg,transparent 0 8px,rgba(242,193,78,.25) 8px 10px);transform-origin:50% 160%}
+.deck-fan i:nth-child(1){transform:rotate(-30deg)}.deck-fan i:nth-child(2){transform:rotate(-15deg)}.deck-fan i:nth-child(3){transform:rotate(0)}.deck-fan i:nth-child(4){transform:rotate(15deg)}.deck-fan i:nth-child(5){transform:rotate(30deg)}.deck-fan i:nth-child(6){transform:rotate(45deg)}
+.deck-fan i.glow{background:linear-gradient(135deg,#f2c14e,#d9662a);box-shadow:0 0 26px #f2c14e;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10%;clip-path:polygon(0 0,100% 0,100% 88%,78% 96%,56% 90%,34% 100%,14% 92%,0 98%);pointer-events:auto;cursor:pointer}
+.deck-fan i.glow b{font:600 clamp(9px,1.2vw,15px) Kalam,system-ui;color:#2a1d17;text-align:center}
+.deck-text{position:absolute;left:0;right:0;bottom:8%;z-index:31;display:flex;justify-content:center;gap:2.5em;color:#fbf3e2;font:500 clamp(10px,1.4vw,16px) system-ui;pointer-events:none}
+.deck-bg{position:absolute;inset:0;z-index:29;background:radial-gradient(ellipse at 50% 45%,#3a2a20,#120c08 70%)}
+.deck-text{font-family:Kalam,cursive}

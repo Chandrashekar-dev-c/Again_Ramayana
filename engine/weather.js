@@ -53,9 +53,8 @@ export function wind(room, { x, y = 160, dir = 1 } = {}) {
   const t = room.thing({ id: 'wind', name: 'the wind', x, y, w: 160, h: 90, sky: true, dir, moments: [{ tag: 'force' }] });
   let k = 0;
   const stop = each((dt) => {
-    if (clocks.frozen) return;
     const on = t.moments.some((m) => m.tag === 'force');
-    k = (k + dt * (on ? 220 : 0)) % 200;
+    if (!clocks.frozen) k = (k + dt * (on ? 220 : 0)) % 200;
     g.setAttribute('transform', `translate(${t.cx - 80 + dir * (k - 100)},${t.cy - 30})`);
     g.style.opacity = on ? 0.8 : 0.15;
     lines.forEach((l, i) => l.setAttribute('opacity', clamp(1 - Math.abs(k - 100) / 100 + i * 0.05, 0, 1)));

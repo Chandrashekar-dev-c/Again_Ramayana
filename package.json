@@ -7,6 +7,7 @@
     "check": "node tools/check.mjs",
     "test": "node tools/check.mjs && node build.mjs && node tests/run.mjs",
     "snap": "node build.mjs && node tests/run.mjs --update",
+    "bake": "node tools/bake.mjs",
     "soak": "node build.mjs && SOAK_MIN=60 node tests/run.mjs soak"
   },
   "repository": {
