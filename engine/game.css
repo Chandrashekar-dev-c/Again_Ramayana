@@ -359,3 +359,23 @@ html[data-quality=low] .room-string .str{filter:none}
 .yuga-dial .bead{fill:#ffd36a;stroke:#2a1d17;stroke-width:2}
 @keyframes yd-flick{50%{opacity:.2}}
 .jump-star{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:26;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,#ffe39a 30%,rgba(255,211,106,0) 70%)}
+/* Chapter 2B props */
+.ph-voice{font:italic 700 22px Kalam,cursive;fill:#b48ae0;stroke:#2a1d17;stroke-width:.6;paint-order:stroke}
+.ph-sound{font:700 26px Kalam,cursive;fill:#f6ead0;stroke:#2a1d17;stroke-width:1;paint-order:stroke}
+.ph-sound.big{font-size:44px;fill:#ffd36a}
+.ph-mist{pointer-events:none}
+.warmap .dark{stroke:#2a1d17}
+.warmap .static{fill:url(#none);opacity:0}
+.play-path .walker{offset-path:path('M10,50 H60 q10,-4 26,-22');animation:tear-cart 1.8s ease-in forwards}
+.play-path .static{fill:#8a8a8a;animation:tear-static .2s 1.8s steps(2) 6 forwards}
+@keyframes tear-static{0%{opacity:.9}50%{opacity:.2}100%{opacity:.8}}
+.play-fork .g{offset-path:path('M50,40 L90,64');animation:tear-cart 1.8s ease-in forwards}.play-fork .g2{animation-delay:.2s}.play-fork .g3{animation-delay:.4s}
+.play-ferry .drift{offset-path:path('M30,52 Q60,56 96,40');animation:tear-cart 2s ease-in forwards}
+.play-camp .g{animation:tear-scatter 1.2s .8s ease-out forwards;--dx:-30px;--dy:4px}.play-camp .g2{--dx:-36px;--dy:-6px}
+/* Chapter 2B shots */
+.found-footage{filter:saturate(.35) sepia(.25) hue-rotate(40deg) brightness(.8)}
+.br-dust{position:absolute;inset:40% 0 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(170,150,120,.55));opacity:0}
+.br-light{fill:#fff2c8;stroke:#ffd36a;stroke-width:2;filter:drop-shadow(0 0 6px #ffd36a)}
+.next-card{position:absolute;left:50%;top:46%;width:18vw;max-width:220px;aspect-ratio:2/3;transform:translate(-50%,-50%);z-index:30;border-radius:10px;border:3px solid #f2c14e;background:#7a1f22 repeating-linear-gradient(45deg,transparent 0 8px,rgba(242,193,78,.25) 8px 10px);box-shadow:0 0 30px rgba(255,211,106,.7);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10%}
+.next-card b{font:700 clamp(14px,2.4cqw,28px) Kalam,cursive;color:#f6ead0}
+.next-card .heads{position:absolute;top:16%;width:60%;height:34%;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 40%,#3a2448 0 30%,transparent 31%),radial-gradient(circle at 22% 55%,#3a2448 0 18%,transparent 19%),radial-gradient(circle at 78% 55%,#3a2448 0 18%,transparent 19%);opacity:.3}

@@ -113,3 +113,45 @@ person('fireborn', 'sage', { name: 'The one from the fire', palette: { skin: '#f
 for (const id of ['narada', 'valmiki', 'ravana', 'watchman']) APPROVAL[id] = id === 'narada' ? 'approved' : 'stand-in';
 CHARACTERS_BY_CHAPTER.slice = [{ id: 'narada', base: 'hero', name: 'Narada' }, { id: 'valmiki', base: 'elder', name: 'Valmiki' }, { id: 'ravana', base: 'hero', name: 'Ravana' }, { id: 'watchman', base: 'stout', name: 'Watchman' }];
 export const ANIMALS_ON_SHEET = ['deer', 'horse', 'elephant', 'jatayu', 'crow', 'parrot'];
+
+/* ───────────── Chapter 2B: the boyhood ───────────── */
+// Vishvamitra, Rama, Lakshmana and Tataka are Bhava's own cast. Rama and Lakshmana are always gold (never controlled).
+const C2B = { chapter: '2B' };
+person('vasishtha', 'sage', {
+  name: 'Vasishtha', palette: { skin: '#c98d62', skinShade: '#a8724e', hair: '#e8e4dc', lower: '#f2e6c8', upper: '#f2e6c8', drape: '#e8b23a' },
+  parts: { headwear: 'jata', facialHair: 'longbeard' },
+}, C2B);
+person('boatman', 'warrior', {
+  name: 'Boatman', body: { base: 'hero', shoulderW: 46, chestW: 40, waistW: 34, belly: 0.3 },
+  palette: { skin: '#8a5a3a', skinShade: '#6e4630', hair: '#141010', lower: '#e8d6a0', upper: '#e8d6a0', drape: '#3f6f8a' },
+  parts: { upper: 'bare', headwear: 'turban', facialHair: 'moustache', drape: 'sash' }, personality: { mood: 'hasya', tempo: 0.9 },
+}, C2B);
+person('villagegirl', 'queen', {
+  name: 'Village girl', body: { base: 'heroine', torso: 52, thigh: 40, shin: 38 },
+  palette: { skin: '#b9835e', skinShade: '#9a6a48', hair: '#141010', lower: '#3f8a6a', upper: '#e04a3a', drape: '#f2c14e' },
+  parts: { headwear: 'none', hairBack: 'braid', drape: 'none' }, jewellery: ['bangles', 'earrings'], personality: { mood: 'autsukya', tempo: 1.2 },
+}, C2B);
+person('cowherd', 'warrior', {
+  name: 'Cowherd', body: { base: 'hero', shoulderW: 42, chestW: 34, waistW: 28 },
+  palette: { skin: '#a8724e', skinShade: '#8a5a3a', hair: '#141010', lower: '#f2e6c8', upper: '#f2e6c8', drape: '#d8742f' },
+  parts: { upper: 'bare', headwear: 'turban', facialHair: 'none', drape: 'angavastram' }, personality: { mood: 'nirveda', tempo: 0.8 },
+}, C2B);
+person('minion', 'demon', { // the mimic's crew: small, purple, more nervous than frightening
+  name: 'Minion (purple ink)', body: { base: 'hero', torso: 56, thigh: 40, shin: 38, shoulderW: 38, chestW: 32 },
+  palette: { skin: '#7a5a9a', skinShade: '#5a3a7a', hair: '#1a1020', lower: '#3a2448', upper: '#3a2448', drape: '#5a1838', lowerTrim: '#c8a0f0', drapeTrim: '#c8a0f0' },
+  parts: { mouthExtra: 'none', drape: 'none' }, personality: { mood: 'bhaya', moodIntensity: 0.3, tempo: 1.3 },
+}, C2B);
+person('ahalya', 'queen', {
+  name: 'Ahalya', palette: { skin: '#d9a072', skinShade: '#b9835e', hair: '#141010', lower: '#f2ece0', upper: '#f2ece0', drape: '#e8dcc8' },
+  parts: { headwear: 'none', hairBack: 'long' }, jewellery: ['beads'], personality: { mood: 'shanta' },
+}, C2B);
+person('bharata', 'warrior', {
+  name: 'Bharata', body: { base: 'hero', shoulderW: 44, chestW: 36, waistW: 28 },
+  palette: { skin: '#5a7aa8', skinShade: '#4a6a98', hair: '#141010', lower: '#f2c14e', upper: '#f2c14e', drape: '#8a2a1e' },
+  parts: { upper: 'bare', headwear: 'mukuta', facialHair: 'none', drape: 'angavastram' }, personality: { mood: 'shanta' },
+}, C2B);
+person('shatrughna', 'warrior', {
+  name: 'Shatrughna', body: { base: 'hero', shoulderW: 42, chestW: 34, waistW: 27 },
+  palette: { skin: '#e3ae84', skinShade: '#c68a62', hair: '#141010', lower: '#e8b23a', upper: '#e8b23a', drape: '#3f6f8a' },
+  parts: { upper: 'bare', headwear: 'mukuta', facialHair: 'none', drape: 'angavastram' }, personality: { mood: 'harsha' },
+}, C2B);

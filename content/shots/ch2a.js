@@ -200,7 +200,7 @@ const s210 = {
 const sEnd = {
   id: 'end', title: 'End of the slice', bars: false,
   async run() {
-    const e = div('end ui', G.screen.game, '<small>End of the first slice</small><h2>Again Ramayana</h2><p>The cold open, the slip, Level 1 and the first room in Ayodhya.</p><p class="sub">Tap to play again</p>');
+    const e = div('end ui', G.screen.game, '<small>End of the preview</small><h2>Again Ramayana</h2><p>Everything built so far. The next chapters are on their way.</p><p class="sub">Tap to play again</p>');
     gsap.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.8 });
     placeholderTag(e, 'end card for the slice preview', 0.02, 0.92);
     onClear(() => e.remove());
@@ -208,4 +208,5 @@ const sEnd = {
   },
 };
 
-export default [s21, s22, s23, s24, s25, s26, s27, sRoom, sRoom2, sRoom3, sRoom4, s28, s29, s210, ...restored, sEnd];
+export { tower, WH, playRoom, roomShot, sEnd };
+export default [s21, s22, s23, s24, s25, s26, s27, sRoom, sRoom2, sRoom3, sRoom4, s28, s29, s210, ...restored];

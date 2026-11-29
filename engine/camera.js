@@ -86,7 +86,9 @@ export function nudge(k = 0.04, over = 0.5) {
   stopFollow();
   const z = Math.max(1, S.z * (1 + k)), cx = (0.5 - S.tx) / S.z, cy = (0.5 - S.ty) / S.z;
   const tx = Math.min(0, Math.max(1 - z, 0.5 - z * cx)), ty = Math.min(0, Math.max(1 - z, 0.5 - z * cy));
-  return A_(new Promise((res) => gsap.to(S, { z, tx, ty, duration: over, ease: 'sine.out', onUpdate: apply, onComplete: res })));
+  const p = A_(new Promise((res) => gsap.to(S, { z, tx, ty, duration: over, ease: 'sine.out', onUpdate: apply, onComplete: res })));
+  p.catch(() => {}); // a slow push left running when the shot ends is fine: only an awaiting shot hears the abort
+  return p;
 }
 /** Back to the full frame at once (scene changes call this). */
 export function camReset() { stopFollow(); if (S.tw) S.tw.kill(); S.tw = null; S.z = 1; S.tx = 0; S.ty = 0; apply(); }

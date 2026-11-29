@@ -2,6 +2,7 @@
 // drone, Karplus-Strong veena plucks, a bowed ravanahatha, birdsong, horns, TV shouting, a chiptune glitch.
 // Timers use gsap.delayedCall, which runs on the game's own clock, so a pause holds them too.
 import * as Bhava from 'bhava-js';
+import { soundRandom as rnd } from './random.js';
 const later = (s, f) => Bhava.gsap.delayedCall(s, f);
 let ctx = null, master = null, musicBus = null, sfxBus = null, rev = null;
 const KS = new Map();
@@ -19,7 +20,7 @@ export function unlock() {
   // a short synthetic room
   rev = ctx.createConvolver();
   const len = ctx.sampleRate * 2.2, b = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (rnd() * 2 - 1) * Math.pow(1 - i / len, 3); }
   rev.buffer = b;
   const revGain = ctx.createGain(); revGain.gain.value = 0.28; rev.connect(revGain).connect(master);
   musicBus = ctx.createGain(); musicBus.connect(master); musicBus.connect(rev);
@@ -36,7 +37,7 @@ function ksBuffer(freq, dur = 2.6, bright = 0.5) {
   if (KS.has(key)) return KS.get(key);
   const sr = ctx.sampleRate, n = Math.floor(sr * dur), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
   const P = Math.max(2, Math.round(sr / freq)), buf = new Float32Array(P);
-  for (let i = 0; i < P; i++) buf[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < P; i++) buf[i] = rnd() * 2 - 1;
   let idx = 0, last = 0;
   const damp = 0.996 - (1 - bright) * 0.004;
   for (let i = 0; i < n; i++) {
@@ -100,7 +101,7 @@ export function bow() {
   o.connect(bp); o2.connect(bp); bp.connect(lp).connect(g).connect(musicBus);
   // bow noise: the rosin
   const nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), nd = nb.getChannelData(0);
-  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < nd.length; i++) nd[i] = rnd() * 2 - 1;
   const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
   const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 3000; nf.Q.value = 1.5;
   const ng = ctx.createGain(); ng.gain.value = 0;
@@ -119,7 +120,7 @@ export function bow() {
 
 /* ───────────── sound effects ───────────── */
 function env(node, t, a, peak, d) { node.gain.setValueAtTime(0, t); node.gain.linearRampToValueAtTime(peak, t + a); node.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
-function noiseSrc(dur) { const b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = b; return s; }
+function noiseSrc(dur) { const b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = b; return s; }
 
 export function horn({ times = 2, when = 0, vol = 0.18 } = {}) {
   if (!ctx) return;
@@ -146,14 +147,14 @@ export function shouting(vol = 0.12) {
     if (!live) return;
     const t = ctx.currentTime;
     for (let i = 0; i < 3; i++) {
-      const s = noiseSrc(0.3), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500 + Math.random() * 1400; bp.Q.value = 6;
-      const g = ctx.createGain(); env(g, t + i * 0.07, 0.02, vol * (0.5 + Math.random()), 0.2);
+      const s = noiseSrc(0.3), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500 + rnd() * 1400; bp.Q.value = 6;
+      const g = ctx.createGain(); env(g, t + i * 0.07, 0.02, vol * (0.5 + rnd()), 0.2);
       s.connect(bp).connect(g).connect(sfxBus); s.start(t + i * 0.07);
-      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(140 + Math.random() * 160, t + i * 0.07); o.frequency.linearRampToValueAtTime(180 + Math.random() * 200, t + i * 0.07 + 0.18);
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(140 + rnd() * 160, t + i * 0.07); o.frequency.linearRampToValueAtTime(180 + rnd() * 200, t + i * 0.07 + 0.18);
       const og = ctx.createGain(); env(og, t + i * 0.07, 0.02, vol * 0.25, 0.16); const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 2;
       o.connect(f).connect(og).connect(sfxBus); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.25);
     }
-    later(0.16 + Math.random() * 0.12, tick);
+    later(0.16 + rnd() * 0.12, tick);
   };
   tick();
   return () => { live = false; };
@@ -163,17 +164,17 @@ export function traffic(vol = 0.07) {
   const s = noiseSrc(3); s.loop = true; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
   const g = ctx.createGain(); g.gain.value = vol; s.connect(lp).connect(g).connect(sfxBus); s.start();
   let live = true;
-  const honk = () => { if (!live) return; Math.random() < 0.5 ? horn({ times: 1 + (Math.random() * 3 | 0), vol: 0.06 + Math.random() * 0.08 }) : bigHorn({ vol: 0.05 }); later(0.25 + Math.random() * 0.7, honk); };
+  const honk = () => { if (!live) return; rnd() < 0.5 ? horn({ times: 1 + (rnd() * 3 | 0), vol: 0.06 + rnd() * 0.08 }) : bigHorn({ vol: 0.05 }); later(0.25 + rnd() * 0.7, honk); };
   honk();
   return () => { live = false; g.gain.setTargetAtTime(0, ctx.currentTime, 0.1); later(0.6, () => s.stop()); };
 }
 export function bird(when = 0) {
   if (!ctx) return;
-  const t0 = ctx.currentTime + when, n = 2 + (Math.random() * 4 | 0), base = 2400 + Math.random() * 1600;
+  const t0 = ctx.currentTime + when, n = 2 + (rnd() * 4 | 0), base = 2400 + rnd() * 1600;
   for (let i = 0; i < n; i++) {
-    const t = t0 + i * (0.09 + Math.random() * 0.05);
+    const t = t0 + i * (0.09 + rnd() * 0.05);
     const o = ctx.createOscillator(); o.type = 'sine';
-    o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.5), t + 0.06);
+    o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + rnd() * 0.5), t + 0.06);
     const g = ctx.createGain(); env(g, t, 0.01, 0.035, 0.07);
     o.connect(g).connect(musicBus); o.start(t); o.stop(t + 0.12);
   }
@@ -181,7 +182,7 @@ export function bird(when = 0) {
 export function birdsong(on) {
   if (!ctx) return () => {};
   let live = true;
-  const go = () => { if (!live) return; bird(); later(0.7 + Math.random() * 2.2, go); };
+  const go = () => { if (!live) return; bird(); later(0.7 + rnd() * 2.2, go); };
   go();
   return () => { live = false; };
 }
@@ -244,7 +245,7 @@ export function chiptune(dur = 3) {
 export function glitch(vol = 0.12) {
   if (!ctx) return;
   const t = ctx.currentTime;
-  for (let i = 0; i < 8; i++) { const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 80 + Math.random() * 2000; const g = ctx.createGain(); env(g, t + i * 0.03, 0.002, vol, 0.03); o.connect(g).connect(sfxBus); o.start(t + i * 0.03); o.stop(t + i * 0.03 + 0.05); }
+  for (let i = 0; i < 8; i++) { const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 80 + rnd() * 2000; const g = ctx.createGain(); env(g, t + i * 0.03, 0.002, vol, 0.03); o.connect(g).connect(sfxBus); o.start(t + i * 0.03); o.stop(t + i * 0.03 + 0.05); }
 }
 /** Rewind: a falling tape-whirr. */
 export function rewind(dur = 1.4) {
@@ -260,7 +261,7 @@ export function tear(vol = 0.25) {
   if (!ctx) return;
   const t = ctx.currentTime, s = noiseSrc(0.7), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8; bp.frequency.setValueAtTime(1500, t); bp.frequency.linearRampToValueAtTime(5000, t + 0.6);
   const g = ctx.createGain(); g.gain.setValueAtTime(0, t);
-  for (let i = 0; i < 14; i++) g.gain.setValueAtTime(vol * (0.4 + Math.random() * 0.6), t + i * 0.045), g.gain.setValueAtTime(vol * 0.1, t + i * 0.045 + 0.02);
+  for (let i = 0; i < 14; i++) g.gain.setValueAtTime(vol * (0.4 + rnd() * 0.6), t + i * 0.045), g.gain.setValueAtTime(vol * 0.1, t + i * 0.045 + 0.02);
   g.gain.linearRampToValueAtTime(0, t + 0.7);
   s.connect(bp).connect(g).connect(sfxBus); s.start(t);
 }

@@ -197,10 +197,15 @@ const ROOF = 0.05;
 stretch('ch2a-market', '2.1', 'R2A1', { snaps: [['2.3', 60], ['2.4', 60, null, ROOF]] });
 stretch('room-cow', 'R2A1', 'R2A2', { snaps: [['R2A1', 240, 'window.__G.room && window.__G.room.stringEl']] });
 // Chapter 2A (Stage 3): every room solved both ways, the set piece, the restored episode and the cliffhanger
+const settled = '!window.__G.world._cutEl'; // a wipe or flash has finished
 const inRoom = (id) => `window.__G.room && window.__G.room.def.id === '${id}' && window.__G.room.stringEl`; // not the last room, still on screen under the wipe
 stretch('ch2a-rooms', 'R2A2', '2.9', { snaps: [['R2A2', 200, inRoom('R2A2')], ['R2A4', 200, inRoom('R2A4')], ['2.8', 300, inRoom('2.8')]] });
 stretch('ch2a-rooms-way2', 'R2A2', '2.9', { q: 'way=2' });
-stretch('ch2a-restored', '2.9', 'end', { snaps: [['2.9', 200, null, ROOF], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
+stretch('ch2a-restored', '2.9', 'B1', { snaps: [['2.9', 200, null, ROOF], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
+stretch('ch2b-court', 'B1', 'R2B1', { snaps: [['B3', 40], ['B4', 200, settled]] });
+stretch('ch2b-rooms', 'R2B1', 'BR1', { snaps: [['R2B1', 200, inRoom('R2B1')], ['R2B3', 200, inRoom('R2B3')], ['B9', 60, "!!(window.__G.world.figs || {}).minion"]] });
+stretch('ch2b-rooms-way2', 'R2B1', 'BR1', { q: 'way=2' });
+stretch('ch2b-restored', 'BR1', 'end', { snaps: [['BR3', 300], ['BR6', 300]] });
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');

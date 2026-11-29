@@ -21,7 +21,7 @@ const tween = (t, v) => A_(new Promise((r) => gsap.to(t, { ...v, onComplete: r }
 const tagged = (text) => { const t = placeholderTag(G.screen.hud, text, 0.02, 0.86); onClear(() => t.remove()); };
 
 /** The palm leaf across the frame, with ink that spreads from the stylus. */
-function leaf() {
+export function leaf() {
   const l = div('restored-leaf', G.screen.game, '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path class="lf" d="M2,15 Q50,2 98,15 Q50,28 2,15z"/><path class="ink" d="M30,15 Q50,11 70,15"/><circle class="tip" cx="30" cy="15" r="1.2"/></svg>');
   onClear(() => l.remove());
   return l;

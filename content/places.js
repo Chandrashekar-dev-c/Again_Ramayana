@@ -286,3 +286,88 @@ definePlace('ayodhya-nursery', {
     { type: 'pillar', x: 0.99, front: true },
   ],
 });
+
+/* ───────────── Chapter 2B: the boyhood (GR2B: forest path and river banks; WE2B: mist, wet leaves) ───────────── */
+// B1 to B3: Dasharatha's court, years later. The doors on the right, the throne at the centre-left.
+definePlace('kosala-court', {
+  kind: 'indoor', palette: 'palace', length: 1,
+  items: [
+    { type: 'wall', top: 60 }, { type: 'floor' }, { type: 'rug', x: 0.42 },
+    { type: 'throne', x: 0.3 }, { type: 'pillar', x: 0.12 }, { type: 'pillar', x: 0.56 },
+    { type: 'lamp', x: 0.2 }, { type: 'lamp', x: 0.66 }, { type: 'arch', x: 0.86, w: 200, h: 300 },
+    { type: 'curtain', side: 'left' },
+  ],
+});
+// B4 (hub H2B) and B5: the road along the Sarayu, villages on the bank, the crossing at the right end.
+definePlace('sarayu-road', {
+  kind: 'outdoor', palette: 'ashram', length: 2.4,
+  sky: { clouds: 0.5 },
+  background: [
+    { type: 'hills', color: '#a8b8a8', height: 180, parallax: 0.06 },
+    { type: 'hills', color: '#8fa290', height: 120, parallax: 0.2, trees: true },
+  ],
+  water: { x0: 0.82, x1: 1, level: 10, color: '#6a9aa8' },
+  terrain: { points: [[0, 20], [0.3, 30], [0.55, 10], [0.8, 16], [0.84, -10], [1, -10]], surfaces: [[0, 0.82, 'grass'], [0.8, 0.85, 'sand']] },
+  life: [{ type: 'birds', count: 6 }],
+  items: [
+    { type: 'tree', x: 0.04, h: 380 }, { type: 'hut', x: 0.16, w: 160 }, { type: 'bush', x: 0.26 },
+    { type: 'palm', x: 0.36, h: 320, lean: 0.05 }, { type: 'hut', x: 0.5, w: 150 }, { type: 'tree', x: 0.64, h: 400 },
+    { type: 'reeds', x: 0.78 }, { type: 'boat', x: 0.9 }, { type: 'reeds', x: 0.97 },
+  ],
+});
+// B6 to B9 and the rooms R2B1, R2B2 and the set piece: the forest path at night, mist between the trunks.
+definePlace('horror-forest', {
+  kind: 'outdoor', palette: 'forest', length: 1,
+  sky: { clouds: 0.6 },
+  background: [
+    { type: 'hills', color: '#4a5a52', height: 240, parallax: 0.06, trees: true },
+    { type: 'hills', color: '#3a4a42', height: 160, parallax: 0.2, trees: true },
+  ],
+  terrain: { points: [[0, 30], [0.4, 26], [0.7, 40], [1, 34]], surfaces: [[0, 1, 'grass']] },
+  items: [
+    { type: 'pine', x: 0.06, h: 420 }, { type: 'tree', x: 0.22, h: 440 }, { type: 'bush', x: 0.34 },
+    { type: 'rock', x: 0.5 }, { type: 'tree', x: 0.62, h: 460 }, { type: 'bush', x: 0.78 }, { type: 'pine', x: 0.94, h: 400 },
+  ],
+});
+// R2B3: the ferry crossing at night; the river on the right, the ferry on its rope.
+definePlace('sarayu-ferry', {
+  kind: 'outdoor', palette: 'forest', length: 1,
+  sky: { clouds: 0.5 },
+  background: [{ type: 'hills', color: '#4a5a52', height: 200, parallax: 0.06, trees: true }],
+  water: { x0: 0.56, x1: 1, level: 20, color: '#4a6a78' },
+  terrain: { points: [[0, 30], [0.5, 26], [0.56, 0], [1, 0]], surfaces: [[0, 0.56, 'grass'], [0.52, 0.58, 'sand']] },
+  items: [{ type: 'tree', x: 0.06, h: 440 }, { type: 'bush', x: 0.26 }, { type: 'reeds', x: 0.52 }, { type: 'boat', x: 0.78 }, { type: 'reeds', x: 0.98 }],
+});
+// R2B4: a ledge above a ravine; the boys' camp past the right edge.
+definePlace('forest-ravine', {
+  kind: 'outdoor', palette: 'forest', length: 1,
+  sky: { clouds: 0.5 },
+  background: [{ type: 'hills', color: '#4a5a52', height: 220, parallax: 0.06, trees: true }],
+  terrain: { points: [[0, 40], [0.3, 40], [0.33, -230], [0.5, -250], [0.53, 40], [1, 30]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'tree', x: 0.04, h: 420 }, { type: 'crag', x: 0.42 }, { type: 'pine', x: 0.66, h: 380 }, { type: 'bush', x: 0.86 }],
+});
+// BR1 to BR5: Tataka's forest. Grey (the shot drains it), then colour again by morning.
+definePlace('tataka-forest', {
+  kind: 'outdoor', palette: 'forest', length: 1,
+  sky: { clouds: 0.3 },
+  background: [{ type: 'hills', color: '#8a9a8a', height: 200, parallax: 0.06, trees: true }],
+  terrain: { points: [[0, 20], [1, 20]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'tree', x: 0.08, h: 420 }, { type: 'tree', x: 0.3, h: 380 }, { type: 'boulder', x: 0.56 }, { type: 'tree', x: 0.74, h: 440 }, { type: 'tree', x: 0.94, h: 400 }],
+});
+// BR6: Ahalya's abandoned hermitage.
+definePlace('ahalya-hermitage', {
+  kind: 'outdoor', palette: 'ashram', length: 1,
+  sky: { clouds: 0.3 },
+  background: [{ type: 'hills', color: '#9fb0a0', height: 170, parallax: 0.08 }],
+  terrain: { points: [[0, 10], [1, 10]], surfaces: [[0, 1, 'grass']] },
+  items: [{ type: 'tree', x: 0.06, h: 380 }, { type: 'hut', x: 0.72, w: 180 }, { type: 'flowers', x: 0.4 }, { type: 'bush', x: 0.9 }],
+});
+// BR7: the road north, toward Mithila.
+definePlace('north-road', {
+  kind: 'outdoor', palette: 'ashram', length: 2,
+  sky: { clouds: 0.35 },
+  background: [{ type: 'hills', color: '#b8c0a8', height: 170, parallax: 0.06 }, { type: 'hills', color: '#a0b090', height: 110, parallax: 0.2, trees: true }],
+  terrain: { points: [[0, 20], [0.5, 30], [1, 10]], surfaces: [[0, 1, 'dirt']] },
+  life: [{ type: 'birds', count: 5 }],
+  items: [{ type: 'tree', x: 0.1, h: 360 }, { type: 'bush', x: 0.4 }, { type: 'palm', x: 0.62, h: 300 }, { type: 'tree', x: 0.9, h: 380 }],
+});
