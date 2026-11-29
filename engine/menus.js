@@ -57,7 +57,7 @@ export function titleScreen({ canContinue = false, reached = [], cities = {}, ne
           if (b.dataset.a === 'import' && msg.textContent.startsWith('Done')) location.reload();
         });
       },
-      settings: async () => wireSettings(show('Settings', await settingsHTML())),
+      settings: () => wireSettings(show('Settings', settingsHTML())),
       credits: () => show('Credits', '<p>Again Ramayana, after Valmiki.</p><p class="ph-note">PLACEHOLDER: the friends who voice, play and paint it will be named here.</p>'),
     };
     t.onclick = (e) => {
@@ -81,10 +81,9 @@ export function pauseMenu({ onRestart } = {}) {
   const close = () => { if (!menu) return; menu.remove(); menu = null; setPaused('menu', false); if (held) { held = false; thawWorld(); G.screen.game.classList.remove('frozen'); } };
   btn.onpointerdown = (e) => { e.stopPropagation(); if (menu) return close(); open(); };
   addEventListener('keydown', (e) => { if (e.key === 'Escape') (menu ? close() : open()); });
-  let opening = false;
-  async function open() {
-    if (opening || menu) return; opening = true;
-    const panelHTML = await settingsHTML(); opening = false;
+  function open() {
+    if (menu) return;
+    const panelHTML = settingsHTML();
     setPaused('menu', true);
     if (roomPause() && freezeWorld()) { held = true; G.screen.game.classList.add('frozen'); }
     menu = div('pause-menu ui', G.screen.game, `

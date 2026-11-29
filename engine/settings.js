@@ -6,7 +6,7 @@ import { speech } from './speech.js';
 import { save, load } from './save.js';
 import { setBlend } from './lines.js';
 import { quality } from './quality.js';
-import { TEST } from './clocks.js';
+import { TEST, holdSteps } from './clocks.js';
 
 const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const S = { textSize: 'm', captions: false, reducedMotion: reduce, language: 'en', quality: 'auto' };
@@ -56,19 +56,20 @@ export function applySettings() {
 }
 /** Load the saved settings and put them into effect (at boot). */
 export async function loadSettings() {
-  const d = await load();
+  const d = await holdSteps(load()); // a storage read runs in real time: tests wait for it
   const st = (d && d.settings) || {};
   if (st.mix) Object.assign(mix, st.mix);
   if (st.text) speech.speed = st.text;
   Object.assign(S, st.s || {});
+  await listBlends();
   if (S.language !== 'en') await useBlend(S.language);
   applySettings();
 }
 export function saveSettings() { save({ settings: { mix: { ...mix }, text: speech.speed, s: { ...S } } }); }
 
 /** The settings panel's HTML (pause menu and title screen share it). */
-export async function settingsHTML() {
-  const bl = await listBlends();
+export function settingsHTML() {
+  const bl = blends || [{ id: 'en', name: 'English' }]; // listBlends() runs at boot, so the menus open at once
   const opt = (v, cur, label) => `<option value="${v}"${v === cur ? ' selected' : ''}>${label}</option>`;
   return `
     <label>Music <input type="range" min="0" max="1" step="0.05" data-k="music" value="${mix.music}"></label>
