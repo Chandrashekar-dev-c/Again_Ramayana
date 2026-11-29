@@ -155,3 +155,31 @@ person('shatrughna', 'warrior', {
   palette: { skin: '#e3ae84', skinShade: '#c68a62', hair: '#141010', lower: '#e8b23a', upper: '#e8b23a', drape: '#3f6f8a' },
   parts: { upper: 'bare', headwear: 'mukuta', facialHair: 'none', drape: 'angavastram' }, personality: { mood: 'harsha' },
 }, C2B);
+
+/* ───────────── Chapter 3: Mithila ───────────── */
+// Sita is Bhava's own and always gold (never controlled).
+const C3 = { chapter: '3' };
+person('janaka', 'king', {
+  name: 'Janaka', palette: { skin: '#c98d62', skinShade: '#a8724e', hair: '#e8e4dc', lower: '#f2e6c8', upper: '#f2e6c8', drape: '#3f8a6a', lowerTrim: '#e8b23a', drapeTrim: '#e8b23a' },
+  parts: { facialHair: 'beard' }, personality: { mood: 'shanta' },
+}, C3);
+person('suitorking', 'king', {
+  name: 'Suitor king', body: { base: 'hero', belly: 0.5, waistW: 42 },
+  palette: { skin: '#d9a072', skinShade: '#b9835e', hair: '#141010', lower: '#7a1f22', upper: '#7a1f22', drape: '#f2c14e' },
+  personality: { mood: 'garva', tempo: 1.1 },
+}, C3);
+person('oldking', 'king', {
+  name: 'Old king', body: { base: 'elder' },
+  palette: { skin: '#c98d62', skinShade: '#a8724e', hair: '#f2f0ea', lower: '#5a3a7a', upper: '#5a3a7a', drape: '#e8b23a' },
+  parts: { facialHair: 'longbeard' }, personality: { mood: 'vishada', tempo: 0.7 },
+}, C3);
+person('gardener', 'warrior', {
+  name: 'Gardener', body: { base: 'hero', shoulderW: 40, chestW: 34, waistW: 30, posture: 6 },
+  palette: { skin: '#8a5a3a', skinShade: '#6e4630', hair: '#d8d4cc', lower: '#e8d6a0', upper: '#e8d6a0', drape: '#4a8a5a' },
+  parts: { upper: 'bare', headwear: 'turban', facialHair: 'beard', drape: 'angavastram' }, personality: { mood: 'shanta', tempo: 0.8 },
+}, C3);
+person('parashurama', 'sage', {
+  name: 'Parashurama', body: { base: 'hero', shoulderW: 54, chestW: 46, armW: 12 },
+  palette: { skin: '#a8724e', skinShade: '#8a5a3a', hair: '#141010', lower: '#d8742f', upper: '#d8742f', drape: '#8a2a1e' },
+  parts: { facialHair: 'beard', headwear: 'jata' }, personality: { mood: 'raudra', energy: 1.3 },
+}, C3);

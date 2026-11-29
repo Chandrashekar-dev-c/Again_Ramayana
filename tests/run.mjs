@@ -205,7 +205,11 @@ stretch('ch2a-restored', '2.9', 'B1', { snaps: [['2.9', 200, null, ROOF], ['2R3'
 stretch('ch2b-court', 'B1', 'R2B1', { snaps: [['B3', 40], ['B4', 200, settled]] });
 stretch('ch2b-rooms', 'R2B1', 'BR1', { snaps: [['R2B1', 200, inRoom('R2B1')], ['R2B3', 200, inRoom('R2B3')], ['B9', 60, "!!(window.__G.world.figs || {}).minion"]] });
 stretch('ch2b-rooms-way2', 'R2B1', 'BR1', { q: 'way=2' });
-stretch('ch2b-restored', 'BR1', 'end', { snaps: [['BR3', 300], ['BR6', 300]] });
+stretch('ch2b-restored', 'BR1', 'M1', { snaps: [['BR3', 300], ['BR6', 300]] });
+stretch('ch3-city', 'M1', 'R31', { snaps: [['M2', 200, settled], ['M5', 200]] });
+stretch('ch3-rooms', 'R31', 'MR1', { snaps: [['R31', 200, inRoom('R31')], ['R33', 200, inRoom('R33')]] });
+stretch('ch3-rooms-way2', 'R31', 'M7', { q: 'way=2' });
+stretch('ch3-restored', 'MR1', 'end', { snaps: [['MR4', 300], ['MR7', 300]] });
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');

@@ -371,3 +371,56 @@ definePlace('north-road', {
   life: [{ type: 'birds', count: 5 }],
   items: [{ type: 'tree', x: 0.1, h: 360 }, { type: 'bush', x: 0.4 }, { type: 'palm', x: 0.62, h: 300 }, { type: 'tree', x: 0.9, h: 380 }],
 });
+
+/* ───────────── Chapter 3: the bow at Mithila (WE3: clear cold sky, a breeze at every tent flap; GR3: flat) ───────────── */
+// M1, M2 (hub H3): the festival street, kings training, stalls, the palace garden gate at the right end.
+definePlace('mithila-street', {
+  kind: 'outdoor', palette: 'palace', length: 2.4,
+  sky: { clouds: 0.15 },
+  background: [
+    { type: 'hills', color: '#d8d0c0', height: 150, parallax: 0.05 },
+    { type: 'palaces', color: '#efe0c0', height: 280, parallax: 0.14 },
+    { type: 'temples', color: '#e6d0a8', height: 200, parallax: 0.26 },
+  ],
+  terrain: { points: [[0, 10], [1, 10]], surfaces: [[0, 1, 'sand']] },
+  life: [{ type: 'birds', count: 4 }],
+  items: [
+    { type: 'flag', x: 0.05, h: 260, color: '#e04a3a' }, { type: 'banner', x: 0.16 }, { type: 'mat', x: 0.26 },
+    { type: 'flag', x: 0.38, h: 300, color: '#f2c14e' }, { type: 'banner', x: 0.5 }, { type: 'mat', x: 0.62 },
+    { type: 'flag', x: 0.74, h: 280, color: '#3f6f8a' }, { type: 'bush', x: 0.86 }, { type: 'arch', x: 0.95, w: 170, h: 250 },
+  ],
+});
+// M3: the palace garden, a hedge across the middle.
+definePlace('mithila-garden', {
+  kind: 'outdoor', palette: 'ashram', length: 1,
+  sky: { clouds: 0.2 },
+  background: [{ type: 'palaces', color: '#efe0c0', height: 240, parallax: 0.1 }],
+  terrain: { points: [[0, 10], [1, 10]], surfaces: [[0, 1, 'grass']] },
+  life: [{ type: 'butterflies', count: 5, x0: 0.1, x1: 0.9 }],
+  items: [{ type: 'flowers', x: 0.12 }, { type: 'tree', x: 0.24, h: 340 }, { type: 'bush', x: 0.46 }, { type: 'bush', x: 0.52 }, { type: 'flowers', x: 0.7 }, { type: 'tree', x: 0.9, h: 360 }],
+});
+// M4 to M8 and the rooms: the contest hall turned studio, a stage across the middle, flat by choice.
+definePlace('mithila-studio', {
+  kind: 'indoor', palette: 'palace', length: 1,
+  items: [
+    { type: 'wall', top: 60 }, { type: 'floor' }, { type: 'rug', x: 0.5 },
+    { type: 'pillar', x: 0.04 }, { type: 'pillar', x: 0.96 }, { type: 'curtain', side: 'left' }, { type: 'curtain', side: 'right' },
+    { type: 'lamp', x: 0.2 }, { type: 'lamp', x: 0.8 },
+  ],
+});
+// MR1 to MR6: Janaka's court, the bow on its eight-wheeled cart at the centre.
+definePlace('mithila-court', {
+  kind: 'indoor', palette: 'palace', length: 1,
+  items: [
+    { type: 'wall', top: 60 }, { type: 'floor' }, { type: 'rug', x: 0.5 }, { type: 'throne', x: 0.12 },
+    { type: 'pillar', x: 0.28 }, { type: 'pillar', x: 0.72 }, { type: 'lamp', x: 0.4 }, { type: 'lamp', x: 0.6 }, { type: 'banner', x: 0.86 },
+  ],
+});
+// MR7: the road home to Ayodhya.
+definePlace('mithila-road', {
+  kind: 'outdoor', palette: 'ashram', length: 1.6,
+  sky: { clouds: 0.3 },
+  background: [{ type: 'hills', color: '#c0c8b0', height: 170, parallax: 0.06 }, { type: 'hills', color: '#a8b898', height: 110, parallax: 0.2, trees: true }],
+  terrain: { points: [[0, 20], [1, 14]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'tree', x: 0.08, h: 360 }, { type: 'bush', x: 0.4 }, { type: 'tree', x: 0.82, h: 380 }],
+});

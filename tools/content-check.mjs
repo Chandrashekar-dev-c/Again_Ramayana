@@ -15,6 +15,7 @@ export const FINISHED = {
   'level 1': /^L\d$/,
   again: /^A\d$/,
   'chapter 2A': /^(2\.\d+|2R\d|R2A\d[a-e]|H2A[a-e]|TR2A\d|BM2A|WE2A)$/,
+  'chapter 3': /^(M\d+|MR\d|R3\d[a-e]|H3[a-e]|TR3\d|BM3|WE3|GR3)$/,
   'chapter 2B': /^(B\d+|BR\d|R2B\d[a-e]|H2B[a-e]|TR2B\d|BM2B|WE2B|GR2B)$/,
 };
 const EXTRA_IDS = new Set(['end', 'title']); // shots of our own that no board frame names
