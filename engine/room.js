@@ -60,7 +60,7 @@ export class Room {
   drawString() {
     const x = this.def.string.x * G.W, y = this.ground.ground(x);
     const g = (this.stringEl = svgEl('g', { class: 'room-string' }, G.over));
-    svgEl('path', { d: `M${x},${y - 220} L${x},${y - 10}`, class: 'str' }, g);
+    svgEl('rect', { x: x - 2.5, y: y - 220, width: 5, height: 210, rx: 2.5, class: 'str' }, g); // a rect, not a line: a zero-width box would clip its glow
     svgEl('circle', { cx: x, cy: y - 230, r: 9, class: 'knob' }, g);
     this.stringX = x;
   }

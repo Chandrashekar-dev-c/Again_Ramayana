@@ -6,7 +6,7 @@ import { setPlace, cast, free, carryVeena, toPlayer, fromPlayer, cinema, prebake
 import { shot, nudge, camReset } from '../../engine/camera.js';
 import { line } from '../../engine/lines.js';
 import { cue, loop, synth as S } from '../../engine/audio.js';
-import { freezeWorld, thawWorld } from '../../engine/clocks.js';
+import { freezeWorld, thawWorld, TEST } from '../../engine/clocks.js';
 import { Moments, Thing } from '../../engine/moments.js';
 import { Ground } from '../../engine/ground.js';
 import { on as onInput } from '../../engine/input.js';
@@ -60,7 +60,6 @@ const shot1B = {
     gsap.fromTo(V.body.querySelectorAll('.big-str'), { opacity: 1 }, { opacity: 0.85, duration: 0.5 }); // strings flare
     await wait(0.5);
     const n = (ctx.state.n = free('narada', sx, sy, { scale: 0.2 }));
-    placeholderTag(G.screen.hud, 'Narada: procedural stand-in', 0.02, 0.92);
     n.feel('hasya', 0.6);
     n.pose('leap', { duration: 0.2 });
     shot({ x: sx, y: sy - 40 }, { zoom: 1.5, at: [0.45, 0.78] });
@@ -427,6 +426,7 @@ const shot6A3 = {
     gsap.to(G.cam, { z: 1.04, tx: -0.03, duration: 6, ease: 'sine.inOut', onUpdate: G.camApply });
     const run = G.run;
     await new Promise((res) => {
+      if (TEST) { gsap.delayedCall(1, () => { M.touch(drop); M.touch(fruitT); res(); }); return; } // test runs play themselves
       const off = onInput('tap', async (p) => {
         const s = { x: ((p.x - G.cam.tx) / G.cam.z) * G.W, y: ((p.y - G.cam.ty) / G.cam.z) * G.H };
         const t = M.hit(s.x, s.y);
@@ -539,7 +539,8 @@ async function setupLanka(ctx) {
   n.feel('karuna', 0.7);
   ctx.state.lanka = { r, n, heads };
   onClear(() => { ctx.state.lanka = null; });
-  placeholderTag(G.screen.hud, 'Ravana: procedural stand-in, child body', 0.02, 0.86);
+  const tag = placeholderTag(G.screen.hud, 'Ravana: procedural stand-in, child body', 0.02, 0.86);
+  onClear(() => tag.remove());
   return ctx.state.lanka;
 }
 const shot7A = {

@@ -31,6 +31,7 @@ export function setMuted(m) { mix.muted = m; Howler.mute(m); S.setMuted(m); }
 
 /** The voice pack for a blend, if any recordings exist (they don't yet: the folder is empty). */
 export async function loadVoiceManifest(url = 'voice/manifest.json') {
+  if (location.protocol === 'file:') return; // a page opened from disk can't fetch; previews and tests run silent
   try { const r = await fetch(url); if (r.ok) manifest = await r.json(); } catch (e) { /* no voice pack: silent lines */ }
 }
 export function setVoiceBlend(b) { blend = b; }

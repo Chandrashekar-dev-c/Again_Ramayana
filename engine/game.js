@@ -3,7 +3,7 @@
 //   G.world     the painted World (one per page), G.stage its Bhava stage, G.front Narada's own stage
 //   G.W, G.H    stage units (640 high), G.GY the ground line, G.SC the cast scale
 import * as Bhava from 'bhava-js';
-import { wait as clockWait, onFrame, clocks } from './clocks.js';
+import { wait as clockWait, onFrame, clocks, TEST } from './clocks.js';
 import { on as onInput } from './input.js';
 
 export const { gsap } = Bhava;
@@ -20,6 +20,7 @@ export async function A_(p) { const id = G.run; const r = await p; guard(id); re
 export async function wait(s, clock = 'story') { const id = G.run; await clockWait(s, clock); guard(id); }
 /** Wait for a tap after at least min seconds; resolves early on a tap, or after max seconds. */
 export function tapOrWait(max = 1e6, min = 0.3) {
+  if (TEST) max = Math.min(max, 0.8); // test runs play themselves
   const id = G.run, t0 = clocks.wall;
   return new Promise((res, rej) => {
     const offTap = onInput('tap', () => { if (clocks.wall - t0 >= min) done(); });

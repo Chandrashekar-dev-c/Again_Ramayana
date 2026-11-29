@@ -16,6 +16,7 @@ const bhava = join(root, 'vendor/bhava-js/src');
 export const PAGES = [
   { id: 'spike', entry: 'tests/spike.js', title: 'Bhava spike (F2)', note: 'Five questions the engine rests on. Pick a case.',
     cases: ['freeze', 'height', 'mouth', 'frozen-render', 'memory'] },
+  { id: 'game', entry: 'content/main.js', title: 'The slice (Stage 1)', note: 'The cold open through the first Ayodhya room. ?at=<shot> starts at a shot; ?debug=1 opens the shot list.' },
   { id: 'shell', entry: 'tests/shell.js', title: 'Shell: clocks, screen, input (F3, F4)', note: 'Tap, hold, drag, idle; pause; the debug bar.' },
 ];
 

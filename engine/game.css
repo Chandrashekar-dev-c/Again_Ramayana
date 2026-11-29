@@ -200,7 +200,7 @@
 .m-mark .halo{fill:none;stroke:#e8b23a;stroke-width:3;stroke-dasharray:10 7}
 @keyframes glowp{50%{opacity:.55}}
 .m-icon.lent{animation:glowp 1s ease-in-out infinite}
-.room-string .str{stroke:#f2c14e;stroke-width:4;stroke-linecap:round;filter:url(#ar-glow);animation:glowp 1.4s ease-in-out infinite}
+.room-string .str{fill:#f2c14e;filter:url(#ar-glow);animation:glowp 1.4s ease-in-out infinite}
 .room-string .knob{fill:#e8b23a;stroke:#2a1d17;stroke-width:2}
 .hint-btn{position:absolute;right:10%;top:4.5%;width:5%;aspect-ratio:1;border-radius:50%;background:#fbf3e2;border:2px solid #2a1d17;display:grid;place-items:center;font:700 calc(var(--u,8px)*2.4) Kalam,cursive;color:#2a1d17;cursor:pointer}
 .rewind-wash{position:absolute;inset:0;background:rgba(160,120,70,.0);display:grid;place-items:center;transition:background .5s;pointer-events:none}

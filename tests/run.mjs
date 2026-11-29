@@ -136,6 +136,54 @@ TESTS['speed:spike-freeze'] = async () => {
   return [t > BUDGET.workMs ? fail(`speed: ${t.toFixed(1)} ms a frame, budget ${BUDGET.workMs}`) : `speed: ${t.toFixed(1)} ms a frame (budget ${BUDGET.workMs} ms, desktop)`];
 };
 
+// The slice (V14): walk a stretch of shots in test mode (every stage plays itself) and check it reaches its end
+// without a page error. Each stretch starts at a shot with ?at= so the runs stay short.
+const shotNow = () => { const d = window.__G && window.__G.director; return d && d.shots[d.i] ? d.shots[d.i].id : ''; };
+function stretch(name, from, to, { q = '', snaps = [], secs = 420 } = {}) {
+  TESTS['game:' + name] = async () => {
+    const { p, errors } = await open('game', 'at=' + from + (q ? '&' + q : ''));
+    const lines = [], seen = [];
+    for (const want of [...snaps.map((s) => s[0]), to]) {
+      const ok = await stepUntil(p, new Function(`return (${shotNow})() === ${JSON.stringify(want)}`), 60 * secs);
+      if (!ok) { lines.push(fail(`game ${name}: never reached shot ${want} (stuck at ${await p.evaluate(shotNow)})`)); break; }
+      seen.push(want);
+      const sn = snaps.find((s) => s[0] === want);
+      if (sn && sn[2]) await stepUntil(p, new Function(`return !!(${sn[2]})`), 60 * 60);
+      if (sn) { await p.evaluate((n) => window.__step(n), sn[1]); lines.push(await snap(p, `game-${want}`)); }
+    }
+    lines.unshift(`reached ${seen.join(', ')}`);
+    if (errors.length) lines.push(fail(`game ${name}: page errors: ${errors.slice(0, 3).join(' | ')}`));
+    await p.close();
+    return lines;
+  };
+}
+stretch('coldopen', '1A', '8A', { snaps: [['1C', 240], ['6A3', 150]] });
+stretch('slip', '8A', 'L0', { snaps: [['12', 200]] });
+stretch('level1', 'L0', 'A1', { snaps: [['L2', 420], ['L4', 300]] });
+stretch('again', 'A1', '2.1', { snaps: [['A4', 300]] });
+stretch('room-cow', '2.1', 'end', { snaps: [['R2A1', 240, 'window.__G.room && window.__G.room.stringEl']] });
+TESTS['game:room-watchman'] = async () => {
+  // way two: stillness off the sleeping watchman; the room must be solved, not failed
+  const { p, errors } = await open('game', 'at=R2A1&way=2');
+  const ok = await stepUntil(p, () => window.__G && window.__G.room && window.__G.room.done, 60 * 60);
+  const r = await p.evaluate(() => ({ fails: window.__G.room?.fails, lent: window.__G.room?.things.find((t) => t.id === 'cart')?.lent }));
+  await p.close();
+  const lines = [ok ? `solved with the watchman's stillness, ${r.fails} fails` : fail('game room-watchman: room not solved')];
+  if (errors.length) lines.push(fail('game room-watchman: page errors: ' + errors.slice(0, 3).join(' | ')));
+  return lines;
+};
+TESTS['game:room-fail'] = async () => {
+  // leave the cart alone: it reaches the crowd, the room fails and rewinds, and the cart is back up the hill
+  const { p, errors } = await open('game', 'at=R2A1&way=none');
+  const ok = await stepUntil(p, () => window.__G && window.__G.room && window.__G.room.fails > 0 && !window.__G.room.failing, 60 * 60);
+  const r = await p.evaluate(() => ({ x: window.__G.room.state.cart.x / window.__G.W, crowd: window.__G.room.state.crowdX / window.__G.W }));
+  await p.close();
+  const lines = [ok ? `failed once and rewound: cart at ${r.x.toFixed(2)} of the lane, crowd at ${r.crowd.toFixed(2)}` : fail('game room-fail: the cart never reached the crowd')];
+  if (ok && r.x > r.crowd - 0.05) lines.push(fail('game room-fail: the rewind did not put the cart back'));
+  if (errors.length) lines.push(fail('game room-fail: page errors: ' + errors.slice(0, 3).join(' | ')));
+  return lines;
+};
+
 for (const [name, run] of Object.entries(TESTS)) {
   if (ONLY && name !== ONLY) continue;
   let lines;

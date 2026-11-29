@@ -3,6 +3,7 @@
 // Ported from the first build and moved onto the Stage 0/1 engine (clocks, run tokens, no setTimeout).
 import * as Bhava from 'bhava-js';
 import { G, gsap, wait, A_, guard, each, onClear, svgEl, svgHTML, clamp, div } from '../engine/game.js';
+import { TEST } from '../engine/clocks.js';
 import { setPlace, cast, carryVeena, toPct } from '../engine/scene.js';
 import { cue, synth as S } from '../engine/audio.js';
 import { on as onInput } from '../engine/input.js';
@@ -87,7 +88,8 @@ export async function setupThrone({ narada = 'none' } = {}) {
   if (narada === 'asleep') { T.n = cast('narada', 0.85, { face: -1 }); asleep(T); }
   G.throne = T;
   onClear(() => { G.throne = null; });
-  placeholderTag(G.screen.hud, 'Ravana: procedural stand-in, child body', 0.02, 0.86);
+  const tag = placeholderTag(G.screen.hud, 'Ravana: procedural stand-in, child body', 0.02, 0.86);
+  onClear(() => tag.remove());
   return T;
 }
 export function instrumentOn(r) {
@@ -163,7 +165,7 @@ export function holdString(label = 'HOLD', { secs = 2 } = {}) {
     const offs = [onInput('hold', () => { down = true; S.pluck(S.note(0, 1), { vol: 0.15 }); }), onInput('holdend', () => { down = false; })];
     const stop = each((dt) => {
       if (id !== G.run) { cleanup(); return rej(Object.assign(new Error('abort'), { abort: true })); }
-      held = clamp(held + (down ? dt : -dt * 1.5), 0, secs);
+      held = clamp(held + (down || TEST ? dt : -dt * 1.5), 0, secs);
       fill.style.width = (held / secs) * 100 + '%';
       t.classList.toggle('down', down);
       if (held >= secs) { cleanup(); res(); }
@@ -202,7 +204,7 @@ export function pixelate({ px = 7, every = 0.2 } = {}) {
     const c = full.getContext('2d');
     for (const k of ['sky', 'back', 'mid', 'front', 'fx']) if (L.cv[k]) c.drawImage(L.cv[k], 0, 0);
     small.width = sw; small.height = sh;
-    const s = small.getContext('2d'); s.imageSmoothingEnabled = true; s.drawImage(full, 0, 0, sw, sh);
+    const s = small.getContext('2d', { willReadFrequently: true }); s.imageSmoothingEnabled = true; s.drawImage(full, 0, 0, sw, sh);
     const d = s.getImageData(0, 0, sw, sh), a = d.data;
     for (let i = 0; i < a.length; i += 4) { a[i] = Math.round(a[i] / 42) * 42; a[i + 1] = Math.round(a[i + 1] / 42) * 42; a[i + 2] = Math.round(a[i + 2] / 52) * 52; }
     s.putImageData(d, 0, 0);

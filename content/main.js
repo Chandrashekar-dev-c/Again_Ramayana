@@ -1,0 +1,47 @@
+// The game page (V14): the playable slice, from the cold open through the first Ayodhya room.
+// ?test=1 plays itself; ?at=<shot id> starts at a shot (previews and tests); ?debug=1 opens the debug bar.
+import '../cast/cast.js';
+import './places.js';
+import { boot, landscapeReady, placeholderTag } from '../engine/boot.js';
+import { G } from '../engine/game.js';
+import { makeScene } from '../engine/scene.js';
+import { TEST } from '../engine/clocks.js';
+import { startAudio, loadVoiceManifest } from '../engine/audio.js';
+import { Director } from '../engine/director.js';
+import { titleScreen, pauseMenu } from '../engine/menus.js';
+import { save, load } from '../engine/save.js';
+import { bakeRavanaHeads } from '../cast/heads.js';
+import coldopen from './shots/coldopen.js';
+import slip from './shots/slip.js';
+import level1 from './shots/level1.js';
+import again from './shots/again.js';
+import ch2a from './shots/ch2a.js';
+
+// where a Continue picks up: the start of each stretch
+const CHECKPOINTS = ['1A', '8A', 'L0', 'L1', 'L2', 'L3', 'L4', 'A1', '2.1', 'R2A1'];
+
+const s = await boot({ world: false });
+await landscapeReady(s.game);
+makeScene(s, { place: 'mahati-void', time: 19.5 });
+startAudio();
+placeholderTag(s.hud, 'Narada and the cast: procedural stand-ins; all sound is synth placeholder; no voices yet', 0.02, 0.92);
+loadVoiceManifest().catch(() => {}); // no voice files yet: every line runs silent on its script timing
+const heads = bakeRavanaHeads(G.SC * 1.05).catch(() => {}); // the nine heads, baked once in the background
+
+if (TEST) window.__G = G;
+const shots = [...coldopen, ...slip, ...level1, ...again, ...ch2a];
+const director = (G.director = new Director(shots, {
+  onShot(shot) { if (CHECKPOINTS.includes(shot.id)) save({ shot: shot.id }); },
+  onEnd() { save({ shot: '1A' }); director.play(0); },
+}));
+pauseMenu({ onRestart: () => director.jump(director.i) });
+
+const q = new URLSearchParams(location.search);
+let at = q.get('at');
+if (!at && !TEST) {
+  const saved = await load();
+  const pick = await titleScreen({ canContinue: !!(saved && saved.shot && saved.shot !== '1A') });
+  if (pick === 'continue') at = saved.shot;
+}
+await heads;
+director.play(at || 0);
