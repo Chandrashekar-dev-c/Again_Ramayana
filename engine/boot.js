@@ -1,4 +1,5 @@
 // Shared start-up for every page: screen, loop, input, debug bar, and (optionally) a World and Narada's front stage.
+import { keepWorldSize } from './resize.js';
 import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
 import { makeScreen } from './screen.js';
@@ -31,9 +32,7 @@ export async function boot(opts = {}) {
   w.layers.clockEl.style.display = 'none';
   w.dayRun = false;
   attachWorld(w);
-  // keep the World's canvases matched to the frame when the phone turns or the address bar slides
-  let lastW = s.game.clientWidth;
-  addEventListener('resize', () => { const nw = s.game.clientWidth; if (nw > 200 && nw !== lastW) { lastW = nw; w.resize(); } });
+  keepWorldSize(w, s.game);
   const front = new Bhava.Stage(s.front, { width: w.W, height: w.H, groundY: w.GY, background: 'none', boil: false, step: 'ones' });
   return { ...s, Bhava, w, frontStage: front };
 }

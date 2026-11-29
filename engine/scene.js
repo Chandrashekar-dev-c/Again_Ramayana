@@ -1,6 +1,7 @@
 // The scene: one painted World for the page, Narada's front stage over it, our own SVG layers, cinema bars,
 // and the calls shots use to put in a place and a cast. Places are prebaked one ahead (V5) and every figure and
 // drawing a shot makes is cleared when the next place goes in.
+import { keepWorldSize } from './resize.js';
 import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
 import { G, A_, svgEl, onClear } from './game.js';
@@ -23,8 +24,7 @@ export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   G.over = svgEl('g', { class: 'ar-over' }, G.stage.layers.fx);
   G.frontUnder = svgEl('g', {}, G.front.layers.bg);
   G.frontOver = svgEl('g', {}, G.front.layers.fx);
-  let lastW = screen.game.clientWidth;
-  addEventListener('resize', () => { const nw = screen.game.clientWidth; if (nw > 200 && nw !== lastW) { lastW = nw; w.resize(); } });
+  keepWorldSize(w, screen.game);
   return G;
 }
 
