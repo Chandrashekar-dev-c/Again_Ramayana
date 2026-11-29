@@ -347,3 +347,5 @@ html[data-quality=low] .room-string .str{filter:none}
 .deck-fan i.glow{background:linear-gradient(135deg,#f2c14e,#d9662a);box-shadow:0 0 26px #f2c14e;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10%;clip-path:polygon(0 0,100% 0,100% 88%,78% 96%,56% 90%,34% 100%,14% 92%,0 98%);pointer-events:auto;cursor:pointer}
 .deck-fan i.glow b{font:600 clamp(9px,1.2vw,15px) Kalam,system-ui;color:#2a1d17;text-align:center}
 .deck-text{position:absolute;left:0;right:0;bottom:8%;z-index:31;display:flex;justify-content:center;gap:2.5em;color:#fbf3e2;font:500 clamp(10px,1.4vw,16px) system-ui;pointer-events:none}
+.deck-bg{position:absolute;inset:0;z-index:29;background:radial-gradient(ellipse at 50% 45%,#3a2a20,#120c08 70%)}
+.deck-text{font-family:Kalam,cursive}

@@ -215,6 +215,7 @@ const CARDS = ['Mithila', 'The exile', 'Panchavati', 'Lanka', 'The bridge'];
 const s213 = {
   id: '2.13', title: 'The deck (the paywall)', bars: false,
   async run() {
+    const bg = div('deck-bg', G.screen.game); onClear(() => bg.remove()); // out of black: the deck on a dark cloth (opaque, so the fade under it never shows)
     G.blackout.classList.remove('on');
     const d = div('deck-fan ui', G.screen.game, CARDS.slice(0, 2).map((c) => `<i class="down" title="${c}"></i>`).join('') + '<i class="glow"><b>The Boyhood</b></i>' + CARDS.slice(2).map((c) => `<i class="down" title="${c}"></i>`).join(''));
     onClear(() => d.remove());
