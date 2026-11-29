@@ -1,7 +1,9 @@
 // The Director (V2): plays a shot list on the story clock. A shot is data plus its staging:
-//   { id: '1A', title, place, time, weather, bars, enter, prebake, setup, run }
+//   { id: '1A', title, kind, place, time, weather, bars, enter, prebake, setup, run }
+//     kind                a scene kind (engine/kinds.js): cinematic, dialogue, aside, gameplay, card, montage, painful, restored
 //     place/time/weather  where it happens (put in before run unless the place is already showing)
-//     enter               'cut' (default) | 'fade' (from black) | 'flash' | 'wipe' | 'whip': Bhava cuts or a fade
+//     enter               'cut' (default) | 'fade' (from black) | 'flash' | 'wipe' | 'whip': Bhava cuts or a fade, or
+//                         one of our transitions (engine/transitions.js): 'smash' | 'ripple' | 'torn' | 'palm' | 'whip-pan'
 //     prebake             the next shot's place, painted in the background now so its cut never waits
 //     setup(ctx)          builds the shot's starting state if it isn't there (so a jump or a scrub can land here)
 //     run(ctx)            the staging: timed beats (wait) and event beats (a line ending, a tap, a room solved)
@@ -12,6 +14,8 @@ import { setPlace, prebake, cinema, clearScene } from './scene.js';
 import { clearSpeech } from './speech.js';
 import { wait as clockWait, clocks } from './clocks.js';
 import { debugButton, debugLine } from './debug.js';
+import { enterKind, exitKind } from './kinds.js';
+import { transition } from './transitions.js';
 
 export class Director {
   constructor(shots, { onShot, onEnd } = {}) {
@@ -29,11 +33,15 @@ export class Director {
   async jump(i) {
     G.run++; // stops whatever was running
     clearSpeech();
+    if (this.cur) { exitKind(this.cur); this.cur = null; }
     const my = G.run;
     this.i = i;
     const shot = this.shots[i];
     if (!shot) return;
     try {
+      const kind = enterKind(shot); // scene kind presets (M12) fill in the shot's defaults
+      this.cur = shot;
+      if (kind.prebakeNext && this.shots[i + 1]?.place) prebake(this.shots[i + 1].place);
       await this.enter(shot, my);
       if (my !== G.run) return;
       this.onShot && this.onShot(shot, i);
@@ -55,7 +63,9 @@ export class Director {
     if (fade) G.blackout.classList.add('on');
     if (shot.place) {
       const same = G.world.place?.id === shot.place && shot.keep;
-      if (!same) await setPlace(shot.place, { time: shot.time, weather: shot.weather, cut: ['flash', 'wipe', 'whip'].includes(shot.enter) ? shot.enter : null });
+      const ours = { smash: 'smash', ripple: 'ripple', torn: 'torn', palm: 'palm', 'whip-pan': 'whip' }[shot.enter];
+      const put = () => setPlace(shot.place, { time: shot.time, weather: shot.weather, cut: ['flash', 'wipe', 'whip'].includes(shot.enter) ? shot.enter : null });
+      if (!same) await (ours ? transition(ours, { then: put }) : put());
     } else if (!shot.keep) clearScene();
     if (my !== G.run) throw new Abort();
     if (fade) { await clockWait(0.05, 'wall'); G.blackout.classList.remove('on'); }

@@ -15,11 +15,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist'), snaps = join(root, 'tests/snapshots'), out = join(root, 'tests/out');
 mkdirSync(snaps, { recursive: true }); mkdirSync(out, { recursive: true });
 const UPDATE = process.argv.includes('--update');
-const ONLY = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const ONLY = process.argv.slice(2).filter((a) => !a.startsWith('--')); // one or more test names
 const BUDGET = { workMs: 12, memoryMB: 400, snapDiff: 0.02 }; // desktop headless; the phone pass (V15) sets the real ones
 
 const fails = [];
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const browser = await chromium.launch({ ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}), args: ['--js-flags=--expose-gc'] });
 const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
 await ctx.addInitScript(() => {
   // seed Math.random before any module runs, so every run paints the same frames
@@ -28,10 +28,11 @@ await ctx.addInitScript(() => {
 });
 
 const url = (page, q) => pathToFileURL(join(dist, page + '.html')).href + '?test=1&seed=1' + (q ? '&' + q : '');
-async function open(page, q) {
-  const p = await ctx.newPage();
+async function open(page, q, fresh) {
+  // fresh: its own context, so saved habits from earlier tests (an ink-blotted favourite) can't leak in
+  const p = await (fresh ? await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }) : ctx).newPage();
   const errors = [];
-  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('pageerror', (e) => (errors.push(e.message), process.env.STACK && console.log(e.stack)));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await p.goto(url(page, q));
   await p.waitForFunction(() => typeof window.__step === 'function');
@@ -205,8 +206,145 @@ TESTS['game:room-fail'] = async () => {
   return lines;
 };
 
+// The moments lab (Stage 2): every moment, verb and system, driven through window.__lab.
+async function lab() {
+  const { p, errors } = await open('lab', '', true);
+  await stepUntil(p, () => window.__lab && window.__lab.room.rewinder, 60 * 20);
+  await p.evaluate(() => window.__step(120));
+  const freeze = async () => { await p.evaluate(() => { const R = window.__lab.room; if (!R.frozen) R.freeze(); }); await stepUntil(p, () => !!window.__lab.room.frozen, 60 * 5); };
+  const thaw = async (secs = 4) => { await p.evaluate(() => window.__lab.room.frozen && window.__lab.room.frozen.thaw('player')); await p.evaluate((n) => window.__step(n), 60 * secs); };
+  const touch = (...ids) => p.evaluate((ids) => { const R = window.__lab.room; return ids.map((id) => { const r = R.moments.touch(R.things.find((t) => t.id === id)); return r ? Object.keys(r).find((k) => k !== 'from' && k !== 'to' && k !== 'rev' && k !== 'chain') : 'none'; }); }, ids);
+  const get = (id, keys) => p.evaluate(([id, keys]) => { const t = window.__lab.room.things.find((q) => q.id === id); return Object.fromEntries(keys.map((k) => [k, typeof t[k] === 'number' ? Math.round(t[k] * 100) / 100 : t[k]])); }, [id, keys]);
+  const ground = (x) => p.evaluate((x) => Math.round(window.__G.world.groundAt(x)), x);
+  return { p, errors, freeze, thaw, touch, get, ground };
+}
+const check = (lines, ok, msg) => lines.push(ok ? 'ok   ' + msg : fail('lab: ' + msg));
+TESTS['lab:moments'] = async () => {
+  const L = await lab(), lines = [];
+  const before = { stone: await L.get('stone', ['cx', 'foot']), ball: await L.get('ball', ['cx']), door: await L.get('door', ['foot']), feather: await L.get('feather', ['cx', 'foot']) };
+  await L.freeze();
+  lines.push('touches: ' + (await L.touch('stone', 'ball', 'feather', 'stone', 'mango', 'feather', 'mouse', 'door')).join(' '));
+  await L.thaw();
+  const st = await L.get('stone', ['foot']), ball = await L.get('ball', ['cx']), door = await L.get('door', ['foot', 'sx']), fe = await L.get('feather', ['foot']);
+  check(lines, st.foot < before.stone.foot - 150, `floating: the stone rose to the ceiling (${before.stone.foot} -> ${st.foot})`);
+  check(lines, ball.cx > before.ball.cx + 100, `weight on the marked slope: the ball slid downhill (${before.ball.cx} -> ${ball.cx})`);
+  check(lines, Math.abs(fe.foot - (await L.ground(before.feather.cx))) < 3, `falling: the feather dropped off the ledge to the ground (${before.feather.foot} -> ${fe.foot})`);
+  check(lines, door.sx < 0.5 && Math.abs(door.foot - before.door.foot) < 1, `smallness: the door shrank where it stands (scale ${door.sx})`);
+  // sound wakes a sleeper; gold refuses; purple on gold lifts
+  await L.freeze();
+  lines.push('touches: ' + (await L.touch('bell', 'lamp', 'fire', 'pot')).join(' '));
+  const goldRefuses = (await L.touch('fire'))[0];
+  await L.thaw();
+  check(lines, (await L.get('sleeper', ['asleep'])).asleep === false, 'sound lent to the lamp woke the sleeper beside it');
+  check(lines, goldRefuses === 'refused', 'gold: the sacred fire refuses a lend');
+  check(lines, (await L.get('pot', ['heavy'])).heavy === true, 'purple weight lifted off the sacred fire and lent to the pot');
+  if (L.errors.length) lines.push(fail('lab moments: page errors: ' + L.errors.slice(0, 3).join(' | ')));
+  await L.p.close();
+  return lines;
+};
+TESTS['lab:verbs'] = async () => {
+  const L = await lab(), lines = [];
+  const flags = (f) => L.p.evaluate((f) => Object.assign(window.__lab.room.flags, { chain: false, reverse: false, two: false }, f), f);
+  // chain: lend the mango's falling to the bell, lift it off the bell again, lend it on to the feather
+  await flags({ chain: true });
+  await L.freeze();
+  const chain = await L.touch('mango', 'bell', 'bell', 'feather');
+  const log = await L.p.evaluate(() => window.__lab.room.moments.log.filter((e) => e.chain).length);
+  check(lines, chain.join() === 'lifted,lent,lifted,lent' && log >= 2, `chain: ${chain.join(' ')} (${log} chained steps logged)`);
+  await L.thaw();
+  // reverse: lift the bell's sound, flip it, lend it to the sleeper: it plays as hush
+  await flags({ reverse: true });
+  await L.freeze();
+  const r1 = await L.touch('bell');
+  const flipped = await L.p.evaluate(() => window.__lab.room.moments.flip());
+  const r2 = await L.touch('sleeper');
+  await L.thaw();
+  check(lines, flipped && (await L.get('sleeper', ['silent'])).silent === true, `reverse: the flipped sound played as hush on the sleeper (${r1} ${!!flipped} ${r2})`);
+  // hold two: two cards at once, and both fly home when the breath runs out
+  await flags({ two: true });
+  await L.freeze();
+  const two = await L.touch('stone', 'ball');
+  const hands = await L.p.evaluate(() => window.__lab.room.moments.hands.length);
+  await L.thaw();
+  check(lines, two.join() === 'lifted,lifted' && hands === 2, `hold two: ${hands} cards held`);
+  const home = await L.p.evaluate(() => ['stone', 'ball'].map((id) => window.__lab.room.things.find((t) => t.id === id).moments.length));
+  check(lines, home.join() === '1,1', 'unspent cards flew home to their sources on thaw');
+  if (L.errors.length) lines.push(fail('lab verbs: page errors: ' + L.errors.slice(0, 3).join(' | ')));
+  await L.p.close();
+  return lines;
+};
+TESTS['lab:systems'] = async () => {
+  const L = await lab(), lines = [], p = L.p;
+  // a fragment dragged onto the ball plays force at once and is spent
+  const x0 = (await L.get('ball', ['cx'])).cx;
+  await p.evaluate(() => { window.__lab.addFragment('force'); const R = window.__lab.room; R.lendFragment(R.things.find((t) => t.id === 'ball'), 'force'); window.__lab.P.fragments.pop(); });
+  await p.evaluate(() => window.__step(120));
+  check(lines, Math.abs((await L.get('ball', ['cx'])).cx - x0) > 60, 'fragment: force played at once on the ball');
+  // ink: the favourite moment is sealed and refuses
+  await p.evaluate(() => { for (let i = 0; i < 3; i++) window.__lab.habit('lend', 'stillness'); window.__lab.room.moments.inkBlot('stillness'); });
+  await L.freeze();
+  check(lines, (await L.touch('sleeper'))[0] === 'refused', 'ink blot: the sleeper\'s stillness is sealed');
+  await L.thaw(1);
+  // pause is the freeze, with a hint button
+  const paused = await p.evaluate(() => { window.__lab.pm.open(); const r = { frozen: document.getElementById('game').classList.contains('frozen'), hint: !!document.querySelector('[data-a=hint]') }; window.__lab.pm.close(); return r; });
+  check(lines, paused.frozen && paused.hint, 'pause: the world freezes and offers a hint');
+  // skins, transitions, effects, camera, survive, quality: each runs without an error
+  const ran = await p.evaluate(async () => {
+    const L = window.__lab, out = [];
+    for (const k of ['strategy', 'footage', 'studio', 'soap', 'kitchen']) { L.setSkin(k); out.push(k); }
+    L.setSkin(null);
+    const go = (pr) => { const t = Date.now(); return Promise.race([pr, new Promise((r) => { const f = () => (Date.now() - t > 4000 ? r('timeout') : (window.__step(10), setTimeout(f, 0))); f(); })]); };
+    for (const k of ['smash', 'whip', 'ripple', 'torn', 'palm']) out.push(k + ':' + ((await go(L.transition(k, { then: async () => {} }))) || 'ok'));
+    for (const k of ['flashback', 'crack', 'strings', 'inkBlot', 'eightBit', 'cardFold', 'again']) out.push(k + ':' + ((await go(L.runEffect(k))) || 'ok'));
+    for (const k of ['ots', 'crash', 'grid', 'wide']) out.push(k + ':' + ((await go(L.runCam(k))) || 'ok'));
+    out.push('survive:' + (await go(L.holdAndSurvive(L.room.narada, [{ t: 0.2, dur: 0.6, strength: 1, pull: 1 }]))));
+    L.quality.set('low'); out.push('decor:' + L.quality.decor); L.quality.set('high');
+    return out;
+  });
+  lines.push(ran.join(' '));
+  check(lines, !ran.some((r) => r.includes('timeout')) && ran.includes('survive:survived') && ran.includes('decor:0.3'), 'every skin, transition, effect and camera move ran');
+  if (L.errors.length) lines.push(fail('lab systems: page errors: ' + L.errors.slice(0, 3).join(' | ')));
+  await p.close();
+  return lines;
+};
+// Budgets (M13): frame cost in the busiest pages, against the plan's numbers (desktop headless: a guard rail; the
+// phone reading is the real one).
+for (const [name, page, q, ready] of [['lab', 'lab', '', () => window.__lab && window.__lab.room.rewinder], ['room', 'game', 'at=R2A1', () => window.__G && window.__G.room && window.__G.room.rewinder]]) {
+  TESTS['budget:' + name] = async () => {
+    const { p } = await open(page, q);
+    await stepUntil(p, ready, 60 * 30);
+    const r = await p.evaluate(() => { const f = []; for (let i = 0; i < 240; i++) { const a = performance.now(); window.__step(1); f.push(performance.now() - a); } f.sort((a, b) => a - b); return { avg: f.reduce((a, b) => a + b) / f.length, worst: f[Math.floor(f.length * 0.99)], mem: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : 0 }; });
+    await p.close();
+    const lines = [`average ${r.avg.toFixed(1)} ms, worst ${r.worst.toFixed(1)} ms, heap ${r.mem.toFixed(0)} MB`];
+    if (r.avg > 16) lines.push(fail(`budget ${name}: average frame ${r.avg.toFixed(1)} ms over 16`));
+    if (r.worst > 33) lines.push(fail(`budget ${name}: worst frame ${r.worst.toFixed(1)} ms over 33`));
+    if (r.mem > 250) lines.push(fail(`budget ${name}: heap ${r.mem.toFixed(0)} MB over 250`));
+    return lines;
+  };
+}
+// Soak (M13): jump around the slice for SOAK_MIN minutes (default 1 here; `npm run soak` runs 60) and fail if
+// memory climbs or frames get slower from the first lap to the last.
+TESTS['soak'] = async () => {
+  const mins = Number(process.env.SOAK_MIN || 1);
+  const { p, errors } = await open('game', 'at=1A');
+  const ids = ['1C', '5B', '7A', '10', '12', 'L1', 'L2', 'L4', 'A4', '2.2', 'R2A1'];
+  const lap = async () => {
+    for (const id of ids) { await p.evaluate((id) => { window.__G.director.jump(window.__G.director.index.get(id)); }, id); for (let k = 0; k < 6; k++) { await p.evaluate(() => window.__step(50)); await p.waitForTimeout(5); } }
+    return p.evaluate(() => { if (window.gc) window.gc(); const a = performance.now(); window.__step(60); return { ms: (performance.now() - a) / 60, mem: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : 0 }; });
+  };
+  const t0 = Date.now(), laps = [];
+  while (Date.now() - t0 < mins * 60e3) laps.push(await lap());
+  await p.close();
+  const a = laps[1] || laps[0], b = laps[laps.length - 1];
+  const lines = [`${laps.length} laps in ${mins} min: heap ${a.mem.toFixed(0)} -> ${b.mem.toFixed(0)} MB, frame ${a.ms.toFixed(1)} -> ${b.ms.toFixed(1)} ms`];
+  if (b.mem > a.mem * 1.35 + 20) lines.push(fail(`soak: memory climbed ${a.mem.toFixed(0)} -> ${b.mem.toFixed(0)} MB`));
+  if (b.ms > a.ms * 1.6 + 2) lines.push(fail(`soak: frames slowed ${a.ms.toFixed(1)} -> ${b.ms.toFixed(1)} ms`));
+  if (errors.length) lines.push(fail('soak: page errors: ' + errors.slice(0, 3).join(' | ')));
+  return lines;
+};
+
 for (const [name, run] of Object.entries(TESTS)) {
-  if (ONLY && name !== ONLY) continue;
+  if (ONLY.length && !ONLY.includes(name)) continue;
   let lines;
   try { lines = await run(); } catch (e) { lines = [fail(`${name}: ${e.message}`)]; }
   console.log(`\n${name}\n  ` + lines.join('\n  '));

@@ -1,30 +1,36 @@
 // A room (U1): one side-on screen, read left to right. Narada walks in from the left; a string glows where he can
 // freeze; sources of moments on one side, the problem on the other; the exit on the right.
-// The player taps the ground to walk, taps the string to freeze, taps things in the freeze to lift and lend, taps
-// the string again (or runs out of breath) to thaw. A fail rewinds (V10).
+// The player taps the ground to walk, taps the string to freeze, taps things in the freeze to lift and lend (and a
+// held card to flip it, once reverse is unlocked), taps the string again (or runs out of breath) to thaw. On thaw
+// every lent moment plays out (engine/moment-fx.js), then the room reads the result. A fail rewinds (V10).
 //
 // A room definition (content/rooms/*.js) gives data plus its own staging:
-//   { id, place, time, breath, string: { x }, start: { x }, ground: { surfaces, ceiling }, hint: { thing, line },
+//   { id, place, time, breath, string: { x }, start: { x }, ground: { surfaces, ceiling, slopes, water }, reach,
+//     hint: { thing, line }, flags: { chain, reverse, two } (on top of the saved profile's),
+//     ink: { tag: lineId } (U13: the head ink-blots the player's favourite moment, with that line), fragment: tag,
 //     build(R)   make the things (R.thing(spec)) and the cast; return nothing
 //     intro(R)   the opening beat (the cart breaks loose)
 //     tick(R, dt) the problem moving while the world runs (call R.fail() when it wins)
-//     thaw(R)    read what was lent (thing.lent) and play the outcome; return 'solved' | 'fail' | null
+//     thaw(R)    read what was lent (thing.lent) after it played; return 'solved' | 'fail' | null
 //     take(R) / give(R, s)  the room's own state for rewind snapshots }
 import * as Bhava from 'bhava-js';
 import { G, gsap, wait, A_, guard, each, svgEl, div, onClear, Abort } from './game.js';
 import { clocks } from './clocks.js';
 import { on as onInput } from './input.js';
 import { startFreeze } from './freeze.js';
-import { Moments, Thing } from './moments.js';
+import { Moments, Thing, icon } from './moments.js';
+import { playLent, playMoment } from './moment-fx.js';
 import { Ground } from './ground.js';
 import { Rewinder } from './rewind.js';
 import { line } from './lines.js';
 import { cue } from './audio.js';
 import { carryVeena } from './scene.js';
+import { P, habit, favourite, addFragment, loadProfile } from './profile.js';
+import { deck } from './deck.js';
 
 export class Room {
   constructor(def) {
-    this.def = def; this.things = []; this.state = {}; this.frozen = null; this.done = false; this.fails = 0;
+    this.def = def; this.things = []; this.state = {}; this.frozen = null; this.done = false; this.fails = 0; this.breaths = 0;
     this.ground = new Ground(def.ground);
   }
   thing(spec) { const t = new Thing(spec); this.things.push(t); return t; }
@@ -33,9 +39,14 @@ export class Room {
     const c = G.cam, cx = G.world.cam.x || 0, cy = G.world.cam.y || 0;
     return { x: ((p.x - c.tx) / c.z) * G.W + cx, y: ((p.y - c.ty) / c.z) * G.H + cy };
   }
+  /** Any thing under a point, glowing or not (fragments can go anywhere in the room). */
+  thingAt(x, y) { return this.things.find((t) => Math.abs(x - t.cx) < t.w * 0.8 && Math.abs(y - t.cy) < t.h * 0.8) || null; }
   /** Play the room until it is solved. */
   async play() {
     const d = this.def, run = G.run;
+    await loadProfile();
+    G.room = this;
+    onClear(() => { if (G.room === this) G.room = null; });
     // Narada lives on his own stage so a freeze never stops him; his feet follow the world's ground
     const n = (this.narada = new Bhava.Figure(G.front, 'narada', { x: (d.start?.x ?? 0.04) * G.W, scale: G.SC }));
     n.face(1); n.angleMode = 'auto';
@@ -44,18 +55,34 @@ export class Room {
     this.naradaLift = lift;
     each(() => { n.y = this.ground.floorBelow(n.x, n.y - 40) - lift.v; });
     onClear(() => { try { n.destroy(); } catch (e) { /* gone */ } });
-    this.moments = new Moments({ things: this.things, narada: n, reach: d.reach, onRefuse: (t) => this.refused(t) });
+    this.flags = { ...P.flags, ...(d.flags || {}) };
+    this.moments = new Moments({ things: this.things, narada: n, reach: d.reach, flags: this.flags, onRefuse: (t) => this.refused(t), onLend: (k, t) => habit('lend', k) });
     onClear(() => this.moments.destroy());
     d.build(this);
     this.drawString();
+    if (P.fragments.length || d.deck) this.deck = deck(this);
     this.rewinder = new Rewinder(() => ({ room: d.take ? d.take(this) : null, m: this.moments.snapshot() }), (s) => this.restore(s));
     // walk in from the left
     await A_(n.walkTo((d.start?.walk ?? 0.12) * G.W, { speed: 140 }));
+    await this.inkBlot();
     if (d.intro) await d.intro(this);
     this.bindInput();
     if (d.tick) each((dt) => { if (!clocks.frozen && !this.busy && !this.done) d.tick(this, dt); });
     await new Promise((res, rej) => { this.solved = res; this.abort = rej; each(() => { if (run !== G.run) rej(new Abort()); }); });
     guard(run);
+    await this.cleared();
+  }
+  /** U13: the moment the player lends most is splashed with ink in a room that asks for it; the head whispers. */
+  async inkBlot() {
+    const ink = this.def.ink;
+    if (!ink) return;
+    const fav = favourite('lend');
+    if (!fav || !ink[fav]) return;
+    const hit = this.moments.inkBlot(fav);
+    if (!hit.length) return;
+    cue('splat');
+    await wait(1);
+    await line(ink[fav], null).catch((e) => { if (!e.abort) throw e; });
   }
   drawString() {
     const x = this.def.string.x * G.W, y = this.ground.ground(x);
@@ -73,6 +100,8 @@ export class Room {
     const s = this.toStage(p), n = this.narada;
     const onString = Math.abs(s.x - this.stringX) < 46 && s.y > this.ground.ground(this.stringX) - 260;
     if (this.frozen) {
+      const ci = this.moments.hitCard(s.x, s.y);
+      if (ci >= 0 && this.moments.flip(ci)) return; // reverse: tap the held card to flip it
       if (onString) { this.frozen.thaw('player'); return; }
       const t = this.moments.hit(s.x, s.y);
       if (!t) { this.walk(s.x); return; }
@@ -104,6 +133,7 @@ export class Room {
     this.busy = false;
     const f = (this.frozen = startFreeze({ breath: d.breath ?? 8 }));
     if (!f) return;
+    this.breaths++;
     this.moments.freezeStart(n.x);
     this.showHint(true);
     const why = await f.done;
@@ -111,12 +141,28 @@ export class Room {
     this.moments.freezeEnd();
     this.frozen = null;
     n.pose('stand', { duration: 0.2 });
+    this.moments.settle(); // a card still held flies home
+    await this.resolve(why);
+  }
+  /** Play what was lent, then let the room read it. */
+  async resolve(why) {
     this.busy = true;
     let out = null;
-    try { out = d.thaw ? await d.thaw(this, why) : null; } finally { this.busy = false; }
-    this.moments.settle();
+    try {
+      await playLent(this);
+      out = this.def.thaw ? await this.def.thaw(this, why) : null;
+    } finally { this.busy = false; }
+    for (const t of this.things) t.lent = [];
     if (out === 'solved') { this.done = true; cue('chime'); this.solved(); }
     else if (out === 'fail') await this.fail();
+  }
+  /** A fragment dragged from the deck (U12): it plays at once, outside a freeze. */
+  async lendFragment(t, tag) {
+    if (this.busy || this.done) return;
+    this.moments.log.push({ fragment: tag, to: t.id });
+    habit('lend', tag);
+    t.lent.push(tag);
+    await this.resolve('fragment');
   }
   async fail() {
     if (this.failing) return;
@@ -133,28 +179,47 @@ export class Room {
     for (const t of this.things) t.lent = [];
     if (this.def.give) await this.def.give(this, s.room);
   }
+  /** U21: room cleared. Marks over the exit if earned (fewest breaths, no rewind) and a fragment flies to the deck. */
+  async cleared() {
+    const d = this.def, marks = [];
+    if (this.breaths <= (d.par ?? 1)) marks.push('lungs');
+    if (!this.fails) marks.push('no rewind');
+    const box = div('cleared ui', G.screen.hud, marks.map((m) => `<span class="mark">${m === 'lungs' ? '◯' : '↺̸'} ${m}</span>`).join(''));
+    onClear(() => box.remove());
+    gsap.from(box.children, { scale: 0, duration: 0.35, stagger: 0.15, ease: 'back.out' });
+    if (d.fragment) {
+      addFragment(d.fragment);
+      const g = icon(d.fragment, G.frontOver, G.W * 0.8, G.H * 0.4, 1.6);
+      await A_(new Promise((r) => gsap.to(g, { x: G.W * 0.06, y: G.H * 0.9, scale: 0.8, duration: 1, ease: 'power2.in', onComplete: () => { g.remove(); r(); } })));
+      this.deck ? this.deck.draw() : (this.deck = deck(this));
+    } else await wait(1);
+    habit('room', marks.length === 2 ? 'clean' : 'messy');
+  }
   refused(t) {
-    if (this.saidGold) return;
+    if (t.sealed || this.saidGold) return;
     this.saidGold = true;
     line('U3.1', this.narada).catch(() => {});
   }
+  /** The hint (U10): Narada walks to the room's hint thing and points, with one dry line. Used by the freeze's ?
+   *  button and by pause (M5). */
+  async hint() {
+    const h = this.def.hint, n = this.narada;
+    const t = h && this.things.find((q) => q.id === h.thing);
+    if (!t) return;
+    this.busy = true;
+    try {
+      await this.walk(t.cx - 80, 240);
+      n.pose('point', { duration: 0.2 });
+      n.lookAt(t.cx, t.cy);
+      if (h.line) await line(h.line, n, { kind: 'card' });
+    } catch (err) { if (!err.abort) throw err; } finally { this.busy = false; n.pose('stand', { duration: 0.2 }); }
+  }
   showHint(on) {
-    const h = this.def.hint;
-    if (!h) return;
+    if (!this.def.hint) return;
     if (!on) { this.hintBtn && this.hintBtn.remove(); this.hintBtn = null; return; }
     const b = (this.hintBtn = div('hint-btn ui', G.screen.hud, '?'));
     b.title = 'Hint';
-    b.onpointerdown = async (e) => {
-      e.stopPropagation(); b.remove();
-      const t = this.things.find((q) => q.id === h.thing), n = this.narada;
-      this.busy = true;
-      try {
-        await this.walk(t.cx - 80, 240);
-        n.pose('point', { duration: 0.2 });
-        n.lookAt(t.cx, t.cy);
-        if (h.line) await line(h.line, n, { kind: 'card' });
-      } catch (err) { if (!err.abort) throw err; } finally { this.busy = false; n.pose('stand', { duration: 0.2 }); }
-    };
+    b.onpointerdown = (e) => { e.stopPropagation(); b.remove(); this.hint(); };
   }
 }
-export { gsap };
+export { gsap, playMoment };

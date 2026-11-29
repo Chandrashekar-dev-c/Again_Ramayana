@@ -4,6 +4,7 @@
 import * as Bhava from 'bhava-js';
 import { G, gsap, wait, A_, guard, each, onClear, svgEl, svgHTML, clamp, div } from '../engine/game.js';
 import { TEST } from '../engine/clocks.js';
+import { effect } from '../engine/effects.js';
 import { setPlace, cast, carryVeena, toPct } from '../engine/scene.js';
 import { cue, synth as S } from '../engine/audio.js';
 import { on as onInput } from '../engine/input.js';
@@ -186,37 +187,8 @@ export function tornBurst(x, y, { n = 26, colors = ['#e8b23a', '#8a1f22', '#c874
 export function cardHTML(title, sub, { colors = ['#f2c14e', '#d9662a'], torn = false } = {}) {
   return `<div class="card ${torn ? 'torn' : ''}" style="--c1:${colors[0]};--c2:${colors[1]}"><div class="art"></div><b>${title}</b><small>${sub}</small></div>`;
 }
-/**
- * Ravana's first rewrite (L4): the palace flips to 8-bit for a few seconds. The world's layers are drawn small,
- * posterised and blown up with hard pixels, refreshed a few times a second on the game clock.
- */
-export function pixelate({ px = 7, every = 0.2 } = {}) {
-  const w = G.world, L = w.layers, src = L.cv.sky;
-  const big = document.createElement('canvas');
-  big.className = 'pixel-view';
-  G.screen.cam.appendChild(big);
-  const small = document.createElement('canvas');
-  let live = true, busy = false;
-  const draw = () => {
-    if (!live || busy) return; busy = true;
-    const W = src.width, H = src.height, sw = Math.max(32, Math.round(W / (px * (W / G.game.clientWidth)))), sh = Math.round(sw * H / W);
-    const full = document.createElement('canvas'); full.width = W; full.height = H;
-    const c = full.getContext('2d');
-    for (const k of ['sky', 'back', 'mid', 'front', 'fx']) if (L.cv[k]) c.drawImage(L.cv[k], 0, 0);
-    small.width = sw; small.height = sh;
-    const s = small.getContext('2d', { willReadFrequently: true }); s.imageSmoothingEnabled = true; s.drawImage(full, 0, 0, sw, sh);
-    const d = s.getImageData(0, 0, sw, sh), a = d.data;
-    for (let i = 0; i < a.length; i += 4) { a[i] = Math.round(a[i] / 42) * 42; a[i + 1] = Math.round(a[i + 1] / 42) * 42; a[i + 2] = Math.round(a[i + 2] / 52) * 52; }
-    s.putImageData(d, 0, 0);
-    big.width = sw; big.height = sh;
-    big.getContext('2d').drawImage(small, 0, 0);
-    busy = false;
-  };
-  draw();
-  let acc = 0;
-  const stop = each((dt) => { acc += dt; if (acc >= every) { acc = 0; draw(); } });
-  return () => { live = false; stop(); big.remove(); };
-}
+/** Ravana's first rewrite (L4): the 8-bit effect plug-in (engine/effects.js). */
+export const pixelate = (o) => effect('eightBit', o);
 /** A placeholder card for something boarded but built in a later stage. */
 export async function laterCard(title, body) {
   const c = div('ph-card ui', G.screen.game, `<b>PLACEHOLDER</b><h3></h3><p></p><small>Tap to go on</small>`);

@@ -71,6 +71,11 @@ export const CUES = {
   crack: () => S.crack(0.3), step: () => S.step(0.12), pop: () => S.pop(500, 0.12), creak: () => S.creak(0.3),
   horn: () => S.horn({ times: 2, vol: 0.14 }), honks: () => S.horn({ times: 3, vol: 0.2 }),
   rewind: () => S.rewind(1.4), tear: () => S.tear(0.25), glitch: () => S.glitch(0.12), chiptune: () => S.chiptune(3),
+  // the moments (M1): one short placeholder sound each
+  splash: () => { S.whoosh(0.12, 0.35, false); S.pop(260, 0.1); }, thud: () => { S.crack(0.12); S.pop(120, 0.15); }, slide: () => S.whoosh(0.08, 0.8, false),
+  slam: () => { S.crack(0.35); S.pop(90, 0.2); }, bell: () => S.phrase([0, 7, 12], { gap: 0.02, oct: 2, vol: 0.3 }), shh: () => S.shh(0.1),
+  heat: () => S.whoosh(0.06, 0.9, true), frost: () => S.pop(1400, 0.06), shrink: () => S.whoosh(0.1, 0.4, true), grow: () => S.whoosh(0.1, 0.4, false),
+  'rewind.tick': () => S.pluck(S.note(4, 1) * 0.97, { vol: 0.25, slide: -3 }), splat: () => { S.pop(180, 0.15); S.whoosh(0.08, 0.3, false); },
   'title.sting': () => S.titleSting(), bird: () => S.bird(0), 'heads.turn': () => S.pop(340, 0.05),
 };
 /** Ambience and loops: return a stop function. */

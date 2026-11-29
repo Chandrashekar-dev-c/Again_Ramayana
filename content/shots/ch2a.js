@@ -66,7 +66,7 @@ const sRoom = {
   id: 'R2A1', title: 'Room: the runaway cart', place: 'ayodhya-lane', time: 8.2, enter: 'wipe',
   async run(ctx) {
     const room = (ctx.state.room = new Room(R2A1));
-    if (TEST) { G.room = room; autoSolve(room); } // test runs play themselves
+    if (TEST) { G.room = room; autoSolve(room).catch((e) => { if (!e.abort) throw e; }); } // test runs play themselves
     await room.play();
     // the exit opens; Narada walks out right
     room.narada.face(1);

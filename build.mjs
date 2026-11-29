@@ -17,6 +17,7 @@ export const PAGES = [
   { id: 'spike', entry: 'tests/spike.js', title: 'Bhava spike (F2)', note: 'Five questions the engine rests on. Pick a case.',
     cases: ['freeze', 'height', 'mouth', 'frozen-render', 'memory'] },
   { id: 'game', entry: 'content/main.js', title: 'The slice (Stage 1)', note: 'The cold open through the first Ayodhya room. ?at=<shot> starts at a shot; ?debug=1 opens the shot list.' },
+  { id: 'lab', entry: 'content/lab.js', title: 'Moments lab (Stage 2)', note: 'Every moment, the verbs, weather, skins, transitions, effects and camera moves in one room. Tap the string to freeze.' },
   { id: 'shell', entry: 'tests/shell.js', title: 'Shell: clocks, screen, input (F3, F4)', note: 'Tap, hold, drag, idle; pause; the debug bar.' },
 ];
 
@@ -25,7 +26,7 @@ const alias = {
   'bhava-js/world': join(bhava, 'bhava-world.js'),
   'bhava-js/ravana': join(bhava, 'addons/bhava-ravana.js'),
 };
-const base = { bundle: true, minify: true, format: 'esm', logLevel: 'warning', target: 'es2022', legalComments: 'none', alias, nodePaths: [join(root, 'node_modules')] };
+const base = { bundle: true, minify: !process.env.NOMIN, format: 'esm', logLevel: 'warning', target: 'es2022', legalComments: 'none', alias, nodePaths: [join(root, 'node_modules')] };
 const worker = (await build({ ...base, entryPoints: [join(bhava, 'world/bake-worker.js')], write: false })).outputFiles[0].text;
 
 let rev = 'local';

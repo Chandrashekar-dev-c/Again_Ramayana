@@ -57,7 +57,7 @@ export async function say(text, o = {}) {
       if (shown >= spans.length && !typed) { typed = true; }
       if (typed && clocks.wall - t0 >= read) {
         b.classList.add('ready');
-        if (speech.auto) { off(); stop(); res(); }
+        if (speech.auto || o.auto) { off(); stop(); res(); }
       }
     });
   });

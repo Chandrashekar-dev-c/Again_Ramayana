@@ -4,12 +4,34 @@
 import { G, gsap, A_ } from './game.js';
 
 export class Ground {
-  /** spec: { surfaces: [{ x0, x1, y }] in stage units (y = top of the surface), ceiling (stage y), edges: [x0, x1] } */
+  /**
+   * spec: { surfaces: [{ x0, x1, y }] in stage units (y = top of the surface), ceiling (stage y), edges: [x0, x1],
+   *         slopes: [{ x0, x1 }] the stretches where weight slides (U24: unmarked ground just holds it),
+   *         water: [{ x0, x1, y, bed }] extra pools (the place's own water from Bhava counts too) }
+   */
   constructor(spec = {}) {
     this.surfaces = spec.surfaces || [];
     this.ceiling = spec.ceiling ?? 30;
     this.edges = spec.edges || [20, G.W - 20];
+    this.slopes = spec.slopes || [];
+    this.pools = spec.water || [];
   }
+  /** The water surface over x, or null (M3). */
+  water(x) {
+    for (const p of this.pools) if (x >= p.x0 && x <= p.x1) return p.y;
+    const y = G.world.waterY ? G.world.waterY(x) : null;
+    return y ?? null;
+  }
+  /** The bottom of the water at x (where weight sinks to). */
+  bed(x) { for (const p of this.pools) if (x >= p.x0 && x <= p.x1) return p.bed ?? p.y + 120; return this.ground(x); }
+  /** Downhill direction at x on a marked slope: 1 (right), -1 (left), or 0 (not marked, or flat). */
+  downhill(x) {
+    if (!this.slopes.some((s) => x >= s.x0 && x <= s.x1)) return 0;
+    const d = this.ground(x + 20) - this.ground(x - 20);
+    return Math.abs(d) < 2 ? 0 : Math.sign(d);
+  }
+  /** Slope at x as rise per unit (positive going downhill to the right). */
+  slope(x) { return (this.ground(x + 20) - this.ground(x - 20)) / 40; }
   ground(x) { return G.world.groundAt(x); }
   /** The first floor at or below y under x: a surface, or the ground. */
   floorBelow(x, y) {

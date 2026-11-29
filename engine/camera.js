@@ -113,3 +113,63 @@ export function onScreen(t, aim = 'head') {
   const p = screenOf(t, aim);
   return { x: S.tx + S.z * p.x, y: S.ty + S.z * p.y, h: t && t.root ? heightOf(t) * S.z : 0 };
 }
+
+/* ---------- camera v2 (M7) ---------- */
+/**
+ * Over-the-shoulder: the listener's shoulder big and soft at one edge, the speaker framed past it.
+ * ots(narada, ravana) frames Ravana over Narada's shoulder.
+ */
+export function ots(over, at, o = {}) {
+  const left = over.x < at.x;
+  return shot([over, at], { aim: 'head', size: o.size ?? 1.05, at: left ? [0.62, 0.36] : [0.38, 0.36], over: o.over, ease: o.ease });
+}
+/** Crash zoom: a hard push onto a face with a small jolt at the end. */
+export async function crashZoom(target, o = {}) {
+  await shot(target, { aim: 'head', size: o.size ?? 2.2, at: o.at ?? [0.5, 0.42], over: o.over ?? 0.18, ease: 'power3.in' });
+  gsap.fromTo(el(), { y: 8 }, { y: 0, duration: 0.3, ease: 'elastic.out(1,0.35)' });
+}
+/** Reusable shot setups by name (architecture plan): a shot can say setup: 'two-shot-throne' and get its framing. */
+export const SETUPS = {};
+export function defineSetup(name, f) { SETUPS[name] = f; }
+export function setup(name, ...args) { const f = SETUPS[name]; return f ? f(...args) : shot(null); }
+
+/**
+ * The split-screen grid (the 8-box TV grid): a layout of small views, not a camera move. Each cell shows a still of
+ * one region of the stage (or any canvas given), with an optional label. Returns { el, cells, close() }.
+ */
+export async function splitGrid(cells, { cols = 4, gap = 0.6 } = {}) {
+  const { snapshot } = await import('./transitions.js');
+  const snap = await snapshot();
+  const grid = document.createElement('div');
+  grid.className = 'split-grid';
+  grid.style.cssText = `position:absolute;inset:0;z-index:9;display:grid;grid-template-columns:repeat(${cols},1fr);gap:${gap}%;background:#120c09;padding:${gap}%`;
+  const out = cells.map((c) => {
+    const d = document.createElement('div'); d.className = 'cell';
+    const cv = document.createElement('canvas'); const r = c.rect || [0, 0, 1, 1];
+    cv.width = Math.round(snap.width * r[2]); cv.height = Math.round(snap.height * r[3]);
+    cv.getContext('2d').drawImage(c.canvas || snap, r[0] * snap.width, r[1] * snap.height, cv.width, cv.height, 0, 0, cv.width, cv.height);
+    d.appendChild(cv);
+    if (c.label) { const l = document.createElement('b'); l.textContent = c.label; d.appendChild(l); }
+    grid.appendChild(d);
+    return d;
+  });
+  G.screen.game.appendChild(grid);
+  gsap.from(out, { scale: 0.6, opacity: 0, duration: 0.3, stagger: 0.04 });
+  return { el: grid, cells: out, close: () => grid.remove() };
+}
+/**
+ * The fast foreground layer: things in front of the action (a pillar, leaves) that slide faster than the camera,
+ * so a pan or the freeze drift shows depth. add(svgMarkup, x) puts a piece at stage x; it moves k times the pan.
+ */
+export function foreground({ k = 1.6 } = {}) {
+  const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  host.setAttribute('viewBox', `0 0 ${G.W} ${G.H}`); host.setAttribute('preserveAspectRatio', 'none');
+  host.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none';
+  G.screen.game.insertBefore(host, G.screen.speech);
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); host.appendChild(g);
+  const stop = each(() => { const z = S.z; g.setAttribute('transform', `translate(${(S.tx * k * G.W).toFixed(1)},${(S.ty * k * G.H).toFixed(1)}) scale(${(1 + (z - 1) * k).toFixed(3)})`); });
+  return {
+    add(markup, x, y = G.H) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'g'); p.setAttribute('transform', `translate(${x},${y})`); p.innerHTML = markup; g.appendChild(p); return p; },
+    remove() { stop(); host.remove(); },
+  };
+}

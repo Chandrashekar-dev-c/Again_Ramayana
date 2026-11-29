@@ -12,7 +12,6 @@ import '../content/places.js';
 import { boot, placeholderTag } from '../engine/boot.js';
 import { clocks, wait, freezeWorld, thawWorld, heldCount, onFrame } from '../engine/clocks.js';
 import { say } from '../engine/speech.js';
-import { nextTap } from '../engine/input.js';
 import { debugLine } from '../engine/debug.js';
 import { useHeights, setLift } from '../engine/height.js';
 
@@ -146,5 +145,5 @@ const cases = {
 
 (async () => {
   try { await cases[CASE](); } catch (e) { note('error: ' + e.message); console.error(e); finish(false); }
-  if (!new URLSearchParams(location.search).has('test')) { note('tap to run again'); await nextTap(); location.reload(); }
+  if (!new URLSearchParams(location.search).has('test')) note('done: open the page again to rerun');
 })();

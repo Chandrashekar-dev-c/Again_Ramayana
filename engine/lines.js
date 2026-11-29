@@ -26,7 +26,7 @@ export async function line(id, fig, o = {}) {
   const kind = o.kind || info.kind;
   if (fig && o.react) fig.react(o.react, o.intensity ?? 0.8);
   if (fig && o.emotion) fig.feel(o.emotion, o.intensity ?? 0.7);
-  const opts = { kind, who: info.who, draft: info.tag === 'draft', punch: o.punch, enter: o.enter ?? 0.25, hold: o.hold };
+  const opts = { kind, who: info.who, draft: info.tag === 'draft', punch: o.punch, enter: o.enter ?? 0.25, hold: o.hold, auto: o.auto, painful: o.painful };
   if (o.at) opts.at = o.at;
   else if (fig && kind === 'card') {
     const p = onScreen(fig);
