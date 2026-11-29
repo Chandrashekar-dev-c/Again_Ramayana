@@ -2,7 +2,7 @@
 //   node build.mjs            every page in PAGES
 //   PAGE=spike node build.mjs  just one
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { execSync } from 'node:child_process';
@@ -57,11 +57,14 @@ for (const p of PAGES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const rows = PAGES.map((p) => `<li><a href="${p.id}.html">${esc(p.title)}</a><span>${esc(p.note)}</span>${
   p.cases ? `<div class="cases">${p.cases.map((c) => `<a href="${p.id}.html#${c}">${c}</a>`).join('')}</div>` : ''}</li>`).join('');
-writeFileSync(join(dist, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+// On main the site's front door is the game itself, and the hub moves to hub.html. On a branch the hub is the front door.
+const hubFile = branch === 'main' ? 'hub.html' : 'index.html';
+if (branch === 'main') copyFileSync(join(dist, 'game.html'), join(dist, 'index.html'));
+writeFileSync(join(dist, hubFile), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Again Ramayana previews</title><style>body{font:16px/1.4 system-ui,sans-serif;background:#f3e8d2;color:#2a1d17;margin:0;padding:20px;max-width:720px}
 h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px;color:#6b5848}ul{list-style:none;padding:0;margin:0}li{background:#fbf3e2;border:1px solid #d9c7a8;border-radius:10px;padding:12px 14px;margin:0 0 10px}
 li>a{font-weight:600;color:#8a2c1d;font-size:18px;text-decoration:none}li>span{display:block;color:#6b5848;font-size:14px}.cases{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .cases a{background:#2a1d17;color:#fbf3e2;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:14px}code{font-size:13px}</style></head><body>
 <h1>Again Ramayana previews</h1><p>Branch <code>${esc(branch || 'local')}</code> · build <code>${esc(rev)}</code> · turn your phone sideways to play. Add <code>?debug=1</code> to any page for the debug bar.</p>
 <ul>${rows}</ul></body></html>`);
-console.log('built dist/index.html (preview hub)');
+console.log(branch === 'main' ? 'built dist/index.html (the game) and dist/hub.html (preview hub)' : 'built dist/index.html (preview hub)');
