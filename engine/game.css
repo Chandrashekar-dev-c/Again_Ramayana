@@ -413,3 +413,18 @@ html[data-quality=low] .room-string .str{filter:none}
 .explore-bar{position:absolute;right:2%;top:3%;display:flex;gap:.6em;z-index:26}
 .explore-bar button{font:700 clamp(11px,1.6cqw,18px) Kalam,cursive;color:#fbf3e2;background:rgba(20,12,8,.62);border:1.5px solid rgba(242,193,78,.6);border-radius:999px;padding:.3em .9em;cursor:pointer}
 .explore-where{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 clamp(13px,2cqw,24px) Kalam,cursive;color:#fbf3e2;text-shadow:0 2px 6px #000;opacity:0;pointer-events:none;z-index:25}
+.store-sheet{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(13,9,7,.7)}
+.store-sheet .ph-note{font-size:clamp(10px,1.4cqw,15px);opacity:.8;max-width:30em}
+.store-sheet button[disabled]{opacity:.45;cursor:default}
+#game .sb{zoom:var(--ts,1)}
+.cue-caption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font:700 calc(clamp(11px,1.6cqw,18px) * var(--ts,1)) Kalam,cursive;color:#fbf3e2;background:rgba(20,12,8,.7);padding:.15em .7em;border-radius:8px;opacity:0;pointer-events:none;z-index:28}
+.cue-caption.on{opacity:1}
+.pm-card select{font:inherit}
+.ts-btns.small button{font-size:.85em;padding:.4em .9em;opacity:.9}
+.ts-panel{z-index:60}
+.pm-list{display:flex;flex-direction:column;gap:.35em;max-height:46vh;overflow:auto;margin:.4em 0}
+.pm-list button{text-align:left;font:400 calc(var(--u,8px)*2) Kalam,cursive;background:#f4ecd8;color:#2a1d17;border:1.5px solid #2a1d17;border-radius:10px;padding:.3em .8em;min-height:44px;cursor:pointer}
+.pm-list button:disabled{opacity:.45}
+.save-code{width:100%;font:12px monospace;box-sizing:border-box}
+.save-msg{min-height:1.2em;font-size:.9em}
+#game.reduced-motion *{transition-duration:0s!important}

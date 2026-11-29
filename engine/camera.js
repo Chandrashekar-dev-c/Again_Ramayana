@@ -83,6 +83,7 @@ export function shot(target, o = {}) {
 }
 /** A small push in (or out, with a negative amount) around the current framing's centre. */
 export function nudge(k = 0.04, over = 0.5) {
+  if (G.reducedMotion && k) return Promise.resolve(); // reduced motion (K7): no camera pushes
   stopFollow();
   const z = Math.max(1, S.z * (1 + k)), cx = (0.5 - S.tx) / S.z, cy = (0.5 - S.ty) / S.z;
   const tx = Math.min(0, Math.max(1 - z, 0.5 - z * cx)), ty = Math.min(0, Math.max(1 - z, 0.5 - z * cy));

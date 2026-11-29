@@ -18,8 +18,8 @@ import { enterKind, exitKind } from './kinds.js';
 import { transition } from './transitions.js';
 
 export class Director {
-  constructor(shots, { onShot, onEnd } = {}) {
-    this.shots = shots; this.i = -1; this.onShot = onShot; this.onEnd = onEnd; this.state = {}; this.playing = false;
+  constructor(shots, { onShot, onEnd, gate } = {}) {
+    this.shots = shots; this.i = -1; this.onShot = onShot; this.onEnd = onEnd; this.gate = gate; this.state = {}; this.playing = false; // gate(i): the shot to play instead, if locked (K1)
     this.index = new Map(shots.map((s, i) => [s.id, i]));
     debugLine(() => { const s = this.shots[this.i]; return s ? `shot ${s.id} (${this.i + 1}/${this.shots.length}) ${s.title || ''}` : 'no shot'; });
     debugButton('◀ shot', () => this.jump(Math.max(0, this.i - 1)));
@@ -34,6 +34,7 @@ export class Director {
     G.run++; // stops whatever was running
     clearSpeech();
     if (this.cur) { exitKind(this.cur); this.cur = null; }
+    if (this.gate) i = this.gate(i);
     const my = G.run;
     this.i = i;
     const shot = this.shots[i];

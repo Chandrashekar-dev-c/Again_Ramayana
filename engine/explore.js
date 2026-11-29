@@ -16,13 +16,14 @@ import { nudge } from './camera.js';
 import { P, loadProfile, saveProfile } from './profile.js';
 import { pickAge, AGES, AGE_NAMES } from './yuga.js';
 import { placeholderTag } from './boot.js';
+import { UNLOCKS, owned } from './unlocks.js';
 
 const RUN = 340, WALK = 170;
 
 export async function explore({ city, cityId, age = 'treta', at, x = 0.06, open, testPlan = null }) {
   await loadProfile();
   const E = (P.explore ||= { talked: {} });
-  const ages = open || Object.keys(city.ages);
+  const ages = open || Object.keys(city.ages).filter((a) => !UNLOCKS['age:' + a] || owned('age:' + a)); // ages are on the unlock list too (K1)
   let i = Math.max(0, city.places.findIndex((p) => p.key === (at || city.start)));
   let dirIn = 1, leaving = null; // leaving: the cut into the next view ('whip' between places, 'flash' between ages)
   const bar = div('explore-bar ui', G.screen.hud, '<button data-a="ages">Ages</button><button data-a="leave">Leave</button>');

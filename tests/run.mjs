@@ -237,6 +237,19 @@ stretch('ch10-stair', 'R10', 'ZR1', { snaps: [['Z8', 150]] });
 stretch('ch10-restored', 'ZR1', 'end', { snaps: [['ZR3', 200], ['ZR5', 150]] });
 // Explore mode (Stage 4): walk Ayodhya's gate into the palace street, talk to everyone there, travel to the Kali age,
 // walk back, leave. Checks the city streams place to place and the age changes in place without a page error.
+// The unlock list and the paywall (Stage 5, K1 and K2): with nothing bought, starting at The Boyhood plays the deck
+// instead, and declining it goes on walking Ayodhya.
+TESTS['game:locked'] = async () => {
+  const { p, errors } = await open('game', 'at=B1&locked=1', true);
+  const lines = [];
+  const now = () => p.evaluate(shotNow);
+  if (!(await stepUntil(p, new Function(`return (${shotNow})() === '2.13'`), 60 * 20))) lines.push(fail(`locked: a locked shot did not play the deck (at ${await now()})`));
+  else if (!(await stepUntil(p, () => !!(window.__P.explore && window.__P.explore.at === 'market'), 60 * 60))) lines.push(fail('locked: declining the deck did not go on to walk Ayodhya'));
+  else lines.push('a locked chapter plays the deck; declining walks Ayodhya');
+  if (errors.length) lines.push(fail(`locked: page errors: ${errors.slice(0, 3).join(' | ')}`));
+  await p.close();
+  return lines;
+};
 TESTS['game:explore'] = async () => {
   const { p, errors } = await open('game', 'explore=ayodhya', true);
   const lines = [];
