@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist'), snaps = join(root, 'tests/snapshots'), out = join(root, 'tests/out');
 mkdirSync(snaps, { recursive: true }); mkdirSync(out, { recursive: true });
 const UPDATE = process.argv.includes('--update');
-const ONLY = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const ONLY = process.argv.slice(2).filter((a) => !a.startsWith('--')); // one or more test names
 const BUDGET = { workMs: 12, memoryMB: 400, snapDiff: 0.02 }; // desktop headless; the phone pass (V15) sets the real ones
 
 const fails = [];
@@ -28,8 +28,9 @@ await ctx.addInitScript(() => {
 });
 
 const url = (page, q) => pathToFileURL(join(dist, page + '.html')).href + '?test=1&seed=1' + (q ? '&' + q : '');
-async function open(page, q) {
-  const p = await ctx.newPage();
+async function open(page, q, fresh) {
+  // fresh: its own context, so saved habits from earlier tests (an ink-blotted favourite) can't leak in
+  const p = await (fresh ? await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }) : ctx).newPage();
   const errors = [];
   p.on('pageerror', (e) => (errors.push(e.message), process.env.STACK && console.log(e.stack)));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -207,7 +208,7 @@ TESTS['game:room-fail'] = async () => {
 
 // The moments lab (Stage 2): every moment, verb and system, driven through window.__lab.
 async function lab() {
-  const { p, errors } = await open('lab');
+  const { p, errors } = await open('lab', '', true);
   await stepUntil(p, () => window.__lab && window.__lab.room.rewinder, 60 * 20);
   await p.evaluate(() => window.__step(120));
   const freeze = async () => { await p.evaluate(() => { const R = window.__lab.room; if (!R.frozen) R.freeze(); }); await stepUntil(p, () => !!window.__lab.room.frozen, 60 * 5); };
@@ -343,7 +344,7 @@ TESTS['soak'] = async () => {
 };
 
 for (const [name, run] of Object.entries(TESTS)) {
-  if (ONLY && name !== ONLY) continue;
+  if (ONLY.length && !ONLY.includes(name)) continue;
   let lines;
   try { lines = await run(); } catch (e) { lines = [fail(`${name}: ${e.message}`)]; }
   console.log(`\n${name}\n  ` + lines.join('\n  '));
