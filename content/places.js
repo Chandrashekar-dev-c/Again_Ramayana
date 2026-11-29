@@ -567,3 +567,21 @@ definePlace('ashoka-grove', {
   terrain: { points: [[0, 16], [1, 16]], surfaces: [[0, 1, 'grass']] },
   items: [{ type: 'tree', x: 0.3, h: 420 }, { type: 'wall', x: 0.04 }, { type: 'tree', x: 0.78, h: 380 }, { type: 'flowers', x: 0.5 }],
 });
+// Chapter 9, S1 and the rooms: the southern shore. The sand runs into the sea; Lanka is a smudge on the far side.
+definePlace('southern-shore', {
+  kind: 'outdoor', palette: 'coast', length: 1,
+  sky: { clouds: 0.4 },
+  background: [{ type: 'hills', color: '#8a9aa8', height: 70, parallax: 0.04 }],
+  water: { x0: 0.6, x1: 1, level: 0, color: '#3a6a8a' },
+  terrain: { points: [[0, 24], [0.5, 16], [0.6, -20], [1, -40]], surfaces: [[0, 0.62, 'sand']] },
+  items: [{ type: 'palm', x: 0.06 }, { type: 'reeds', x: 0.56 }],
+});
+// S2 (hub H9): the army camp on the beach, Nala at his drawings, the cooking fires.
+definePlace('shore-camp', {
+  kind: 'outdoor', palette: 'coast', length: 1.4,
+  sky: { clouds: 0.4 },
+  background: [{ type: 'hills', color: '#8a9aa8', height: 70, parallax: 0.04 }],
+  water: { x0: 0.82, x1: 1, level: 0, color: '#3a6a8a' },
+  terrain: { points: [[0, 20], [0.78, 16], [0.84, -20], [1, -30]], surfaces: [[0, 0.84, 'sand']] },
+  items: [{ type: 'palm', x: 0.04 }, { type: 'hut', x: 0.2 }, { type: 'fire', x: 0.36 }, { type: 'boat', x: 0.9 }, { type: 'palm', x: 0.7 }],
+});

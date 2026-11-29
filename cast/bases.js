@@ -279,3 +279,29 @@ person('surasa', 'queen', { // mother of serpents, risen from mid-ocean: vast, g
   name: 'Surasa', body: { base: 'heroine', torso: 64 }, palette: { skin: '#4a7a5a', skinShade: '#2a5a3a', hair: '#1a2a1a', lower: '#2a5a4a', upper: '#2a5a4a', drape: '#c8b040' },
   parts: { headwear: 'tiara', hairBack: 'long' }, jewellery: ['necklace', 'earrings'], personality: { mood: 'hasya', tempo: 0.8 },
 }, C8);
+
+/* ───────────── Chapter 9: the bridge ───────────── */
+const C9 = { chapter: '9' };
+person('nala', 'vanara', { // the engineer: Vishvakarma's son, a plumb line and a head full of drawings
+  name: 'Nala', palette: { skin: '#b07040', skinShade: '#905228', hair: '#7a4020', muzzle: '#f0c49a', lips: '#7a2a20', lower: '#3f6f8a', drape: '#e8dcc8' },
+  parts: { drape: 'angavastram', headwear: 'turban' }, personality: { mood: 'chinta', tempo: 1.1 },
+}, C9);
+person('jambavan', 'sage', { // king of the bears, older than anyone: a stand-in on the sage base until a bear base exists
+  name: 'Jambavan', body: { base: 'giant' }, palette: { skin: '#4a3428', skinShade: '#33231a', hair: '#d8d0c4', lower: '#6a4a30', drape: '#8a6a4a' },
+  parts: { headwear: 'none', facialHair: 'longbeard', faceMark: 'none' }, personality: { mood: 'hasya', tempo: 0.7 },
+}, C9);
+person('bear', 'sage', {
+  name: 'Bear', body: { base: 'giant' }, palette: { skin: '#3a2a20', skinShade: '#2a1c14', hair: '#2a1c14', lower: '#6a4a30', drape: '#6a4a30' },
+  parts: { headwear: 'none', facialHair: 'beard', faceMark: 'none' }, personality: { mood: 'nirveda', tempo: 0.8 },
+}, C9);
+person('leafboy', 'child', {
+  name: 'Boy', palette: { lower: '#4a8a5a' }, personality: { mood: 'autsukya', tempo: 1.5 },
+}, C9);
+person('vibhishana', 'demon', { // Ravana's younger brother: the only calm face in Lanka
+  name: 'Vibhishana', body: { base: 'hero' }, palette: { skin: '#5a6a8a', skinShade: '#3a4a6a', hair: '#141018', lower: '#e8dcc8', upper: '#e8dcc8', drape: '#c8a050' },
+  parts: { headwear: 'mukuta', hairFront: 'none', mouthExtra: 'none', faceMark: 'tilak', upper: 'kurta', drape: 'angavastram' }, jewellery: ['necklace'], personality: { mood: 'shanta', tempo: 0.8 },
+}, C9);
+person('ocean', 'king', { // the ocean, risen as a figure out of the water
+  name: 'The ocean', palette: { skin: '#3a7a9a', skinShade: '#2a5a7a', hair: '#e8f4fa', lower: '#2a5a7a', drape: '#e8f4fa' },
+  parts: { headwear: 'mukuta', facialHair: 'longbeard' }, jewellery: ['necklace', 'earrings'], personality: { mood: 'dhriti', tempo: 0.7 },
+}, C9);
