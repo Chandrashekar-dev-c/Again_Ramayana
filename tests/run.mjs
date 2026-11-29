@@ -213,7 +213,11 @@ stretch('ch3-restored', 'MR1', 'E1', { snaps: [['MR4', 300], ['MR7', 300]] });
 stretch('ch4-city', 'E1', 'R41', { snaps: [['E3', 60], ['E5', 200]] });
 stretch('ch4-rooms', 'R41', 'ER1', { snaps: [['R41', 200, inRoom('R41')], ['R44', 200, inRoom('R44')]] });
 stretch('ch4-rooms-way2', 'R41', 'E6', { q: 'way=2' });
-stretch('ch4-restored', 'ER1', 'end', { snaps: [['ER4', 150, settled], ['ER6', 100, settled]] });
+stretch('ch4-restored', 'ER1', 'P1', { snaps: [['ER4', 150, settled], ['ER6', 100, settled]] });
+stretch('ch5-city', 'P1', 'R51', { snaps: [['P3', 60], ['P5', 200]] });
+stretch('ch5-rooms', 'R51', 'PR1', { snaps: [['R51', 200, inRoom('R51')], ['R53', 200, inRoom('R53')]] });
+stretch('ch5-rooms-way2', 'R51', 'P6', { q: 'way=2' });
+stretch('ch5-restored', 'PR1', 'end', { snaps: [['PR3', 150, settled], ['PR6', 150, settled]] });
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');

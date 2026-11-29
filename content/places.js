@@ -439,3 +439,31 @@ definePlace('palace-chamber', {
   kind: 'indoor', palette: 'palace', length: 1,
   items: [{ type: 'wall', top: 70 }, { type: 'floor' }, { type: 'rug', x: 0.45 }, { type: 'window', x: 0.76 }, { type: 'curtain', side: 'left' }, { type: 'lamp', x: 0.62 }, { type: 'pillar', x: 0.96, front: true }],
 });
+
+/* ───────────── Chapter 5: Panchavati (WE5: morning mist off the river, dew, a welcome noon sun; GR5: the hut on a rise above the river) ───────────── */
+// P1, P2, the rooms, PR1 to PR4, PR6, PR7: the hut on its rise, the Godavari below.
+definePlace('panchavati', {
+  kind: 'outdoor', palette: 'forest', length: 1,
+  sky: { clouds: 0.25 },
+  background: [{ type: 'hills', color: '#9fb0a8', height: 190, parallax: 0.08, trees: true }, { type: 'hills', color: '#8aa094', height: 110, parallax: 0.2 }],
+  water: { x0: 0.72, x1: 1, level: -20, color: '#6a9aa8' },
+  terrain: { points: [[0, 10], [0.3, 34], [0.55, 30], [0.7, 4], [0.74, -30], [1, -30]], surfaces: [[0, 0.72, 'grass'], [0.7, 0.76, 'sand']] },
+  life: [{ type: 'birds', count: 5 }],
+  items: [{ type: 'tree', x: 0.05, h: 420 }, { type: 'hut', x: 0.4, w: 180 }, { type: 'tree', x: 0.62, h: 380 }, { type: 'reeds', x: 0.76 }],
+});
+// P3 to P7 and the set piece: a clearing where the minions have lit a cooking fire.
+definePlace('panchavati-clearing', {
+  kind: 'outdoor', palette: 'forest', length: 1,
+  sky: { clouds: 0.2 },
+  background: [{ type: 'hills', color: '#8a9a8a', height: 200, parallax: 0.06, trees: true }],
+  terrain: { points: [[0, 16], [1, 16]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'tree', x: 0.04, h: 420 }, { type: 'tree', x: 0.9, h: 440 }, { type: 'bush', x: 0.66 }, { type: 'fire', x: 0.3 }],
+});
+// PR5: Maricha's hermitage by the sea.
+definePlace('maricha-hermitage', {
+  kind: 'outdoor', palette: 'coast', length: 1,
+  sky: { clouds: 0.35 },
+  water: { x0: 0.7, x1: 1, level: -10, color: '#4a7a9a' },
+  terrain: { points: [[0, 10], [0.66, 8], [0.72, -16], [1, -16]], surfaces: [[0, 0.7, 'sand']] },
+  items: [{ type: 'palm', x: 0.1 }, { type: 'hut', x: 0.36, w: 160 }, { type: 'palm', x: 0.62 }],
+});

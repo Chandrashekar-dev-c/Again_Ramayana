@@ -210,3 +210,20 @@ person('flowerseller', 'queen', {
   palette: { skin: '#c98d62', skinShade: '#a8724e', hair: '#141010', lower: '#e8742f', upper: '#f2c14e', drape: '#e04a3a' },
   parts: { headwear: 'none', hairBack: 'braid' }, jewellery: ['bangles', 'nosering'], personality: { mood: 'harsha' },
 }, C4);
+
+/* ───────────── Chapter 5: Panchavati ───────────── */
+const C5 = { chapter: '5' };
+person('forestsage', 'sage', { // one of the sages of the Dandaka huts: thin, sleepy, content
+  name: 'Sage', palette: { skin: '#a8724e', skinShade: '#8a5a3a', hair: '#d8d4cc', lower: '#e8d6a0', upper: '#e8d6a0', drape: '#c8742f' },
+  parts: { headwear: 'jata', facialHair: 'beard' }, personality: { mood: 'shanta', tempo: 0.7 },
+}, C5);
+person('maricha', 'demon', { // Ravana's uncle, retired and unhappy about it: grey, bony, a hermit's cloth over a demon's frame
+  name: 'Maricha', body: { base: 'hero', shoulderW: 40, chestW: 34, waistW: 30 },
+  palette: { skin: '#6a5a7a', skinShade: '#4a3a5a', hair: '#c8c4cc', lower: '#c8a878', upper: '#c8a878', drape: '#8a6a4a' },
+  parts: { headwear: 'jata', facialHair: 'beard', drape: 'shawl' }, personality: { mood: 'nirveda', tempo: 0.9 },
+}, C5);
+person('shurpanakha', 'queen', { // Ravana's sister: tall, sharp, all in dark red and gold
+  name: 'Shurpanakha', body: { base: 'heroine', torso: 60 },
+  palette: { skin: '#7a5a6a', skinShade: '#5a3a4a', hair: '#141010', lower: '#5a1828', upper: '#5a1828', drape: '#e8b23a' },
+  parts: { headwear: 'none', hairBack: 'wild' }, jewellery: ['bangles', 'nosering'], personality: { mood: 'garva', tempo: 1.1 },
+}, C5);

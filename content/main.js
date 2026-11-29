@@ -19,9 +19,10 @@ import ch2a, { sEnd } from './shots/ch2a.js';
 import ch2b from './shots/ch2b.js';
 import ch3 from './shots/ch3.js';
 import ch4 from './shots/ch4.js';
+import ch5 from './shots/ch5.js';
 
 // where a Continue picks up: the start of each stretch
-const CHECKPOINTS = ['1A', '8A', 'L0', 'L1', 'L2', 'L3', 'L4', 'A1', '2.1', 'R2A1', 'B1', 'R2B1', 'BR1', 'M1', 'R31', 'MR1', 'E1', 'R41', 'ER1'];
+const CHECKPOINTS = ['1A', '8A', 'L0', 'L1', 'L2', 'L3', 'L4', 'A1', '2.1', 'R2A1', 'B1', 'R2B1', 'BR1', 'M1', 'R31', 'MR1', 'E1', 'R41', 'ER1', 'P1', 'R51', 'PR1'];
 
 const s = await boot({ world: false });
 await landscapeReady(s.game);
@@ -32,7 +33,7 @@ loadVoiceManifest().catch(() => {}); // no voice files yet: every line runs sile
 const heads = bakeRavanaHeads(G.SC * 1.05).catch(() => {}); // the nine heads, baked once in the background
 
 if (TEST) window.__G = G;
-const shots = [...coldopen, ...slip, ...level1, ...again, ...ch2a, ...ch2b, ...ch3, ...ch4, sEnd];
+const shots = [...coldopen, ...slip, ...level1, ...again, ...ch2a, ...ch2b, ...ch3, ...ch4, ...ch5, sEnd];
 const director = (G.director = new Director(shots, {
   onShot(shot) { if (CHECKPOINTS.includes(shot.id)) save({ shot: shot.id }); },
   onEnd() { save({ shot: '1A' }); director.play(0); },
