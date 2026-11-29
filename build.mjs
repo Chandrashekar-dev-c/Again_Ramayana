@@ -34,7 +34,7 @@ const branch = process.env.BRANCH || (() => { try { return execSync('git branch 
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(root, 'vendor/fonts', f)).toString('base64')}) format('woff2')`;
 const css = `@font-face{font-family:Kalam;font-weight:400;font-display:block;src:${font('kalam-400.woff2')}}
 @font-face{font-family:Kalam;font-weight:700;font-display:block;src:${font('kalam-700.woff2')}}
-` + readFileSync(join(root, 'engine/style.css'), 'utf8');
+` + readFileSync(join(root, 'engine/style.css'), 'utf8') + readFileSync(join(root, 'engine/game.css'), 'utf8');
 const shell = readFileSync(join(root, 'engine/shell.html'), 'utf8');
 
 const only = process.env.PAGE;

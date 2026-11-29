@@ -139,3 +139,49 @@ definePlace('ayodhya-roof', {
     { type: 'flag', x: 0.78, h: 360, color: '#d8742f' }, { type: 'flag', x: 0.9, h: 380, color: '#f2c14e' },
   ],
 });
+
+// Chapter 2A, room 1: a sloping lane in Ayodhya. The lane runs gently downhill from the cow at the top left to the
+// crowd at the bottom right, which is why the cart runs at all (R2A1a).
+definePlace('ayodhya-lane', {
+  kind: 'outdoor', palette: 'ayodhya', length: 1,
+  sky: { clouds: 0.3 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 150, parallax: 0.05 },
+    { type: 'temples', color: '#f0d8b4', height: 260, parallax: 0.12 },
+    { type: 'palaces', color: '#e2c09a', height: 200, parallax: 0.24 },
+  ],
+  terrain: { points: [[0, 92], [0.18, 90], [0.8, 4], [1, 0]], surfaces: [[0, 1, 'dirt']] },
+  life: [{ type: 'birds', count: 4 }],
+  items: [
+    { type: 'wall', x0: 0, x1: 0.16, top: 230, ceiling: false },
+    { type: 'flag', x: 0.05, h: 230, color: '#d8742f' },
+    { type: 'lamp', x: 0.24, h: 90 },
+    { type: 'flowers', x: 0.33 },
+    { type: 'wall', x0: 0.38, x1: 0.52, top: 170, ceiling: false },
+    { type: 'banner', x: 0.45 },
+    { type: 'bush', x: 0.58 },
+    { type: 'wall', x0: 0.82, x1: 1, top: 210, ceiling: false },
+    { type: 'flag', x: 0.9, h: 260, color: '#f2c14e' },
+  ],
+});
+
+// Chapter 2A, shot 2.2: Ayodhya awake. The market lane runs away uphill toward the palace and the smoke of the
+// sacrifice ground on the right.
+definePlace('ayodhya-market', {
+  kind: 'outdoor', palette: 'ayodhya', length: 1.4,
+  sky: { clouds: 0.35 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 160, parallax: 0.05 },
+    { type: 'palaces', color: '#efd2a6', height: 300, parallax: 0.14 },
+    { type: 'temples', color: '#e2be92', height: 210, parallax: 0.26 },
+  ],
+  terrain: { points: [[0, 0], [0.5, 10], [1, 30]], surfaces: [[0, 1, 'sand']] },
+  life: [{ type: 'birds', count: 6 }],
+  items: [
+    { type: 'roof', x: 0.08 }, { type: 'mat', x: 0.1 }, { type: 'flag', x: 0.14, h: 200, color: '#d8742f' },
+    { type: 'roof', x: 0.26 }, { type: 'mat', x: 0.28 }, { type: 'flowers', x: 0.33 },
+    { type: 'roof', x: 0.45 }, { type: 'mat', x: 0.47 }, { type: 'banner', x: 0.52 },
+    { type: 'roof', x: 0.64 }, { type: 'mat', x: 0.66 }, { type: 'lamp', x: 0.72, h: 100 },
+    { type: 'fire', x: 0.95, s: 0.9 }, { type: 'flag', x: 0.88, h: 300, color: '#f2c14e' },
+  ],
+});
