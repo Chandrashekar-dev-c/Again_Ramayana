@@ -49,16 +49,15 @@ export async function line(id, fig, o = {}) {
 }
 
 function mouth(fig, v, text) {
-  if (v && v.loud) { fig._lip = () => { fig._talk = v.loudness(); }; }
-  else {
-    // no voice: flap with the letters at typing speed, the way Bhava's own say() does
-    let i = 0, acc = 0;
-    fig._lip = () => {
-      acc += 1 / 60;
-      while (acc > 0.045 && i < text.length) { acc -= 0.045; const c = text[i++].toLowerCase(); fig._talk = /[aeiou]/.test(c) ? 0.5 : /[ ,.!?]/.test(c) ? 0 : 0.18; }
-      if (i >= text.length) fig._talk = 0;
-    };
-  }
+  // P4: a recording's loudness track drives the mouth once it has loaded (it may arrive a moment after the line
+  // starts); until then, or with no recording at all, the mouth flaps with the letters at typing speed
+  let i = 0, acc = 0;
+  fig._lip = () => {
+    if (v && v.loud) { fig._talk = v.loudness(); return; }
+    acc += 1 / 60;
+    while (acc > 0.045 && i < text.length) { acc -= 0.045; const c = text[i++].toLowerCase(); fig._talk = /[aeiou]/.test(c) ? 0.5 : /[ ,.!?]/.test(c) ? 0 : 0.18; }
+    if (i >= text.length) fig._talk = 0;
+  };
   return () => { fig._lip = null; fig._talk = 0; };
 }
 

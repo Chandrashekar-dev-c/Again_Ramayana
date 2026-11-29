@@ -175,13 +175,114 @@ definePlace('ayodhya-market', {
     { type: 'palaces', color: '#efd2a6', height: 300, parallax: 0.14 },
     { type: 'temples', color: '#e2be92', height: 210, parallax: 0.26 },
   ],
-  terrain: { points: [[0, 0], [0.5, 10], [1, 30]], surfaces: [[0, 1, 'sand']] },
+  terrain: { points: [[0, 0], [0.25, 16], [0.5, 6], [0.75, 22], [1, 30]], surfaces: [[0, 1, 'sand']] }, // GR2A's mounds, kept gentle so the stalls sit right
   life: [{ type: 'birds', count: 6 }],
   items: [
-    { type: 'roof', x: 0.08 }, { type: 'mat', x: 0.1 }, { type: 'flag', x: 0.14, h: 200, color: '#d8742f' },
-    { type: 'roof', x: 0.26 }, { type: 'mat', x: 0.28 }, { type: 'flowers', x: 0.33 },
-    { type: 'roof', x: 0.45 }, { type: 'mat', x: 0.47 }, { type: 'banner', x: 0.52 },
-    { type: 'roof', x: 0.64 }, { type: 'mat', x: 0.66 }, { type: 'lamp', x: 0.72, h: 100 },
+    // stalls as mats, flags and banners (the 'roof' piece drew one huge canopy across the frame)
+    { type: 'flag', x: 0.14, h: 200, color: '#d8742f' },
+    { type: 'mat', x: 0.28 }, { type: 'flowers', x: 0.33 },
+    { type: 'banner', x: 0.52 },
+    { type: 'mat', x: 0.66 }, { type: 'lamp', x: 0.72, h: 100 },
     { type: 'fire', x: 0.95, s: 0.9 }, { type: 'flag', x: 0.88, h: 300, color: '#f2c14e' },
+  ],
+});
+
+// Chapter 2A, room 2 (R2A2): a market street that humps over a culvert, a balcony above the middle, an awning and a
+// water trough at the right. The balcony is drawn by the room as a second level.
+definePlace('ayodhya-street', {
+  kind: 'outdoor', palette: 'ayodhya', length: 1,
+  sky: { clouds: 0.2 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 150, parallax: 0.05 },
+    { type: 'palaces', color: '#efd2a6', height: 260, parallax: 0.14 },
+  ],
+  terrain: { points: [[0, 10], [0.36, 10], [0.48, 44], [0.6, 10], [1, 10]], surfaces: [[0, 1, 'dirt']] },
+  life: [{ type: 'birds', count: 3 }],
+  items: [
+    { type: 'wall', x0: 0.28, x1: 0.62, top: 300, ceiling: false },
+    { type: 'flag', x: 0.06, h: 220, color: '#d8742f' },
+    { type: 'wall', x0: 0.7, x1: 1, top: 230, ceiling: false },
+  ],
+});
+
+// Chapter 2A, room 3 (R2A3): the guests' road to the sacrifice ground; the smoke of the fire at the far right.
+definePlace('ayodhya-guestroad', {
+  kind: 'outdoor', palette: 'ayodhya', length: 1,
+  sky: { clouds: 0.3 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 150, parallax: 0.05 },
+    { type: 'temples', color: '#f0d8b4', height: 240, parallax: 0.14 },
+  ],
+  terrain: { points: [[0, 20], [0.5, 26], [1, 20]], surfaces: [[0, 1, 'sand']] },
+  life: [{ type: 'birds', count: 4 }],
+  items: [
+    { type: 'tree', x: 0.04, h: 330 }, { type: 'flowers', x: 0.2 }, { type: 'lamp', x: 0.4, h: 90 },
+    { type: 'flag', x: 0.62, h: 260, color: '#f2c14e' }, { type: 'fire', x: 0.95, s: 0.8 },
+  ],
+});
+
+// Chapter 2A, room 4 (R2A4): a lane falling toward the gate at the right. The cart has the slope; the torch has the
+// height (a balcony over the middle, drawn by the room).
+definePlace('ayodhya-gate', {
+  kind: 'outdoor', palette: 'ayodhya', length: 1,
+  sky: { clouds: 0.3 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 150, parallax: 0.05 },
+    { type: 'palaces', color: '#e2c09a', height: 220, parallax: 0.2 },
+  ],
+  terrain: { points: [[0, 110], [0.12, 108], [0.7, 20], [1, 14]], surfaces: [[0, 1, 'dirt']] },
+  items: [
+    { type: 'wall', x0: 0, x1: 0.1, top: 220, ceiling: false },
+    { type: 'wall', x0: 0.34, x1: 0.56, top: 300, ceiling: false },
+    { type: 'arch', x: 0.93, w: 170, h: 260 }, { type: 'pillar', x: 0.86 }, { type: 'pillar', x: 0.995 },
+  ],
+});
+
+// Chapter 2A, 2.5 and the set piece 2.8: the long street to the sacrifice ground, two screens long, the fire at the
+// right end.
+definePlace('ayodhya-longstreet', {
+  kind: 'outdoor', palette: 'ayodhya', length: 2,
+  sky: { clouds: 0.3 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 160, parallax: 0.05 },
+    { type: 'palaces', color: '#efd2a6', height: 300, parallax: 0.14 },
+    { type: 'temples', color: '#e2be92', height: 210, parallax: 0.26 },
+  ],
+  terrain: { points: [[0, 60], [0.3, 30], [0.6, 40], [1, 10]], surfaces: [[0, 1, 'sand']] },
+  life: [{ type: 'birds', count: 5 }],
+  items: [
+    { type: 'mat', x: 0.08 }, { type: 'flag', x: 0.12, h: 220, color: '#d8742f' },
+    { type: 'lamp', x: 0.3, h: 100 }, { type: 'banner', x: 0.48 },
+    { type: 'lamp', x: 0.7, h: 100 }, { type: 'flag', x: 0.8, h: 300, color: '#f2c14e' },
+    { type: 'fire', x: 0.94, s: 1.1 },
+  ],
+});
+
+// Chapter 2A, 2.10 and the restored episode (2R2 to 2R4): the sacrifice ground, the fire at centre, priests round it.
+definePlace('ayodhya-yagna', {
+  kind: 'outdoor', palette: 'ayodhya', length: 1,
+  sky: { clouds: 0.25 },
+  background: [
+    { type: 'hills', color: '#e2c8b8', height: 140, parallax: 0.05 },
+    { type: 'palaces', color: '#efd2a6', height: 280, parallax: 0.14 },
+  ],
+  terrain: { points: [[0, 10], [1, 10]], surfaces: [[0, 1, 'sand']] },
+  items: [
+    { type: 'flag', x: 0.08, h: 280, color: '#d8742f' }, { type: 'mat', x: 0.3 }, { type: 'fire', x: 0.5, s: 1.3 },
+    { type: 'mat', x: 0.7 }, { type: 'flag', x: 0.92, h: 280, color: '#f2c14e' }, { type: 'lamp', x: 0.2, h: 100 }, { type: 'lamp', x: 0.8, h: 100 },
+  ],
+});
+
+// Chapter 2A, 2R5, 2R6, 2.11: the royal nursery. Four cradles in a row (drawn by the shot), a lamp at each end, the
+// window on the right third.
+definePlace('ayodhya-nursery', {
+  kind: 'indoor', palette: 'ayodhya', length: 1,
+  items: [
+    { type: 'wall', top: 70 },
+    { type: 'window', x: 0.76 },
+    { type: 'floor' },
+    { type: 'lamp', x: 0.1 }, { type: 'lamp', x: 0.62 },
+    { type: 'curtain', side: 'left' },
+    { type: 'pillar', x: 0.99, front: true },
   ],
 });

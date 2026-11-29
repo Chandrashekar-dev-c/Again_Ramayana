@@ -184,3 +184,4 @@ defineProp('rhbow', (g) => { g.innerHTML = bowSVG(90); });
 // kartals: a pair of wooden clappers with little brass discs
 defineProp('kartals', (g) => { g.innerHTML = [-1, 1].map((k) => `<g transform="translate(${k * 3},${k * 2}) rotate(${k * 8})"><rect x="-6" y="-16" width="12" height="32" rx="5" fill="#a8622e" stroke="#2a1d17" stroke-width="1.4"/><circle cx="0" cy="-7" r="3" fill="#e8b23a" stroke="#2a1d17" stroke-width=".8"/><circle cx="0" cy="7" r="3" fill="#e8b23a" stroke="#2a1d17" stroke-width=".8"/></g>`).join(''); });
 defineProp('palmleaf', (g) => { g.innerHTML = `<path d="M-30,-3 Q0,-8 30,-3 L30,3 Q0,8 -30,3 Z" fill="#e8d6a0" stroke="#6b4a33" stroke-width="1.2"/><circle cx="-24" cy="0" r="1.5" fill="#6b4a33"/>`; });
+import './bases.js';

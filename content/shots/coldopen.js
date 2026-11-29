@@ -144,7 +144,7 @@ const shot1D = {
 /* ---------- 2, 3, 4: three wrong landings ---------- */
 const NAMES = ['MR. LOUD', 'DR. LOUDER', 'PROF. CAPS LOCK', 'ADV. INTERRUPT', 'SRI DECIBEL', 'MS. "LET ME FINISH"', 'GEN. (RETD.) VOLUME', 'BABA OUTRAGE'];
 const shot2 = {
-  id: '2', title: 'Wrong landing 1: the TV debate', place: 'mahati-void', bars: false,
+  /* uses 2.1 */ id: '2', title: 'Wrong landing 1: the TV debate', place: 'mahati-void', bars: false,
   async run() {
     const { W, H } = G;
     const V = vignette('#14121c');

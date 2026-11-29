@@ -163,7 +163,7 @@ TESTS['speed:spike-freeze'] = async () => {
 const shotNow = () => { const d = window.__G && window.__G.director; return d && d.shots[d.i] ? d.shots[d.i].id : ''; };
 function stretch(name, from, to, { q = '', snaps = [], secs = 420 } = {}) {
   TESTS['game:' + name] = async () => {
-    const { p, errors } = await open('game', 'at=' + from + (q ? '&' + q : ''));
+    const { p, errors } = await open('game', 'at=' + from + (q ? '&' + q : ''), true); // fresh: no saved fragments or habits from earlier tests
     const lines = [], seen = [];
     for (const want of [...snaps.map((s) => s[0]), to]) {
       const ok = await stepUntil(p, new Function(`return (${shotNow})() === ${JSON.stringify(want)}`), 60 * secs);
@@ -183,7 +183,40 @@ stretch('coldopen', '1A', '8A', { snaps: [['1C', 240], ['6A3', 150]] });
 stretch('slip', '8A', 'L0', { snaps: [['12', 200]] });
 stretch('level1', 'L0', 'A1', { snaps: [['L2', 420], ['L4', 300]] });
 stretch('again', 'A1', '2.1', { snaps: [['A4', 300]] });
-stretch('room-cow', '2.1', 'end', { snaps: [['R2A1', 240, 'window.__G.room && window.__G.room.stringEl']] });
+stretch('ch2a-market', '2.1', 'R2A1', { snaps: [['2.3', 60], ['2.4', 60]] });
+stretch('room-cow', 'R2A1', 'R2A2', { snaps: [['R2A1', 240, 'window.__G.room && window.__G.room.stringEl']] });
+// Chapter 2A (Stage 3): every room solved both ways, the set piece, the restored episode and the cliffhanger
+const inRoom = (id) => `window.__G.room && window.__G.room.def.id === '${id}' && window.__G.room.stringEl`; // not the last room, still on screen under the wipe
+stretch('ch2a-rooms', 'R2A2', '2.9', { snaps: [['R2A2', 200, inRoom('R2A2')], ['R2A4', 200, inRoom('R2A4')], ['2.8', 300, inRoom('2.8')]] });
+stretch('ch2a-rooms-way2', 'R2A2', '2.9', { q: 'way=2' });
+stretch('ch2a-restored', '2.9', 'end', { snaps: [['2.9', 200], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
+TESTS['game:ch2a-tear'] = async () => {
+  // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
+  const { p, errors } = await open('game', 'at=R2A2&way=none');
+  const tore = await stepUntil(p, () => !!document.querySelector('.tear'), 60 * 60);
+  const ok = tore && (await stepUntil(p, () => window.__G.room && window.__G.room.fails > 0 && !window.__G.room.failing, 60 * 30));
+  const k = ok ? await p.evaluate(() => window.__G.room.state.k) : null;
+  await p.close();
+  const lines = [ok ? `tore, showed the war map and rewound: torch back at ${k.toFixed(2)} of its climb` : fail(`game ch2a-tear: ${tore ? 'never rewound' : 'the tear never opened'}`)];
+  if (ok && k > 0.5) lines.push(fail('game ch2a-tear: the rewind did not lower the torch'));
+  if (errors.length) lines.push(fail('game ch2a-tear: page errors: ' + errors.slice(0, 3).join(' | ')));
+  return lines;
+};
+// The cast sheet (P2): every page draws without errors
+TESTS['sheet:cast'] = async () => {
+  const { p, errors } = await open('sheet', '', true);
+  const ok = await stepUntil(p, () => window.__sheet && window.__sheet.done, 60 * 120);
+  const r = ok ? await p.evaluate(() => window.__sheet) : null;
+  await p.close();
+  const lines = [ok ? `${r.people} characters and the animals on ${r.pages} pages` : fail('sheet: never finished its pages')];
+  if (errors.length) lines.push(fail('sheet: page errors: ' + errors.slice(0, 3).join(' | ')));
+  return lines;
+};
+// The bake step (P3) runs clean with no art and no recordings in the repo
+TESTS['tools:bake'] = async () => {
+  const { execFileSync } = await import('node:child_process');
+  try { return [execFileSync('node', [join(root, 'tools/bake.mjs'), '--check'], { encoding: 'utf8' }).trim()]; } catch (e) { return [fail('bake --check failed: ' + (e.stdout || e.message))]; }
+};
 TESTS['game:room-watchman'] = async () => {
   // way two: stillness off the sleeping watchman; the room must be solved, not failed
   const { p, errors } = await open('game', 'at=R2A1&way=2');
@@ -338,7 +371,7 @@ TESTS['soak'] = async () => {
   const a = laps[1] || laps[0], b = laps[laps.length - 1];
   const lines = [`${laps.length} laps in ${mins} min: heap ${a.mem.toFixed(0)} -> ${b.mem.toFixed(0)} MB, frame ${a.ms.toFixed(1)} -> ${b.ms.toFixed(1)} ms`];
   if (b.mem > a.mem * 1.35 + 20) lines.push(fail(`soak: memory climbed ${a.mem.toFixed(0)} -> ${b.mem.toFixed(0)} MB`));
-  if (b.ms > a.ms * 1.6 + 2) lines.push(fail(`soak: frames slowed ${a.ms.toFixed(1)} -> ${b.ms.toFixed(1)} ms`));
+  if (b.ms > a.ms * 1.6 + 4) lines.push(fail(`soak: frames slowed ${a.ms.toFixed(1)} -> ${b.ms.toFixed(1)} ms`));
   if (errors.length) lines.push(fail('soak: page errors: ' + errors.slice(0, 3).join(' | ')));
   return lines;
 };

@@ -10,7 +10,7 @@ import { cue } from '../../engine/audio.js';
 import { placeholderTag } from '../../engine/boot.js';
 
 const INK = { stroke: '#2a1d17', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
-function drawCow(x, y) {
+export function drawCow(x, y) {
   const g = svgEl('g', { class: 'ph-cow', transform: `translate(${x},${y}) scale(-1,1)` }, G.under); // faces down the lane
   svgEl('ellipse', { cx: 0, cy: -26, rx: 70, ry: 28, fill: '#f4ecdc', ...INK }, g); // lying down, legs tucked
   svgEl('ellipse', { cx: -18, cy: -30, rx: 16, ry: 10, fill: '#c8a07a', stroke: 'none' }, g);
@@ -20,7 +20,7 @@ function drawCow(x, y) {
   svgEl('circle', { cx: -88, cy: -24, r: 2.4, fill: '#2a1d17' }, g);
   return g;
 }
-function drawCart() {
+export function drawCart() {
   const g = svgEl('g', { class: 'ph-cart' }, G.under);
   const body = svgEl('g', {}, g);
   svgEl('path', { d: 'M-62,-58 h124 l-8,30 h-108 z', fill: '#a8783a', ...INK }, body);
@@ -35,6 +35,9 @@ export default {
   string: { x: 0.25 }, start: { x: 0.01, walk: 0.18 },
   ground: {},
   hint: { thing: 'cow', line: 'R2A1b.1' },
+  tear: { line: 'TR2A1.1', map: 'cart' },
+  fragment: 'stillness',
+  solve: [[['cow', 'cart']], [['watchman', 'cart']]],
   build(R) {
     const X = (f) => f * G.W, gy = (x) => G.world.groundAt(x);
     const s = R.state;
@@ -98,7 +101,7 @@ export default {
       w.feel('garva', 0.6);
       await wait(0.8);
     } else {
-      await line('R2A1d.1', R.narada);
+      await line('R2A1d.1', R.narada); /* uses BM2A.1 */ // the same line, on the chapter's directed frame
     }
     return 'solved';
   },

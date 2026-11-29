@@ -2,6 +2,7 @@
 // and the calls shots use to put in a place and a cast. Places are prebaked one ahead (V5) and every figure and
 // drawing a shot makes is cleared when the next place goes in.
 import { keepWorldSize } from './resize.js';
+import { useHeights } from './height.js';
 import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
 import { G, A_, svgEl, onClear } from './game.js';
@@ -14,6 +15,7 @@ export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   w.layers.clockEl.style.display = 'none';
   w.dayRun = false;
   attachWorld(w);
+  useHeights(w); // figures can stand on balconies and float (setLift)
   Object.assign(G, { world: w, stage: w.stage, W: w.W, H: w.H, GY: w.GY, SC: w.SC, screen, game: screen.game, worldEl: screen.world });
   G.front = new Bhava.Stage(screen.front, { width: w.W, height: w.H, groundY: w.GY, background: 'none', boil: false, step: 'ones' });
   const glow = `<filter id="ar-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
@@ -59,7 +61,7 @@ export function clearScene() {
 
 /** A character in the world, on the ground (x as a fraction of the place, or stage units). */
 export function cast(id, x, o = {}) {
-  const f = G.world.cast(id, { x, scale: o.scale ?? 1, face: o.face });
+  const f = G.world.cast(o.key ?? id, { x, scale: o.scale ?? 1, face: o.face, character: id }); // key: a second one of the same character
   if (o.feel) f.feel(o.feel, o.intensity ?? 0.7);
   if (o.pose) f.pose(o.pose, { duration: 0.01 });
   return f;

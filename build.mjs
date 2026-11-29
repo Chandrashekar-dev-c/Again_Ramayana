@@ -18,6 +18,7 @@ export const PAGES = [
     cases: ['freeze', 'height', 'mouth', 'frozen-render', 'memory'] },
   { id: 'game', entry: 'content/main.js', title: 'The slice (Stage 1)', note: 'The cold open through the first Ayodhya room. ?at=<shot> starts at a shot; ?debug=1 opens the shot list.' },
   { id: 'lab', entry: 'content/lab.js', title: 'Moments lab (Stage 2)', note: 'Every moment, the verbs, weather, skins, transitions, effects and camera moves in one room. Tap the string to freeze.' },
+  { id: 'sheet', entry: 'content/sheet.js', title: 'Cast sheet (Stage 3)', note: 'Every character on its body base, with each one\'s approval state. ?chapter=2A for one chapter.' },
   { id: 'shell', entry: 'tests/shell.js', title: 'Shell: clocks, screen, input (F3, F4)', note: 'Tap, hold, drag, idle; pause; the debug bar.' },
 ];
 

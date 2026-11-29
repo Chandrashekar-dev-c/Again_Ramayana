@@ -1,0 +1,97 @@
+// The cast pipeline (P2). Seven body bases cover everyone in the story; a new character is a short spec on one of
+// them (palette, parts, personality), so adding one takes minutes, and each one gets a test sheet (sheet.html) for
+// approval before it goes into a chapter. Animals use Bhava's own quad and bird rigs (deer, horse, elephant, Jatayu,
+// crow, parrot); new ones are defineAnimal specs on those.
+//   person(id, base, spec)   define a character on a base: spec { name, palette, parts, jewellery, personality, body }
+//   CHARACTERS_BY_CHAPTER    who appears first in which chapter, for the sheet page
+//   APPROVAL                 each character's state on the sheet: 'approved', 'waiting' (for the person's look), or 'stand-in'
+import * as Bhava from 'bhava-js';
+const { defineCharacter } = Bhava;
+
+/** The seven bases: a Bhava body plus the parts every member shares. */
+export const BASES = {
+  king: { body: { base: 'hero', torso: 70, shoulderW: 50, chestW: 42, waistW: 36, hipW: 36, belly: 0.25, posture: 2 }, parts: { headwear: 'mukuta', upper: 'bare', lower: 'dhoti', drape: 'angavastram', facialHair: 'moustache', faceMark: 'vaishnava' }, jewellery: ['necklace', 'earrings', 'armlets', 'sacredThread'], personality: { tempo: 0.9, energy: 0.9, mood: 'dhriti' } },
+  queen: { body: { base: 'heroine' }, parts: { hairBack: 'braid', hairFront: 'parted', headwear: 'tiara', upper: 'blouse', lower: 'saree', drape: 'pallu', faceMark: 'bindi' }, jewellery: ['necklace', 'earrings', 'bangles', 'nosering'], personality: { tempo: 0.9, mood: 'shanta' } },
+  sage: { body: { base: 'elder' }, parts: { hairBack: 'long', headwear: 'jata', facialHair: 'longbeard', faceMark: 'tripundra', upper: 'bare', lower: 'robe', drape: 'shawl' }, jewellery: ['beads', 'sacredThread'], personality: { tempo: 0.8, energy: 0.6, mood: 'shanta' } },
+  warrior: { body: { base: 'hero', shoulderW: 52, chestW: 44, armW: 12, legW: 15 }, parts: { hairBack: 'shoulder', upper: 'armor', lower: 'dhoti', drape: 'sash', facialHair: 'moustache' }, jewellery: ['armlets'], personality: { tempo: 1.1, energy: 1.2, mood: 'veera' } },
+  vanara: { body: { base: 'monkey' }, parts: { face: 'monkey', ears: 'monkey', tail: 'monkey', hairFront: 'fur', upper: 'bare', lower: 'loincloth' }, jewellery: ['armlets'], personality: { tempo: 1.3, energy: 1.4, mood: 'hasya' } },
+  demon: { body: { base: 'giant' }, parts: { hairBack: 'wild', hairFront: 'spiky', mouthExtra: 'fangs', facialHair: 'beard', faceMark: 'warpaint', upper: 'bare', lower: 'loincloth' }, jewellery: ['armlets', 'earrings'], personality: { tempo: 1, energy: 1.2, mood: 'raudra' } },
+  child: { body: { base: 'child' }, parts: { hairBack: 'short', hairFront: 'fringe', upper: 'bare', lower: 'dhoti' }, jewellery: ['anklets'], personality: { tempo: 1.3, energy: 1.3, mood: 'harsha' } },
+};
+export const APPROVAL = {};
+export const CHARACTERS_BY_CHAPTER = {};
+const merge = (a = {}, b = {}) => ({ ...a, ...b });
+
+/** Define a character on a base. */
+export function person(id, base, spec, { chapter = '2A', state = 'waiting' } = {}) {
+  const B = BASES[base];
+  if (!B) throw new Error('no body base ' + base);
+  const body = typeof spec.body === 'string' ? spec.body : merge(B.body, spec.body);
+  defineCharacter(id, {
+    name: spec.name || id, body,
+    palette: spec.palette,
+    parts: merge(B.parts, spec.parts),
+    jewellery: spec.jewellery || B.jewellery,
+    personality: { expressiveness: 1.15, ...B.personality, ...spec.personality },
+  });
+  APPROVAL[id] = state;
+  (CHARACTERS_BY_CHAPTER[chapter] ||= []).push({ id, base, name: spec.name || id });
+}
+
+/* ───────────── Chapter 2A: Ayodhya ───────────── */
+const AYO = { lowerTrim: '#8a2a1e', drapeTrim: '#f0c24e' };
+person('dasharatha', 'king', {
+  name: 'Dasharatha', body: { base: 'elder', shoulderW: 48, chestW: 42, waistW: 38, belly: 0.3 }, // an old king, sixty years on the throne
+  palette: { skin: '#c98d62', skinShade: '#a8714a', hair: '#e8e2d8', lower: '#f2e6c8', upper: '#f2e6c8', drape: '#8a1f2a', ...AYO },
+  parts: { hairBack: 'shoulder', hairFront: 'receding', facialHair: 'beard' },
+  personality: { expressiveness: 1.3, mood: 'autsukya', moodIntensity: 0.4 },
+});
+person('rishyashringa', 'sage', {
+  name: 'Rishyashringa',
+  palette: { skin: '#b9805a', skinShade: '#9a6644', hair: '#2b1d17', lower: '#e8dcc0', upper: '#e8dcc0', drape: '#c86a2a', lowerTrim: '#b5562e', drapeTrim: '#b5562e' },
+  parts: { facialHair: 'beard' }, // a young sage: dark hair, short beard
+  personality: { mood: 'hasya', moodIntensity: 0.25 },
+});
+person('kausalya', 'queen', { name: 'Kausalya', palette: { skin: '#c98d62', skinShade: '#a8714a', hair: '#1a1210', lower: '#e8b23a', upper: '#8a1f2a', drape: '#e8b23a', ...AYO } });
+person('kaikeyi', 'queen', { name: 'Kaikeyi', palette: { skin: '#d9a072', skinShade: '#b9835e', hair: '#141010', lower: '#3f6f8a', upper: '#e8b23a', drape: '#3f6f8a', ...AYO }, personality: { mood: 'garva', moodIntensity: 0.3 } });
+person('sumitra', 'queen', { name: 'Sumitra', palette: { skin: '#b9805a', skinShade: '#9a6644', hair: '#1f1612', lower: '#5a8a4a', upper: '#f2e6c8', drape: '#5a8a4a', ...AYO }, personality: { mood: 'harsha', moodIntensity: 0.3 } });
+person('milkman', 'king', {
+  name: 'Milkman', body: { base: 'stout' },
+  palette: { skin: '#a8714a', skinShade: '#8d5a3c', hair: '#1f1716', lower: '#f4ecdc', upper: '#f4ecdc', drape: '#6a9aa8', ...AYO },
+  parts: { headwear: 'horns', faceMark: 'none', hairBack: 'short', hairFront: 'swept' }, // "It is a hat."
+  jewellery: ['earrings'], personality: { mood: 'garva', moodIntensity: 0.4, tempo: 1.1 },
+});
+person('gheeseller', 'queen', {
+  name: 'Ghee seller', body: { base: 'stout' },
+  palette: { skin: '#c98d62', skinShade: '#a8714a', hair: '#141010', lower: '#d8742f', upper: '#efe6d0', drape: '#e8b23a', ...AYO },
+  parts: { headwear: 'none', hairBack: 'bun' }, personality: { mood: 'hasya', moodIntensity: 0.3, tempo: 1.2 },
+});
+person('oldwoman', 'queen', {
+  name: 'Old woman', body: { base: 'elder' },
+  palette: { skin: '#a8714a', skinShade: '#8d5a3c', hair: '#e8e2d8', lower: '#efe6d0', upper: '#efe6d0', drape: '#efe6d0', ...AYO },
+  parts: { headwear: 'none', hairBack: 'bun', hairFront: 'receding' }, jewellery: ['bangles'], personality: { mood: 'karuna', moodIntensity: 0.25, tempo: 0.8 },
+});
+person('raider', 'demon', {
+  name: 'Raider (purple ink)', body: { base: 'hero', shoulderW: 50, chestW: 42 }, // painted in by the strategist: human-sized, purple
+  palette: { skin: '#7a5a9a', skinShade: '#5a3a7a', hair: '#1a1020', lower: '#3a2448', upper: '#3a2448', drape: '#5a1838', lowerTrim: '#c8a0f0', drapeTrim: '#c8a0f0' },
+  parts: { mouthExtra: 'none', drape: 'shawl' },
+});
+person('juggler', 'warrior', {
+  name: 'Juggler', body: { base: 'hero', shoulderW: 42, chestW: 34, waistW: 26 },
+  palette: { skin: '#d9a072', skinShade: '#b9835e', hair: '#141010', lower: '#e04a3a', upper: '#efe6d0', drape: '#f2c14e', ...AYO },
+  parts: { upper: 'bare', headwear: 'turban', facialHair: 'none', drape: 'sash' }, personality: { mood: 'harsha', moodIntensity: 0.5, tempo: 1.3 },
+});
+person('priest', 'sage', {
+  name: 'Priest', body: { base: 'stout' },
+  palette: { skin: '#c98d62', skinShade: '#a8714a', hair: '#1f1716', lower: '#f4ecdc', upper: '#f4ecdc', drape: '#f2c14e', lowerTrim: '#c0392b', drapeTrim: '#c0392b' },
+  parts: { headwear: 'none', hairBack: 'none', hairFront: 'receding', facialHair: 'none' },
+});
+// the four babies: Rama is a built-in Bhava character as a young man; here he is a baby on the child base
+person('babyrama', 'child', { name: 'Baby Rama', body: { base: 'child', torso: 30, thigh: 22, shin: 20, upperArm: 18, foreArm: 16 }, palette: { skin: '#5a7aa8', skinShade: '#4a6a98', hair: '#141010', lower: '#f2e6c8', upper: '#f2e6c8', drape: '#f2c14e' }, parts: { hairFront: 'none' } }, { state: 'stand-in' });
+person('babylakshmana', 'child', { name: 'Baby Lakshmana', body: { base: 'child', torso: 30, thigh: 22, shin: 20, upperArm: 18, foreArm: 16 }, palette: { skin: '#e3ae84', skinShade: '#c68a62', hair: '#141010', lower: '#f2e6c8', upper: '#f2e6c8', drape: '#e8b23a' }, parts: { hairFront: 'none' } }, { state: 'stand-in' });
+// the radiant figure in the fire: gold, never liftable
+person('fireborn', 'sage', { name: 'The one from the fire', palette: { skin: '#f6c25a', skinShade: '#e8962a', hair: '#fff2c8', lower: '#ffd27a', upper: '#ffd27a', drape: '#fff2c8', lowerTrim: '#e8962a', drapeTrim: '#e8962a' }, parts: { headwear: 'mukuta', facialHair: 'beard', faceMark: 'none' } });
+// the characters that came before the pipeline (cast.js) are on the sheet too
+for (const id of ['narada', 'valmiki', 'ravana', 'watchman']) APPROVAL[id] = id === 'narada' ? 'approved' : 'stand-in';
+CHARACTERS_BY_CHAPTER.slice = [{ id: 'narada', base: 'hero', name: 'Narada' }, { id: 'valmiki', base: 'elder', name: 'Valmiki' }, { id: 'ravana', base: 'hero', name: 'Ravana' }, { id: 'watchman', base: 'stout', name: 'Watchman' }];
+export const ANIMALS_ON_SHEET = ['deer', 'horse', 'elephant', 'jatayu', 'crow', 'parrot'];

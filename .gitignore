@@ -4,3 +4,5 @@ test-results/
 tests/out/
 *.log
 .DS_Store
+voice/*
+!voice/README.md
