@@ -180,7 +180,20 @@ async function yugaDial(n) {
   await tween(bead, { attr: { cx: xs[3] }, duration: 0.3, ease: 'power3.in', onUpdate: () => { const x = +bead.getAttribute('cx'); lit(x > xs[3] - 30 ? 3 : x > xs[2] - 30 ? 2 : -1); } });
   ages[3].classList.add('flick');
   n.react('vismaya', 0.9); // that was not the plan
-  await wait(0.4);
+  await wait(0.3);
+  // the strings take him anyway: two tugs toward the TV side, then he is pulled up and in, to a point of light
+  const x0 = n.x;
+  await tween(n, { x: x0 + 18, duration: 0.12, ease: 'power2.out' }); await tween(n, { x: x0 + 4, duration: 0.15 });
+  await tween(n, { x: x0 + 34, duration: 0.12, ease: 'power2.out' });
+  cue('whoosh');
+  gsap.to(d, { opacity: 0, duration: 0.25 });
+  const s0 = n.scale, y0 = n.y;
+  await tween(n, { scale: s0 * 0.06, y: y0 - 260 * s0, x: n.x + 120 * s0, duration: 0.45, ease: 'power3.in' });
+  n.root && (n.root.style.opacity = 0);
+  const p = toPct(n.x, n.y);
+  const star = div('jump-star', G.screen.game); star.style.left = p.x + '%'; star.style.top = p.y + '%'; onClear(() => star.remove());
+  S.pluck(S.note(12, 1), { vol: 0.5 });
+  await tween(star, { scale: 2.4, opacity: 0, duration: 0.35, ease: 'power2.out' });
 }
 
 
@@ -191,7 +204,7 @@ const shot2 = {
   async run() {
     const { W, H } = G;
     const V = vignette('#14121c');
-    whip(V.d, 'in');
+    const whipped = whip(V.d, 'in');
     const bw = W / 4, bh = (H - 70) / 2;
     const boxes = svgEl('g', {}, V.st.layers.bg), tint = ['#3a2a5a', '#5a2a2a', '#2a4a5a', '#5a4a1a', '#2a5a3a', '#4a2a4a', '#5a3a2a', '#2a3a5a'];
     const anchors = [];
@@ -215,7 +228,12 @@ const shot2 = {
     let acc = 0;
     const jab = each((dt) => { acc += dt; if (acc > 0.33) { acc = 0; anchors[(Math.random() * 8) | 0].react(Math.random() < 0.5 ? 'raudra' : 'amarsha', 0.9); } });
     const { n } = await naradaPops(V.st, W / 2, { scale: 1.1 });
-    n.y = H - 40; n.feel('adbhuta', 0.7);
+    n.y = -60; n.feel('adbhuta', 0.7); // he drops in from above, into the middle of the wall
+    await whipped;
+    await tween(n, { y: H - 40, duration: 0.42, ease: 'power2.in' });
+    cue('thud');
+    await tween(n, { y: H - 58, duration: 0.12, ease: 'power1.out' }); await tween(n, { y: H - 40, duration: 0.14, ease: 'power1.in' }); // one small bounce
+    n.react('vismaya', 0.8);
     n.lookAt(W * 0.2, H * 0.3); await wait(1); n.lookAt(W * 0.8, H * 0.3); await wait(1); // he looks left, right
     toPlayer(n);
     jab(); stopShout();

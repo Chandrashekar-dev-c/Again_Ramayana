@@ -358,3 +358,4 @@ html[data-quality=low] .room-string .str{filter:none}
 .yuga-dial .age.flick path{animation:yd-flick .12s steps(2) 4}
 .yuga-dial .bead{fill:#ffd36a;stroke:#2a1d17;stroke-width:2}
 @keyframes yd-flick{50%{opacity:.2}}
+.jump-star{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:26;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,#ffe39a 30%,rgba(255,211,106,0) 70%)}
