@@ -78,6 +78,21 @@ defineCharacter('ravana', {
   personality: { ...R.personality, mood: 'garva', moodIntensity: 0.3 },
 });
 
+// Ayodhya's lane: the watchman who sleeps on his step, and the crowd at the bottom of the hill (procedural stand-ins).
+defineCharacter('watchman', {
+  name: 'Watchman', body: 'stout',
+  palette: { skin: '#b9744f', skinShade: '#9a5a3a', hair: '#1f1716', lower: '#efe6d0', lowerTrim: '#8a2a1e', drape: '#c8742f', drapeTrim: '#8a2a1e', upper: '#efe6d0' },
+  parts: { hairBack: 'short', hairFront: 'receding', facialHair: 'moustache', faceMark: 'tripundra', upper: 'bare', lower: 'robe', drape: 'shawl' },
+  personality: { expressiveness: 1.3, tempo: 0.8, energy: 0.6, mood: 'shanta', moodIntensity: 0.4 },
+});
+const folk = (i) => ({
+  name: 'Townsperson', body: ['heroine', 'stout', 'hero', 'elder'][i],
+  palette: { skin: ['#d9a072', '#8d5a3c', '#c98d62', '#a8714a'][i], hair: ['#141010', '#2b1d17', '#1f1716', '#d8d0c6'][i], lower: ['#d8742f', '#3f6f5a', '#e8b23a', '#efe6d0'][i], lowerTrim: '#8a2a1e', drape: ['#8a2f3a', '#e6dcc0', '#5a3a7a', '#c8742f'][i], drapeTrim: '#f0c24e', upper: '#efe6d0' },
+  parts: { hairBack: i === 0 ? 'long' : 'short', hairFront: ['parted', 'swept', 'fringe', 'receding'][i], facialHair: i === 1 ? 'moustache' : i === 3 ? 'longbeard' : 'none', faceMark: i === 0 ? 'bindi' : 'none', upper: 'bare', lower: 'robe', drape: i === 0 ? 'shawl' : 'angavastram' },
+  personality: { expressiveness: 1.2, tempo: 1, energy: 1, mood: 'hasya', moodIntensity: 0.3 },
+});
+for (let i = 0; i < 4; i++) defineCharacter('folk' + i, folk(i));
+
 // TV anchors and shoppers for the wrong landings: quick sketches of the modern world.
 const anchor = (i) => ({
   name: 'Anchor', body: i % 3 === 0 ? 'stout' : i % 3 === 1 ? 'hero' : 'heroine',

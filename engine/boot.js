@@ -49,7 +49,7 @@ export function placeholderTag(host, text, x, y) {
 }
 
 /** Resolve once the frame is at least 200 px wide, wider than tall, and laid out. Checked each animation frame. */
-function landscapeReady(game) {
+export function landscapeReady(game) {
   return new Promise((resolve) => {
     const ok = () => game.clientWidth >= 200 && game.clientHeight >= 100 && game.clientWidth > game.clientHeight;
     const check = () => (ok() ? resolve() : requestAnimationFrame(check));

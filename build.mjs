@@ -16,6 +16,7 @@ const bhava = join(root, 'vendor/bhava-js/src');
 export const PAGES = [
   { id: 'spike', entry: 'tests/spike.js', title: 'Bhava spike (F2)', note: 'Five questions the engine rests on. Pick a case.',
     cases: ['freeze', 'height', 'mouth', 'frozen-render', 'memory'] },
+  { id: 'game', entry: 'content/main.js', title: 'The slice (Stage 1)', note: 'The cold open through the first Ayodhya room. ?at=<shot> starts at a shot; ?debug=1 opens the shot list.' },
   { id: 'shell', entry: 'tests/shell.js', title: 'Shell: clocks, screen, input (F3, F4)', note: 'Tap, hold, drag, idle; pause; the debug bar.' },
 ];
 
@@ -34,7 +35,7 @@ const branch = process.env.BRANCH || (() => { try { return execSync('git branch 
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(root, 'vendor/fonts', f)).toString('base64')}) format('woff2')`;
 const css = `@font-face{font-family:Kalam;font-weight:400;font-display:block;src:${font('kalam-400.woff2')}}
 @font-face{font-family:Kalam;font-weight:700;font-display:block;src:${font('kalam-700.woff2')}}
-` + readFileSync(join(root, 'engine/style.css'), 'utf8');
+` + readFileSync(join(root, 'engine/style.css'), 'utf8') + readFileSync(join(root, 'engine/game.css'), 'utf8');
 const shell = readFileSync(join(root, 'engine/shell.html'), 'utf8');
 
 const only = process.env.PAGE;

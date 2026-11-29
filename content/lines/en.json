@@ -1,0 +1,2972 @@
+{
+ "U3.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Not that one. That one is his."
+ },
+ "U10.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Who brings a torch to a fire?"
+ },
+ "U11.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "No. Not that one."
+ },
+ "U13.1": {
+  "who": "Strategist head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "You love stillness. Everyone in Ayodhya loves stillness."
+ },
+ "U16.1": {
+  "who": "Screen text",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Again Ramayana · tap to begin"
+ },
+ "U19.1": {
+  "who": "Screen text",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Turn your phone sideways"
+ },
+ "U22.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "If it is far away, it is scenery. If it is the sky, it is everybody's."
+ },
+ "BM2A.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Ayodhya's finest defence. A cow who will not get up."
+ },
+ "BM3.1": {
+  "who": "Host",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "And now, live, a man of many heads lifts the bow."
+ },
+ "R2A1b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Nothing in this lane has moved since dawn."
+ },
+ "R2A1d.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Ayodhya's finest defence. A cow who will not get up."
+ },
+ "R2A2b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Someone up there is about to drop something."
+ },
+ "R2A3b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Who brings a torch to a fire?"
+ },
+ "R2A4a.1": {
+  "who": "Strategist head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "You love stillness. Everyone in Ayodhya loves stillness."
+ },
+ "R2A4b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "One breath. Two problems. Breathe less."
+ },
+ "R2B1b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Owls are terrible at keeping secrets."
+ },
+ "R2B2b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "The boys never met me. Anyone calling my name is lying."
+ },
+ "R2B3b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Big mouth. Very quiet river."
+ },
+ "R2B4b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "What falls makes noise."
+ },
+ "R31b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Too far to reach. Not too far to pass along."
+ },
+ "R32b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Everybody falls on television."
+ },
+ "R32d.1": {
+  "who": "A king",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It is heavier on television."
+ },
+ "R33b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Laughter goes where you send it."
+ },
+ "R34a.1": {
+  "who": "Host",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "You love a chain. Let us shorten your chains."
+ },
+ "R34b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Stage weights are heavier than they look."
+ },
+ "R41b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Every door in a soap slams. This one can learn."
+ },
+ "R42b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "What goes up can be sent back up."
+ },
+ "R43b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Things that fall can rise. Have a look."
+ },
+ "R44a.1": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Backwards again? I will write twists that read the same both ways."
+ },
+ "R44b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A reversed slam can be passed along too."
+ },
+ "R51b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Two hands. Use both."
+ },
+ "R52b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "His heat. Your stove."
+ },
+ "R53b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Two hands, three problems. One of them is not a problem."
+ },
+ "R53d.1": {
+  "who": "Sage",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Adequate."
+ },
+ "R54b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "One hand can play it backwards."
+ },
+ "R71a.1": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "No, you jump like an old man. Jump like you owe someone money."
+ },
+ "R71b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Things are falling all around you. Falling is free speed."
+ },
+ "R72b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Stop it by giving its push to something else."
+ },
+ "R73b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A punch with nowhere to go."
+ },
+ "R74a.1": {
+  "who": "Fighter head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "You keep stealing my punches. Fine. No more punches."
+ },
+ "R74b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Force can be passed along. So can you."
+ },
+ "R81a.1": {
+  "who": "Night guard",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "If you see a monkey, tell me. Not a big one. Small. Very small."
+ },
+ "R81b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Small things go everywhere in Lanka."
+ },
+ "R82b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Give them something behind them to worry about."
+ },
+ "R83b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Lanka is full of falling things. Most of them are tiles."
+ },
+ "R84b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "One second. Do not think. Lift the purple."
+ },
+ "R91b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "His weight. His counter."
+ },
+ "R92b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Rejected is not the same as heavy."
+ },
+ "R93b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "The sea pushes all day. Borrow some."
+ },
+ "R93d.1": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The applicant has escalated."
+ },
+ "R94b.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Everything you know. All at once. Breathe."
+ },
+ "R6b.1": {
+  "who": "Older Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Take Mahati. Stop him. You know you want to."
+ },
+ "R6d.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Again."
+ },
+ "H2Ab.1": {
+  "who": "Ghee seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Third cart this morning. Somebody keeps tipping them over."
+ },
+ "H2Ab.2": {
+  "who": "Ghee seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "And mind the balconies. My sister drops a pot a day. She says it is the wind."
+ },
+ "H2Ac.1": {
+  "who": "Milkman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Fresh milk! From a cow. Which I have."
+ },
+ "H2Ac.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Nice horns."
+ },
+ "H2Ac.3": {
+  "who": "Milkman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It is a hat."
+ },
+ "H2Ac.4": {
+  "who": "Milkman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Lots of guests at the fire tonight. Some of them bring torches. Not me. I bring milk."
+ },
+ "H2Ad.1": {
+  "who": "Old woman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Sixty years he has ruled. All he wants is a son."
+ },
+ "H2Ae.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "She has not moved since I arrived. I respect that."
+ },
+ "H2Bb.1": {
+  "who": "Boatman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Two princes, one sage, one musician. That is a heavy boat."
+ },
+ "H2Bb.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I am mostly hair."
+ },
+ "H2Bb.3": {
+  "who": "Boatman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I call the ferry with an owl's hoot. Owls never come. The ferry does."
+ },
+ "H2Bc.1": {
+  "who": "Village girl",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Are they really going to Tataka's forest? Nobody goes there."
+ },
+ "H2Bd.1": {
+  "who": "Cowherd",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The river goes quiet at the bend. Even the frogs whisper there."
+ },
+ "H2Bd.2": {
+  "who": "Cowherd",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My cows will not cross it. They like to complain out loud."
+ },
+ "H2Be.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "An owl. A terrible keeper of secrets."
+ },
+ "H3b.1": {
+  "who": "Suitor king",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I have trained for a year for this."
+ },
+ "H3b.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "On the bell?"
+ },
+ "H3b.3": {
+  "who": "Suitor king",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The bell is winning."
+ },
+ "H3c.1": {
+  "who": "Juggler",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I drop one in three. On purpose. Mostly."
+ },
+ "H3c.2": {
+  "who": "Juggler",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The trick is to drop it somewhere useful."
+ },
+ "H3d.1": {
+  "who": "Gardener",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The bow came from Shiva himself. It takes five thousand men to pull its cart."
+ },
+ "H3e.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Somebody has hung a very heavy secret over that stage."
+ },
+ "H4b.1": {
+  "who": "Lamp seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ten thousand lamps by tonight. Tomorrow he is king."
+ },
+ "H4b.2": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Will Rama still play with us when he is king?"
+ },
+ "H4c.1": {
+  "who": "Maid",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Every door in this palace slams tonight. The carpenter says it is the drama."
+ },
+ "H4c.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "And what do you say?"
+ },
+ "H4c.3": {
+  "who": "Maid",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I say mind your fingers."
+ },
+ "H4d.1": {
+  "who": "Flower seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Every house bought marigolds. Except Queen Kaikeyi's wing. Strange."
+ },
+ "H4e.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "That door has been slamming since I got here. It is very committed."
+ },
+ "H5b.1": {
+  "who": "Sage",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Since Rama came, we sleep through the night."
+ },
+ "H5c.1": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I cut wood when I cannot sleep."
+ },
+ "H5c.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You have a lot of wood."
+ },
+ "H5c.3": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I keep watch all night. Yes."
+ },
+ "H5d.1": {
+  "who": "Maricha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Four legs. Why does it need four legs?"
+ },
+ "H5d.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Are you... a deer?"
+ },
+ "H5d.3": {
+  "who": "Maricha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I am an uncle. Do not ask."
+ },
+ "H5e.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Cold water, hot sun. A kitchen with no walls."
+ },
+ "H7b.1": {
+  "who": "Vanara clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Recruitment is closed until Sugriva is king."
+ },
+ "H7b.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When will that be?"
+ },
+ "H7b.3": {
+  "who": "Vanara clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ask the man with the bow."
+ },
+ "H7c.1": {
+  "who": "Young vanara",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When Hanuman was a baby, he tried to eat the sun."
+ },
+ "H7d.1": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Coconuts fall faster than you jump. Everyone knows that."
+ },
+ "H7d.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Everyone?"
+ },
+ "H7d.3": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Everyone who is not old."
+ },
+ "H7e.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Free speed, falling out of a tree."
+ },
+ "H8b.1": {
+  "who": "Night guard",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Did you see a monkey? No? Neither did I. He must be very small today."
+ },
+ "H8c.1": {
+  "who": "Palace cook",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ten heads. Ten breakfasts. Every day. Nobody says thank you."
+ },
+ "H8c.2": {
+  "who": "Palace cook",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The steam from my pots could lift a cart. Nobody thanks the steam either."
+ },
+ "H8d.1": {
+  "who": "Cat-keeper",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The cats go everywhere in Lanka. Even the treasury. Especially the treasury."
+ },
+ "H8e.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "In this city, the smallest thing walks in wherever it likes."
+ },
+ "H9b.1": {
+  "who": "Nala",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My father built cities for the gods. I get a sea."
+ },
+ "H9c.1": {
+  "who": "Jambavan",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I was old when the world was young. I have never seen a monkey wait in line."
+ },
+ "H9c.2": {
+  "who": "Jambavan",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I threw a test stone in this morning. It sank like an opinion."
+ },
+ "H9d.1": {
+  "who": "Boy",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Leaves never sink. I have checked. All day."
+ },
+ "H9e.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Leaves float. Permits counters, it turns out, can be persuaded to."
+ },
+ "EX1.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Every city I know, in every age. I have been thrown out of most of them."
+ },
+ "EX2.1": {
+  "who": "Flower seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Marigolds? My family has sold marigolds on this corner since before your grandfather."
+ },
+ "EX2.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I met your grandfather. He also overcharged."
+ },
+ "EX3.1": {
+  "who": "Auto driver",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Meter? Swami, you came from Treta Yuga. Two hundred extra."
+ },
+ "EX3.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I crossed an ocean of milk faster than this."
+ },
+ "EX4.1": {
+  "who": "Villager",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Is it true the next village has a talking cow?"
+ },
+ "EX4.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "\"Tell it better\": It talks. It mostly complains about the grass."
+ },
+ "EX5.1": {
+  "who": "Woman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Tell whoever lives here later that the roof leaks on the left. It will still leak."
+ },
+ "EX5.2": {
+  "who": "Man reading",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It leaks on the left! Who wrote this?"
+ },
+ "EX5.3": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Your landlord. Very early."
+ },
+ "XC1.1": {
+  "who": "Pilgrim",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "In my grandfather's telling, the bridge was longer."
+ },
+ "XC1.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Everyone's grandfather built a longer bridge."
+ },
+ "XC2.1": {
+  "who": "Boatman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My family has rowed this river four ages. The fare has gone up once."
+ },
+ "XC2.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "When?"
+ },
+ "XC2.3": {
+  "who": "Boatman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When you started visiting."
+ },
+ "XC3.1": {
+  "who": "Shepherd",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My mother says the vanaras piled these rocks. She says it about my room too."
+ },
+ "XC4.1": {
+  "who": "Lankan guard",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The walls are gold. At noon we all squint. We call it the Lankan face."
+ },
+ "XC5.1": {
+  "who": "Farmer",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The king's fields run right up to his door. He says it keeps him honest. It also keeps the cows curious."
+ },
+ "XC6.1": {
+  "who": "Gatekeeper",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The city was built in a night. The paperwork took a year."
+ },
+ "XC7.1": {
+  "who": "Palace sweeper",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The architect was an asura. We do not ask where the doors go."
+ },
+ "XC8.1": {
+  "who": "Milkmaid",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "We hang the butter pots higher every week. It has never once helped."
+ },
+ "XC8.2": {
+  "who": "Temple priest",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "We still hang the pots high. Nobody remembers why. Everybody knows why."
+ },
+ "XC9.1": {
+  "who": "Astronomer",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I have calculated when every age begins and ends. You are early."
+ },
+ "XC9.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I am always early. Nobody is ever ready."
+ },
+ "XC10.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The emperor wants a record of everything. I keep a record of the records."
+ },
+ "XC11.1": {
+  "who": "Coder",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You time travel? Can you push my deadline back three yugas?"
+ },
+ "XC11.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Your deadline is the one thing even I cannot move."
+ },
+ "XC12.1": {
+  "who": "Doorman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Lord Indra is in a meeting. He is always in a meeting. It is heaven."
+ },
+ "XC13.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Form for a new universe, or form for a revised universe? Which one did you break?"
+ },
+ "EI1.1": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Did Hanuman really try to eat the sun?"
+ },
+ "EI1.2": {
+  "who": "Storyteller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "He tried. Do not try."
+ },
+ "EI2.1": {
+  "who": "Tea seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "People come to Kashi to finish their lives. I came to sell them tea. Forty years."
+ },
+ "EI2.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Good tea?"
+ },
+ "EI2.3": {
+  "who": "Tea seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Nobody has complained. Yet."
+ },
+ "EI3.1": {
+  "who": "Vanara sentry",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The cave echoes. Say something nice. It comes back twice."
+ },
+ "EI4.1": {
+  "who": "Cook",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Everything in Lanka is gold except the food. The food is good."
+ },
+ "EI5.1": {
+  "who": "Weaver",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "We wove the wedding cloth. Four weddings in one week. Never again."
+ },
+ "EI6.1": {
+  "who": "Sailor",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The sea is always listening here. We only say nice things about it."
+ },
+ "EI7.1": {
+  "who": "Stable hand",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The horses here have longer family trees than I do. And better manners."
+ },
+ "EI8.1": {
+  "who": "Cowherd",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The cows walk to the river alone. Somebody taught them. Nobody will say who."
+ },
+ "EI9.1": {
+  "who": "Apprentice",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "He counts the stars. I count how many times he says \"nearly\"."
+ },
+ "EI10.1": {
+  "who": "Archivist",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "We lost one scroll in forty years. We have a scroll about it."
+ },
+ "EI11.1": {
+  "who": "Coffee man",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "One by two? You look like you need a full one."
+ },
+ "EI12.1": {
+  "who": "Celestial clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Nectar while you wait? The nectar is not eternal. The waiting is."
+ },
+ "EI13.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "These are your father's drafts. That one had no elbows. We do not talk about that one."
+ },
+ "MN1.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Time stopped. Not by me, for once."
+ },
+ "MN6.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "There are about three hundred Ramayanas. Thank you for sitting through this one."
+ },
+ "IL1.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Lesson one. If the sage freezes time, look busy. He cannot tell."
+ },
+ "IL1.2": {
+  "who": "Minion",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Sir, how do we look busy if we are frozen?"
+ },
+ "IL1.3": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Practise."
+ },
+ "IL2.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "A rewritten story? Take a number. Ahead of you are four hundred sages who also wanted a better ending."
+ },
+ "IL2.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Mine is real."
+ },
+ "IL2.3": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "So were theirs."
+ },
+ "IL3.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Next, the sage plays things backwards. So we do everything twice. Once forwards, once in case."
+ },
+ "IL3.2": {
+  "who": "Minion",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "In case what?"
+ },
+ "IL3.3": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Do not ask in case what. Ask twice."
+ },
+ "IL4.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Two copies, please. One for the record, one for the other record."
+ },
+ "IL4.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I have one pair of hands."
+ },
+ "IL4.3": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Then you will learn to use both."
+ },
+ "IL5.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "This next part, you do not fix. You only keep it from getting worse."
+ },
+ "IL5.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "That is harder."
+ },
+ "IL5.3": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Yes."
+ },
+ "IL6a.1": {
+  "who": "Fighter head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The old man has stopped fighting. Fine. More rounds for us."
+ },
+ "IL6a.2": {
+  "who": "Rules head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "By the rules, the story belongs to whoever holds the pen."
+ },
+ "IL6a.3": {
+  "who": "Self-narrator head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I have always held the pen."
+ },
+ "IL6a.4": {
+  "who": "Poet head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Then write without me. I have seen what it costs."
+ },
+ "IL6.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Now the sage pushes things. Things push back. Always stand behind something heavier than you."
+ },
+ "IL6.2": {
+  "who": "Minion",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Sir, you are standing behind me."
+ },
+ "IL6.3": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Correct."
+ },
+ "IL7.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Express lane is for small requests only. How small are you?"
+ },
+ "IL7.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I can be very small. Ask my father."
+ },
+ "IL8.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "They are building a bridge. Our job: remind every stone that it is a stone."
+ },
+ "IL8.2": {
+  "who": "Minion",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Sir, they are stones."
+ },
+ "IL8.3": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Not for long. That is the problem."
+ },
+ "IL9.1": {
+  "who": "Clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Your file is approved. Your father signed it. He wrote \"finally.\""
+ },
+ "IL9.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He always writes \"finally.\""
+ },
+ "TR2A1.1": {
+  "who": "Strategist head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Supply line cut. Ayodhya runs on ghee. Ayodhya will fall."
+ },
+ "TR2A2.1": {
+  "who": "Strategist head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "One awning, then the next. I call it expansion."
+ },
+ "TR2A3.1": {
+  "who": "Strategist head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Invite yourself. That is the whole strategy."
+ },
+ "TR2A4.1": {
+  "who": "Strategist head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Two fronts. Nobody defends two fronts. I can barely attack two."
+ },
+ "TR2B1.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Footage recovered. Sage never seen again. Sequel confirmed."
+ },
+ "TR2B2.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "This way. Trust me. I am the narrator."
+ },
+ "TR2B3.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "No ferry. No forest. No story. Cut to black."
+ },
+ "TR2B4.1": {
+  "who": "Mimic head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Found them. Found a very serious boy with a bow. Stop recording."
+ },
+ "TR31.1": {
+  "who": "Self-narrator head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "And the right to try the bow goes to me. Applause, please."
+ },
+ "TR32.1": {
+  "who": "Self-narrator head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The card says I won. Who are you to argue with a card?"
+ },
+ "TR33.1": {
+  "who": "Self-narrator head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "And the audience loved it, because I told them to."
+ },
+ "TR34.1": {
+  "who": "Self-narrator head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Strong man, strong ratings, stronger me."
+ },
+ "TR41.1": {
+  "who": "Poet head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Darkness. Gasps. And we go to a break."
+ },
+ "TR42.1": {
+  "who": "Poet head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Thunder, for no reason. Like all good television."
+ },
+ "TR43.1": {
+  "who": "Poet head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Every family needs a villain. I have cast yours."
+ },
+ "TR44.1": {
+  "who": "Poet head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Close the shutters. Moonlight is bad for drama."
+ },
+ "TR51.1": {
+  "who": "Hungry head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Raw and burnt. The two great flavours."
+ },
+ "TR52.1": {
+  "who": "Hungry head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Charcoal. A delicacy, if you are me."
+ },
+ "TR53.1": {
+  "who": "Hungry head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Smoke for the sage, fruit for the thief, nothing for you."
+ },
+ "TR54.1": {
+  "who": "Hungry head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The guest stays outside. More stew for me."
+ },
+ "TR71.1": {
+  "who": "Fighter head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ring out! Flawless victory!"
+ },
+ "TR72.1": {
+  "who": "Fighter head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Road closed. Still undefeated: me."
+ },
+ "TR73.1": {
+  "who": "Fighter head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Door, one. Sage, zero."
+ },
+ "TR74.1": {
+  "who": "Fighter head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "He is out of stamina. Somebody press continue. Nobody? Good."
+ },
+ "TR81.1": {
+  "who": "Speed head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Caught! Run over. High score: me."
+ },
+ "TR82.1": {
+  "who": "Speed head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Patrol says hello. Patrol says goodbye."
+ },
+ "TR83.1": {
+  "who": "Speed head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Close does not count. Only fast counts."
+ },
+ "TR84.1": {
+  "who": "Speed head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Bridge out. He is gone. You are... here."
+ },
+ "TR91.1": {
+  "who": "Rules head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Stone permit denied. Have a nice ocean."
+ },
+ "TR92.1": {
+  "who": "Rules head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Rejected means rejected. Even when it floats."
+ },
+ "TR93.1": {
+  "who": "Rules head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Please wait. Your bridge is important to us."
+ },
+ "TR94.1": {
+  "who": "Rules head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "High tide. Office closed. Come back next yuga."
+ },
+ "WE2A.1": {
+  "who": "Ghee seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Chaitra wind. Everything tastes of dust, even the gossip."
+ },
+ "WE3.1": {
+  "who": "Suitor king",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Cold enough to see your own breath. Mine is nervous."
+ },
+ "WE5.1": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The sun is kind this time of year. It comes late and leaves early."
+ },
+ "WE7.1": {
+  "who": "Monkey clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Four months of rain. We file everything under \"later\"."
+ },
+ "WE8.1": {
+  "who": "Night guard",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Full moon. Worst night for guards. Everyone can see you not working."
+ },
+ "2.3.1": {
+  "who": "Ghee seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Third cart this morning. Somebody keeps tipping them over."
+ },
+ "2.3.2": {
+  "who": "Milkman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Fresh milk! From a cow. Which I have."
+ },
+ "2.3.3": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Nice horns."
+ },
+ "2.3.4": {
+  "who": "Milkman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It is a hat."
+ },
+ "2.3.5": {
+  "who": "Old woman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Sixty years he has ruled. All he wants is a son."
+ },
+ "2.4.1": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A king with no heir. That is a tragedy. I could work with that."
+ },
+ "2.4.2": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A fire sacrifice means a feast after. Just saying."
+ },
+ "2.4.3": {
+  "who": "Strategist head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Forget the baby. Take the fire. No fire, no blessing, no baby."
+ },
+ "2.4.4": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The fire."
+ },
+ "2.6.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Tower defence."
+ },
+ "2.6.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "From a man who took his city from his own brother."
+ },
+ "2.7.1": {
+  "who": "Strategist head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The left lane is soft. Send the carts left."
+ },
+ "2.8.1": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Why bring torches to a fire? It already has fire."
+ },
+ "2.9.1": {
+  "who": "Strategist head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The fire holds. Note it. We go after the boy instead."
+ },
+ "2R1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Write this first, Valmiki. A king who had everything except a son."
+ },
+ "2R2.1": {
+  "who": "Dasharatha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Is it working? Is it meant to smoke this much?"
+ },
+ "2R2.2": {
+  "who": "Rishyashringa",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It is a fire, Your Majesty. Smoke is how it says yes."
+ },
+ "2R4.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Half to Kausalya. A share to Kaikeyi. Two shares to Sumitra, which explains the twins."
+ },
+ "2R6.1": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "That one is mine."
+ },
+ "2R6.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Fine. Keep it."
+ },
+ "2R6.3": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Some things are decided early."
+ },
+ "2.12.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He has stopped going after the fire."
+ },
+ "2.12.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He is going after the boy."
+ },
+ "2.13.1": {
+  "who": "Screen text",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Chapter 2 continues: The Boyhood. Unlock the rest of the chase."
+ },
+ "B2.1": {
+  "who": "Vishvamitra",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Give me your eldest son for ten days."
+ },
+ "B2.2": {
+  "who": "Dasharatha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "He is not yet sixteen."
+ },
+ "B2.3": {
+  "who": "Vishvamitra",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Then he will turn sixteen in the forest."
+ },
+ "B2.4": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He once built a whole new heaven because someone told him no."
+ },
+ "B2.5": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Say yes, Your Majesty."
+ },
+ "B4.1": {
+  "who": "Boatman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Two princes, one sage, one musician. That is a heavy boat."
+ },
+ "B4.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I am mostly hair."
+ },
+ "B4.3": {
+  "who": "Village girl",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Are they really going to Tataka's forest? Nobody goes there."
+ },
+ "B5.1": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A mantra against hunger. That is the most frightening thing I have ever heard."
+ },
+ "B6.1": {
+  "who": "Mimic head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Two boys. A dark forest. A monster in the trees. I have seen this film."
+ },
+ "B6.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Make it."
+ },
+ "B7.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A horror film."
+ },
+ "B7.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He has never met Vishvamitra."
+ },
+ "B8.1": {
+  "who": "Mimic head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Do not go in there."
+ },
+ "B8.2": {
+  "who": "Mimic head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Whatever you do, do not split up."
+ },
+ "B8.3": {
+  "who": "Mimic head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Why is nobody screaming?"
+ },
+ "B9.1": {
+  "who": "Mimic head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "That one is not ours."
+ },
+ "B10.1": {
+  "who": "Self-narrator head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A contest. With a crowd. Finally, a chapter worthy of me."
+ },
+ "BR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Tataka's forest, Valmiki. Even the birds had moved out."
+ },
+ "BR2.1": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Guru, she is a woman."
+ },
+ "BR2.2": {
+  "who": "Vishvamitra",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "She is a famine with a voice. Ten villages are waiting on you."
+ },
+ "BR4.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "By morning the birds were back. Nobody told them. They just knew."
+ },
+ "BR5.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "He gave the boy every weapon he had earned in a lifetime. And Rama said thank you for each one."
+ },
+ "BR7.1": {
+  "who": "Vishvamitra",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "In Mithila there is a bow that no one can lift. You will like it."
+ },
+ "BR7.2": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I have not eaten in three days, and I am not hungry. It is very strange."
+ },
+ "M2.1": {
+  "who": "Suitor king",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I have trained for a year for this."
+ },
+ "M2.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "On the bell?"
+ },
+ "M2.3": {
+  "who": "Suitor king",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The bell is winning."
+ },
+ "M2.4": {
+  "who": "Minion",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Official contestant passes. Very official. Look, a seal."
+ },
+ "M2.5": {
+  "who": "Gardener",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The bow came from Shiva himself. It takes five thousand men to pull its cart."
+ },
+ "M3.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I am not watching this."
+ },
+ "M3.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Some things are private, even in a game."
+ },
+ "M4.1": {
+  "who": "Self-narrator head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Ravana, champion of three worlds, returns to the bow that he... does not want to talk about."
+ },
+ "M4.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Make it a show."
+ },
+ "M6.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He lost to this bow once."
+ },
+ "M6.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Now he wants an audience."
+ },
+ "M7.1": {
+  "who": "Host head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Question for King Ravana only. Who is the greatest king? Correct!"
+ },
+ "M7.2": {
+  "who": "Host head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Let us hear it for... no, louder. Louder."
+ },
+ "M7.3": {
+  "who": "Host head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "And our final contestant is... reading... reading..."
+ },
+ "M8.1": {
+  "who": "Host head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "We will be right back after this break."
+ },
+ "M9.1": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A palace. A promise. A long night. I can already hear the thunder."
+ },
+ "MR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Kings came from everywhere, Valmiki. The bow sent them all home."
+ },
+ "MR2.1": {
+  "who": "King",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It is heavier on the inside."
+ },
+ "MR3.1": {
+  "who": "Janaka",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My daughter came to me from the earth. I will not give her to a weak arm."
+ },
+ "MR6.1": {
+  "who": "Dasharatha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Four sons, four brides, one journey. Even I could not have planned this."
+ },
+ "MR6.2": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Lakshmana married Urmila. Bharata and Shatrughna married her cousins. Janaka ran out of daughters."
+ },
+ "MR7.1": {
+  "who": "Parashurama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You broke Shiva's bow. Let us see you string this one."
+ },
+ "E2.1": {
+  "who": "Lamp seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ten thousand lamps by tonight. Tomorrow he is king."
+ },
+ "E2.2": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Will Rama still play with us when he is king?"
+ },
+ "E2.3": {
+  "who": "Flower seller",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Every house bought marigolds. Except Queen Kaikeyi's wing. Strange."
+ },
+ "E3.1": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "One night. One promise. A queen with a grudge. Give me thunder and I will give you a thousand episodes."
+ },
+ "E3.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Louder."
+ },
+ "E5.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A daily soap."
+ },
+ "E5.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He wants this one night to last four thousand episodes."
+ },
+ "E6.1": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Twist: Bharata has an evil twin."
+ },
+ "E6.2": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Twist: the twin is also Bharata."
+ },
+ "E6.3": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Twist: it was all a dream. No? Fine."
+ },
+ "E7.1": {
+  "who": "Poet head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "No. Not this scene. Even I will not score this one."
+ },
+ "E8.1": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A forest, a river and a golden deer. That is not a story. That is a menu."
+ },
+ "ER1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "The night before he was to be king, Valmiki. Write it slowly."
+ },
+ "ER2.1": {
+  "who": "Manthara",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When Rama is king, your son will bow to him. Every day of his life."
+ },
+ "ER2.2": {
+  "who": "Kaikeyi",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The king once gave me two boons. I never used them."
+ },
+ "ER4.1": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "If my father has given his word, then it is already done."
+ },
+ "ER5.1": {
+  "who": "Sita",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Wherever you are, that forest is Ayodhya."
+ },
+ "ER5.2": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Lakshmana did not ask. He was already carrying the bows."
+ },
+ "ER6.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "The whole city followed them to the river. Rama left before they woke, so nobody had to say goodbye."
+ },
+ "P2.1": {
+  "who": "Sage",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Since Rama came, we sleep through the night."
+ },
+ "P2.2": {
+  "who": "Maricha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Four legs. Why does it need four legs?"
+ },
+ "P2.3": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Are you... a deer?"
+ },
+ "P2.4": {
+  "who": "Maricha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I am an uncle. Do not ask."
+ },
+ "P3.1": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "A golden deer."
+ },
+ "P3.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Bait."
+ },
+ "P3.3": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Bait. Lunch. Why not both?"
+ },
+ "P5.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A cooking show."
+ },
+ "P5.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Now the bait is also the lunch."
+ },
+ "P6.1": {
+  "who": "Chef head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "First, catch your deer."
+ },
+ "P6.2": {
+  "who": "Chef head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "It runs left when it is scared. Never mind why I know."
+ },
+ "P6.3": {
+  "who": "Chef head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Go easy on the salt. It is family."
+ },
+ "P7.1": {
+  "who": "Hungry head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "It got away. Everything always gets away."
+ },
+ "PR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Thirteen years in the forest, Valmiki. These were the happy ones."
+ },
+ "PR2.1": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Winter, brother. Even the sun looks cold."
+ },
+ "PR3.1": {
+  "who": "Shurpanakha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You are wasted on a hermit's life. Come with me."
+ },
+ "PR3.2": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I have a wife."
+ },
+ "PR4.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Fourteen thousand came. Rama sent his brother and Sita to a cave, and went out alone."
+ },
+ "PR5.1": {
+  "who": "Maricha",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I met that boy once, when he was sixteen. I still hear his arrow when I sleep."
+ },
+ "PR5.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You will go, or you will die here."
+ },
+ "PR7.1": {
+  "who": "Sita",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "That is his voice. Go!"
+ },
+ "PR7.2": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "You will not write the line he drew around the hut, Valmiki. Others will. People needed it."
+ },
+ "X2.1": {
+  "who": "Older Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Do not go to that door."
+ },
+ "X2.2": {
+  "who": "Younger Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Who are you to stand in my way?"
+ },
+ "X2.3": {
+  "who": "Older Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I am what it costs."
+ },
+ "X2.4": {
+  "who": "Younger Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Then you are a coward I will never become."
+ },
+ "X4.1": {
+  "who": "Narada, long ago",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "You will know what it is to lose the one you love."
+ },
+ "X4.2": {
+  "who": "Narada",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "I asked for this. A long time ago, I asked for exactly this."
+ },
+ "X4b.1": {
+  "who": "Narada",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "I cursed him to lose her. Then I faked a yawn so the story could start. Both times I called it duty."
+ },
+ "X5.1": {
+  "who": "Sita",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You are a jackal wanting a lioness. Rama will come, and you will not see him coming."
+ },
+ "XR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Write it, Valmiki. Even this."
+ },
+ "XR3.1": {
+  "who": "Jatayu",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ravana took her. South."
+ },
+ "XR5.1": {
+  "who": "Shabari",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My teacher told me you would come. I kept the path clean for you, every day."
+ },
+ "XR5.2": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "She had waited her whole life. She did not mind that it was long."
+ },
+ "XR5.3": {
+  "who": "Shabari",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Go to Lake Pampa. Find Sugriva."
+ },
+ "K2.1": {
+  "who": "Monkey clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Recruitment is closed until Sugriva is king."
+ },
+ "K2.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When will that be?"
+ },
+ "K2.3": {
+  "who": "Monkey clerk",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ask the man with the bow."
+ },
+ "K2.4": {
+  "who": "Young monkey",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When Hanuman was a baby, he tried to eat the sun."
+ },
+ "K3.1": {
+  "who": "Hanuman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My king Sugriva hides on that hill. He asks for your friendship."
+ },
+ "K3.2": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Lakshmana, listen to him. Not one wrong word."
+ },
+ "K4.1": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I do not know the earrings or the bracelets. I know the anklets. I touched her feet every morning."
+ },
+ "K5.1": {
+  "who": "Fighter head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Two brothers. One throne. No rules. Finally, something honest."
+ },
+ "K5.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Fight."
+ },
+ "K7.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A fighting game."
+ },
+ "K7.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "And the brothers look exactly alike. That will matter."
+ },
+ "K8.1": {
+  "who": "Announcer head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Round one. Brothers!"
+ },
+ "K8.2": {
+  "who": "Announcer head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Vali uses Mountain Throw! He does not have Mountain Throw. He has it now."
+ },
+ "K8.3": {
+  "who": "Announcer head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Combo! Combo! Somebody is going to cry."
+ },
+ "K10.1": {
+  "who": "Speed head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Rooftops. Fire. A monkey with a head start. I love a chase."
+ },
+ "KR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Two brothers who loved each other once, Valmiki. Start there."
+ },
+ "KR3.1": {
+  "who": "Vali",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You struck me from hiding, Rama. Is that dharma?"
+ },
+ "KR3.2": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "You took Ruma, your brother's wife, while he lived. I keep the king's law in this forest."
+ },
+ "KR3.3": {
+  "who": "Vali",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Then look after my son."
+ },
+ "KR4.1": {
+  "who": "Sugriva",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Is it autumn already? It feels like it was raining yesterday."
+ },
+ "KR4.2": {
+  "who": "Lakshmana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It was raining four months ago."
+ },
+ "KR5.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Rama gave his ring to only one of them. He already knew."
+ },
+ "H1.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He jumped."
+ },
+ "H1.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "I have to follow that."
+ },
+ "H3.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "An endless runner."
+ },
+ "H3.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Behind Hanuman. Nobody keeps up with Hanuman."
+ },
+ "H4.1": {
+  "who": "Speed head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Faster. Why is the sage so slow?"
+ },
+ "H4.2": {
+  "who": "Speed head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Not the left roof. That is laundry."
+ },
+ "H4.3": {
+  "who": "Speed head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "I built these roofs for running. Nobody runs on them. Until today."
+ },
+ "H5.1": {
+  "who": "Night guard",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Did you see a monkey? No? Neither did I. He must be very small today."
+ },
+ "H5.2": {
+  "who": "Palace cook",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Ten heads. Ten breakfasts. Every day. Nobody says thank you."
+ },
+ "H6.1": {
+  "who": "Speed head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The track ends. Why does the track end?"
+ },
+ "H7.1": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "An ocean. An army. And not one of them has a permit. Leave this to me."
+ },
+ "HR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "He crossed the sea in one leap, Valmiki. Write it in one line."
+ },
+ "HR2.1": {
+  "who": "Surasa",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Clever little monkey. Go on, then."
+ },
+ "HR3.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "He searched the whole city at the size of a cat. Room by room. All night."
+ },
+ "HR4.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Two months. Then I stop asking."
+ },
+ "HR4.2": {
+  "who": "Sita",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Rama will come."
+ },
+ "HR5.1": {
+  "who": "Hanuman",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I am Rama's messenger. He has not stopped looking for you for one day."
+ },
+ "HR6.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "A monkey's pride is his tail. Burn it."
+ },
+ "HR6.2": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Someone in that court said: set the vanara's tail on fire. Nobody asked where he would go next."
+ },
+ "S1.1": {
+  "who": "Monkey",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "There is a queue."
+ },
+ "S2.1": {
+  "who": "Nala",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "My father built cities for the gods. I get a sea."
+ },
+ "S2.2": {
+  "who": "Jambavan",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I was old when the world was young. I have never seen a monkey wait in line."
+ },
+ "S3.1": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Building on the ocean needs the ocean's permission. In writing."
+ },
+ "S3.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Delay them."
+ },
+ "S5.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "A permits office."
+ },
+ "S5.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "He cannot beat the army, so he is making it fill in forms."
+ },
+ "S6.1": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Stone four thousand one hundred and twelve is missing a signature."
+ },
+ "S6.2": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Please take a token and wait."
+ },
+ "S6.3": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The tide is coming in. That one is not a rule. It is just true."
+ },
+ "S7.1": {
+  "who": "Rules head",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The applicant has escalated."
+ },
+ "SR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "An ocean, Valmiki, and a man who would not go around it."
+ },
+ "SR2.1": {
+  "who": "Vibhishana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Brother, give her back. That is all I came to say."
+ },
+ "SR2.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Then go and say it to him."
+ },
+ "SR3.1": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Even if Ravana himself came asking for shelter, I would give it."
+ },
+ "SR4.1": {
+  "who": "The ocean",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Let Nala build. I will hold up every stone he lays."
+ },
+ "SR5.1": {
+  "who": "Vanara",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "That stone is crooked."
+ },
+ "SR5.2": {
+  "who": "Bear",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "The ocean is crooked."
+ },
+ "SR5.3": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Later tellings say Rama stroked the squirrel's back, and the stripes are still there."
+ },
+ "Z2.1": {
+  "who": "Night guard",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I saw a monkey once. Look where that got us."
+ },
+ "Z2.2": {
+  "who": "Palace cook",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "He did not eat breakfast. Any of him."
+ },
+ "Z2.3": {
+  "who": "Child",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "When it is over, will the bridge go away?"
+ },
+ "Z3.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Your third string is still flat."
+ },
+ "Z3.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Somebody borrowed her before I could tune her."
+ },
+ "Z5.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I watched my whole life ten times over. Every head had a better ending. None of them were true."
+ },
+ "Z5.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "And Sita. Give her back too."
+ },
+ "Z5.3": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "No. That part I wrote myself."
+ },
+ "Z6.1": {
+  "who": "The tenth head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I took the veena to find one telling where I give her back. I looked in all of them."
+ },
+ "Z8.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "That's him."
+ },
+ "Z8.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "This time he knew."
+ },
+ "ZR1.1": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "The last leaf. Valmiki wrote this one slowly."
+ },
+ "ZR3.1": {
+  "who": "Rama",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Enmity ends at death. Give him the rites of a king. He is mine to honour as much as yours."
+ },
+ "ZR4.1": {
+  "who": "Sita",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "What was in my power was my heart, and my heart was always with you."
+ },
+ "ZR4.2": {
+  "who": "Narada, telling",
+  "kind": "strip",
+  "tag": "approved",
+  "text": "Valmiki wrote what came next in full. It is his to tell."
+ },
+ "ZR5.1": {
+  "who": "Valmiki",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Twenty-four thousand verses."
+ },
+ "ZR5.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "I did say bring a lot of palm leaves."
+ },
+ "ZR6.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Put the phone down. Go and tell someone this story."
+ },
+ "ZR6.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Badly, in your own words, with the parts you like best. That is how it lasted."
+ },
+ "ZR6.3": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Narayana, Narayana."
+ },
+ "1C.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Narayana, Narayana."
+ },
+ "1C.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Don't skip. I can see your thumb."
+ },
+ "1C.3": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "I'm Narada. Sage, musician, traveller of the three worlds."
+ },
+ "1C.4": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Your ancestors called me a troublemaker."
+ },
+ "1C.5": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "You'd call me a content creator."
+ },
+ "1C.6": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Same job, but I never needed Wi-Fi."
+ },
+ "1C.7": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "And yes, I know about your time. I've seen your reels."
+ },
+ "1C.8": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "All of them. Please sleep."
+ },
+ "1C.9": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Fourth wall? I've broken sixteen."
+ },
+ "1C.10": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "The fifth is your screen protector."
+ },
+ "1C.11": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Sorry about the crack."
+ },
+ "1C.12": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "You know the Ramayana from TV, cartoons, your grandmother."
+ },
+ "1C.13": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "This is the one where it goes wrong. Again."
+ },
+ "1D.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Let's start. Narayana, Narayana."
+ },
+ "2.1": {
+  "who": "Anchors",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "(eight people shouting, unreadable on purpose)"
+ },
+ "2.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Ah. My descendants."
+ },
+ "3.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Wrong Ramayana. There are about three hundred."
+ },
+ "3.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "We want the first one."
+ },
+ "4.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Even a time machine can't get through Silk Board."
+ },
+ "5A2.1": {
+  "who": "Valmiki",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Muni, is there anyone alive who is truly good?"
+ },
+ "5A2.2": {
+  "who": "Valmiki",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Brave, truthful, kind, someone who keeps his word even when it costs him everything?"
+ },
+ "5A2.3": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "There is. His name is Rama."
+ },
+ "5C.1": {
+  "who": "Valmiki",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Then someone must write it down."
+ },
+ "5C.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Someone will. Twenty-four thousand verses."
+ },
+ "5C.3": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Bring a lot of palm leaves."
+ },
+ "6A2.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "This is how it's supposed to go."
+ },
+ "6A2.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "He asks, I answer, he writes, and for three thousand years everyone argues about the details."
+ },
+ "6A2.3": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "A lovely arrangement."
+ },
+ "6A2.4": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Except someone is about to steal it."
+ },
+ "6A2.5": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "And that's my fault. I'll explain on the way."
+ },
+ "6A3.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Lift. Lend. You will be doing that a lot."
+ },
+ "6C.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Maximum effort."
+ },
+ "6C.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Heard that somewhere."
+ },
+ "7B.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "That's him."
+ },
+ "7B.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "In about a minute I'm going to make the worst mistake of my career."
+ },
+ "9.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Come to watch, muni? Write it down for your poet friend."
+ },
+ "9.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "I came to say I'm sorry. For Indrajit. For all of them."
+ },
+ "10.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Play, then. If you must stay, be useful."
+ },
+ "10.2": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Your third string is flat."
+ },
+ "10.3": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "My third string has been in tune since before your grandfather's grandfather was born."
+ },
+ "10.4": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Then it has been flat for a very long time."
+ },
+ "11.1": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Mahati has played in every yuga."
+ },
+ "11.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "She's been to all of them."
+ },
+ "11.3": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Literally been. Forwards, backwards, she's..."
+ },
+ "12.1": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Been?"
+ },
+ "12.2": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "...Narayana, Narayana."
+ },
+ "13.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "That. That was the mistake."
+ },
+ "13.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "And no, I can't undo it."
+ },
+ "13.3": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "If he doesn't steal it, none of what comes next happens."
+ },
+ "13.4": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Even I have to follow the story."
+ },
+ "14.1": {
+  "who": "Narada",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "Haaaaah-uh."
+ },
+ "L0.1": {
+  "who": "Level card",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Level 1. The Theft. You are Ravana. Take Mahati from the sleeping Narada before dawn."
+ },
+ "L1.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "You're helping him. You do know I'm the narrator?"
+ },
+ "L1.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "...fine. Hold the long notes longer."
+ },
+ "L2.1": {
+  "who": "Strategist",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "Third tile from the throne creaks. Advance on the left flank."
+ },
+ "L2.2": {
+  "who": "Poet",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "And lo, the king crept, light as a rumour..."
+ },
+ "L2.3": {
+  "who": "Hungry one",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "The tiles near the kitchen are new. Also, is there kheer?"
+ },
+ "L2.4": {
+  "who": "Self-narrator",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "RAVANA, LORD OF LANKA, STEPS FEARLESSLY..."
+ },
+ "L3.1": {
+  "who": "Narada (asleep)",
+  "kind": "whisper",
+  "tag": "pdf",
+  "text": "...five more minutes..."
+ },
+ "L3.2": {
+  "who": "Narada (asleep)",
+  "kind": "whisper",
+  "tag": "pdf",
+  "text": "...not you, the player..."
+ },
+ "L4.1": {
+  "who": "Head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "It's a bit much."
+ },
+ "L4.2": {
+  "who": "Head",
+  "kind": "bubble",
+  "tag": "approved",
+  "text": "We won't fit through doors."
+ },
+ "L4.3": {
+  "who": "Ravana",
+  "kind": "bubble",
+  "tag": "pdf",
+  "text": "Before any of it. Before the boy was born."
+ },
+ "LF.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "We both know how this goes. Again."
+ },
+ "L5.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "Narayana, Narayana."
+ },
+ "L5.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "pdf",
+  "text": "I should have used a screen lock."
+ },
+ "A2.1": {
+  "who": "Narada",
+  "kind": "whisper",
+  "tag": "approved",
+  "text": "...that was not a soft landing."
+ },
+ "A5.1": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "Again..."
+ },
+ "A5.2": {
+  "who": "Narada",
+  "kind": "card",
+  "tag": "approved",
+  "text": "...Ramayana."
+ }
+}
