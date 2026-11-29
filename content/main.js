@@ -9,8 +9,13 @@ import { TEST } from '../engine/clocks.js';
 import { startAudio, loadVoiceManifest } from '../engine/audio.js';
 import { Director } from '../engine/director.js';
 import { titleScreen, pauseMenu } from '../engine/menus.js';
+import { loadSettings } from '../engine/settings.js';
 import { save, load } from '../engine/save.js';
 import { bakeRavanaHeads } from '../cast/heads.js';
+import { explore } from '../engine/explore.js';
+import { P, loadProfile, saveProfile } from '../engine/profile.js';
+import { owned, needsFor, earnAt, PAYWALL } from '../engine/unlocks.js';
+import { ATLAS } from './atlas.js';
 import coldopen from './shots/coldopen.js';
 import slip from './shots/slip.js';
 import level1 from './shots/level1.js';
@@ -37,20 +42,36 @@ placeholderTag(s.hud, 'Narada and the cast: procedural stand-ins; all sound is s
 loadVoiceManifest().catch(() => {}); // no voice files yet: every line runs silent on its script timing
 const heads = bakeRavanaHeads(G.SC * 1.05).catch(() => {}); // the nine heads, baked once in the background
 
-if (TEST) window.__G = G;
+if (TEST) { window.__G = G; window.__P = P; }
 const shots = [...coldopen, ...slip, ...level1, ...again, ...ch2a, ...ch2b, ...ch3, ...ch4, ...ch5, ...ch6, ...ch7, ...ch8, ...ch9, ...ch10, sEnd];
 const director = (G.director = new Director(shots, {
-  onShot(shot) { if (CHECKPOINTS.includes(shot.id)) save({ shot: shot.id }); },
+  onShot(shot) {
+    earnAt(shot.id);
+    if (!CHECKPOINTS.includes(shot.id)) return;
+    save({ shot: shot.id });
+    if (!(P.reached ||= []).includes(shot.id)) { P.reached.push(shot.id); saveProfile(); } // the chapter list on the title screen
+  },
+  gate: (i) => (owned(needsFor(shots, i)) ? i : shots.findIndex((s) => s.id === PAYWALL)), // a locked chunk plays the deck instead (K1, K2)
   onEnd() { save({ shot: '1A' }); director.play(0); },
 }));
 pauseMenu({ onRestart: () => director.jump(director.i) });
 
 const q = new URLSearchParams(location.search);
 let at = q.get('at');
-if (!at && !TEST) {
+let ex = q.get('explore'); // explore mode (Stage 4): ?explore=ayodhya walks the city; ?age= and ?place= pick where
+await loadSettings(); // text size, captions, reduced motion, language (K3, K7)
+await loadProfile(); // unlocks and reached chapters live in the profile
+if (!at && !TEST && !ex) {
   const saved = await load();
-  const pick = await titleScreen({ canContinue: !!(saved && saved.shot && saved.shot !== '1A') });
-  if (pick === 'continue') at = saved.shot;
+  const idx = (id) => shots.findIndex((s) => s.id === id);
+  const pick = await titleScreen({ canContinue: !!(saved && saved.shot && saved.shot !== '1A'), reached: P.reached || [], cities: ATLAS, needs: (id) => needsFor(shots, idx(id)) });
+  if (pick.a === 'continue') at = saved.shot;
+  if (pick.a === 'chapter') at = pick.shot;
+  if (pick.a === 'explore') ex = pick.city;
 }
 await heads;
-director.play(at || 0);
+if (ex && ATLAS[ex]) {
+  const testPlan = TEST ? { steps: [1, 'age', -1, 'leave'], age: 'kali' } : null;
+  await explore({ city: ATLAS[ex], cityId: ex, age: q.get('age') || 'treta', at: q.get('place'), testPlan });
+  if (TEST) window.__exploreDone = true; else location.href = location.pathname; // back to the title
+} else director.play(at || 0);

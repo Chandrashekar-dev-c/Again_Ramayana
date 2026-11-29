@@ -82,6 +82,7 @@ export const CUES = {
 export const LOOPS = {
   birdsong: () => S.birdsong(true), traffic: () => S.traffic(0.06), shouting: () => S.shouting(0.1), wind: () => S.wind(0.04),
 };
-export function cue(name) { const f = CUES[name]; if (f) try { f(); } catch (e) { /* audio not unlocked yet */ } }
+export const cueListeners = new Set(); // captions for sound cues (K7) listen here
+export function cue(name) { for (const l of cueListeners) l(name); const f = CUES[name]; if (f) try { f(); } catch (e) { /* audio not unlocked yet */ } }
 export function loop(name) { const f = LOOPS[name]; try { return (f && f()) || (() => {}); } catch (e) { return () => {}; } }
 export { S as synth };

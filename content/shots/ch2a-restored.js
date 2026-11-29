@@ -13,7 +13,10 @@ import { TEST } from '../../engine/clocks.js';
 import { effect } from '../../engine/effects.js';
 import { placeholderTag } from '../../engine/boot.js';
 import { headsOn } from '../../cast/heads.js';
-import { laterCard } from '../stage.js';
+import { owned } from '../../engine/unlocks.js';
+import { offer } from '../../engine/store.js';
+import { explore } from '../../engine/explore.js';
+import { ATLAS } from '../atlas.js';
 import { INK } from '../rooms/ayodhya-props.js';
 
 const X = (f) => G.world.X(f), gy = (x) => G.world.groundAt(x);
@@ -229,7 +232,12 @@ const s213 = {
     const g = d.querySelector('.glow');
     g.onpointerdown = (e) => { e.stopPropagation(); unlock = true; };
     await tapOrWait(TEST ? 0.4 : 1e6, 0.6);
-    if (unlock) await laterCard('Unlock (Stage 5)', 'Buying the rest of the chase comes in Stage 5. Tap to go on.');
+    if (owned('full')) return; // already unlocked (or a preview with everything open): on to The Boyhood
+    if (unlock && await offer('full')) return;
+    // declined, or a tap elsewhere: keep exploring Ayodhya; leaving it brings the deck back
+    d.remove(); t.remove(); bg.remove();
+    await explore({ city: ATLAS.ayodhya, cityId: 'ayodhya', age: 'treta', at: 'market' });
+    G.director.jump(G.director.i);
   },
 };
 

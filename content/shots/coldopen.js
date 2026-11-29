@@ -11,6 +11,7 @@ import { Moments, Thing } from '../../engine/moments.js';
 import { Ground } from '../../engine/ground.js';
 import { on as onInput } from '../../engine/input.js';
 import { veenaSVG } from '../../cast/cast.js';
+import { AGE_ICONS as AGES } from '../../engine/yuga.js';
 import { vignette, whip, frameEl, naradaPops, pluckBeat, setupTamasa, PICS, holdString, cardHTML, div, prompt } from '../stage.js';
 import { placeholderTag } from '../../engine/boot.js';
 
@@ -154,12 +155,6 @@ const shot1D = {
 };
 /** Mahati's four strings as a dial of the ages (the same dial explore mode uses): a bead slides from the first age to
  *  the second, Valmiki's, and settles there; one pluck too hard and it shoots past the third to the last, ours. */
-const AGES = [
-  'M0,6 C-8,-2 -8,-10 0,-14 C8,-10 8,-2 0,6Z M0,6 C-12,4 -16,-4 -14,-8 M0,6 C12,4 16,-4 14,-8', // a lotus
-  'M-6,-14 C10,-8 10,8 -6,14 M-6,-14 L-6,14 M-12,0 L12,0 M8,-3 L12,0 L8,3', // a bow and arrow
-  'M0,-13 A13,13 0 1,0 0.1,-13Z M0,-13 L0,13 M-13,0 L13,0 M-9,-9 L9,9 M9,-9 L-9,9', // a chariot wheel
-  'M-13,-6 h26 v18 h-26z M-6,-6 L-10,-16 M6,-6 L10,-16 M-9,-1 h18 v9 h-18z', // a television
-];
 async function yugaDial(n) {
   const W = 600, xs = [60, 220, 380, 540];
   const d = div('yuga-dial', G.screen.game, `<svg viewBox="0 0 ${W} 120">
