@@ -206,7 +206,7 @@ const s210 = {
 const sEnd = {
   id: 'end', title: 'End of the slice', bars: false,
   async run() {
-    const e = div('end ui', G.screen.game, '<small>End of the preview</small><h2>Again Ramayana</h2><p>Everything built so far. The next chapters are on their way.</p><p class="sub">Tap to play again</p>');
+    const e = div('end ui', G.screen.game, '<small>End of the preview</small><h2>Again Ramayana</h2><p>The whole story, start to finish, with placeholder art and no voices yet.</p><p class="sub">Tap to play again</p>');
     gsap.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.8 });
     placeholderTag(e, 'end card for the slice preview', 0.02, 0.92);
     onClear(() => e.remove());

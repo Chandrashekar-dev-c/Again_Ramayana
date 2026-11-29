@@ -585,3 +585,11 @@ definePlace('shore-camp', {
   terrain: { points: [[0, 20], [0.78, 16], [0.84, -20], [1, -30]], surfaces: [[0, 0.84, 'sand']] },
   items: [{ type: 'palm', x: 0.04 }, { type: 'hut', x: 0.2 }, { type: 'fire', x: 0.36 }, { type: 'boat', x: 0.9 }, { type: 'palm', x: 0.7 }],
 });
+// ZR2, ZR3: the battlefield before Lanka, seen from very far away.
+definePlace('battlefield', {
+  kind: 'outdoor', palette: 'lanka', length: 1,
+  sky: { clouds: 0.6 },
+  background: [{ type: 'temples', color: '#5a3a3a', height: 220, parallax: 0.06 }, { type: 'hills', color: '#6a4a3a', height: 120, parallax: 0.14 }],
+  terrain: { points: [[0, 10], [1, 10]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'flag', x: 0.12 }, { type: 'flag', x: 0.9 }],
+});

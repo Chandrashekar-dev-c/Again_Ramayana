@@ -231,7 +231,10 @@ stretch('ch8-restored', 'HR1', 'S1', { snaps: [['HR4', 150], ['HR5', 150]] });
 stretch('ch9-city', 'S1', 'R91', { snaps: [['S1', 200], ['S5', 200]] });
 stretch('ch9-rooms', 'R91', 'SR1', { snaps: [['R92', 200, inRoom('R92')], ['R94', 200, inRoom('R94')]] });
 stretch('ch9-rooms-way2', 'R91', 'S6', { q: 'way=2' });
-stretch('ch9-restored', 'SR1', 'end', { snaps: [['SR2', 150], ['SR4', 200]] });
+stretch('ch9-restored', 'SR1', 'Z1', { snaps: [['SR2', 150], ['SR4', 200]] });
+stretch('ch10-city', 'Z1', 'R10', { snaps: [['Z3', 200], ['Z6', 200]] });
+stretch('ch10-stair', 'R10', 'ZR1', { snaps: [['Z8', 150]] });
+stretch('ch10-restored', 'ZR1', 'end', { snaps: [['ZR3', 200], ['ZR5', 150]] });
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');

@@ -22,6 +22,7 @@ export const FINISHED = {
   'chapter 7': /^(K\d+|KR\d|R7\d[a-e]|H7[a-e]|TR7\d|BM7|WE7|GR7)$/,
   'chapter 8': /^(H\d+|HR\d|R8\d[a-e]|H8[a-e]|TR8\d|BM8|WE8|GR8)$/,
   'chapter 9': /^(S\d|SR\d|R9\d[a-e]|H9[a-e]|TR9\d|BM9|WE9|GR9)$/,
+  'chapter 10': /^(Z\d|ZR\d|R10[a-c]|TR10|BM10|WE10|GR10)$/,
   'chapter 2B': /^(B\d+|BR\d|R2B\d[a-e]|H2B[a-e]|TR2B\d|BM2B|WE2B|GR2B)$/,
 };
 const EXTRA_IDS = new Set(['end', 'title']); // shots of our own that no board frame names
