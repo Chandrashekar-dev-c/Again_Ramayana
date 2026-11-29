@@ -47,7 +47,7 @@ async function stepUntil(p, cond, maxFrames = 60 * 30) {
   }
   return false;
 }
-async function snap(p, name) {
+async function snap(p, name, budget = BUDGET.snapDiff) {
   // system-font text (notes, placeholder tags, debug bar) differs between machines, so it is hidden for the picture
   const buf = await p.screenshot({ style: '#note,.ph-tag,#dbg{visibility:hidden!important}' });
   writeFileSync(join(out, name + '.png'), buf);
@@ -58,7 +58,7 @@ async function snap(p, name) {
   const diff = new PNG({ width: a.width, height: a.height });
   const n = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold: 0.15 });
   const frac = n / (a.width * a.height);
-  if (frac > BUDGET.snapDiff) { writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff)); return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
+  if (frac > budget) { writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff)); return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
   return `snapshot ${name} matches (${(frac * 100).toFixed(2)}% differ)`;
 }
 function fail(s) { fails.push(s); return 'FAIL ' + s; }
@@ -171,7 +171,7 @@ function stretch(name, from, to, { q = '', snaps = [], secs = 420 } = {}) {
       seen.push(want);
       const sn = snaps.find((s) => s[0] === want);
       if (sn && sn[2]) await stepUntil(p, new Function(`return !!(${sn[2]})`), 60 * 60);
-      if (sn) { await p.evaluate((n) => window.__step(n), sn[1]); lines.push(await snap(p, `game-${want}`)); }
+      if (sn) { await p.evaluate((n) => window.__step(n), sn[1]); lines.push(await snap(p, `game-${want}`, sn[3])); }
     }
     lines.unshift(`reached ${seen.join(', ')}`);
     if (errors.length) lines.push(fail(`game ${name}: page errors: ${errors.slice(0, 3).join(' | ')}`));
@@ -183,13 +183,16 @@ stretch('coldopen', '1A', '8A', { snaps: [['1C', 240], ['6A3', 150]] });
 stretch('slip', '8A', 'L0', { snaps: [['12', 200]] });
 stretch('level1', 'L0', 'A1', { snaps: [['L2', 420], ['L4', 300]] });
 stretch('again', 'A1', '2.1', { snaps: [['A4', 300]] });
-stretch('ch2a-market', '2.1', 'R2A1', { snaps: [['2.3', 60], ['2.4', 60]] });
+// the roof shots (2.4, 2.9) stack seven heads and a shimmering water strip: on CI they land 2 to 4% off the
+// local picture (1% locally run to run), so they get a looser budget than the rest
+const ROOF = 0.05;
+stretch('ch2a-market', '2.1', 'R2A1', { snaps: [['2.3', 60], ['2.4', 60, null, ROOF]] });
 stretch('room-cow', 'R2A1', 'R2A2', { snaps: [['R2A1', 240, 'window.__G.room && window.__G.room.stringEl']] });
 // Chapter 2A (Stage 3): every room solved both ways, the set piece, the restored episode and the cliffhanger
 const inRoom = (id) => `window.__G.room && window.__G.room.def.id === '${id}' && window.__G.room.stringEl`; // not the last room, still on screen under the wipe
 stretch('ch2a-rooms', 'R2A2', '2.9', { snaps: [['R2A2', 200, inRoom('R2A2')], ['R2A4', 200, inRoom('R2A4')], ['2.8', 300, inRoom('2.8')]] });
 stretch('ch2a-rooms-way2', 'R2A2', '2.9', { q: 'way=2' });
-stretch('ch2a-restored', '2.9', 'end', { snaps: [['2.9', 200], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
+stretch('ch2a-restored', '2.9', 'end', { snaps: [['2.9', 200, null, ROOF], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');
