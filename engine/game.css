@@ -277,8 +277,8 @@
 .sk-spot.l{left:5%;transform:rotate(12deg)}.sk-spot.r{right:5%;transform:rotate(-12deg)}
 .sk-score{position:absolute;left:50%;top:10%;transform:translateX(-50%);display:flex;gap:3cqw;background:#2a1458;border:3px solid #f2c14e;color:#fff;padding:.2em 1.2em;border-radius:10px;font-size:clamp(11px,1.6cqw,18px)}
 .sk-score b{display:inline-block;color:#f2c14e;margin-left:.3em}
-.sk-banner{position:absolute;left:0;right:0;bottom:10%;text-align:center;font:400 3.4cqw 'Yatra One',Kalam;color:#ffd9e8;text-shadow:0 0 12px #e0347a,0 2px 0 #5a0f2e;background:linear-gradient(90deg,transparent,rgba(90,15,46,.6),transparent)}
-.sk-banner small{display:block;font:600 1.2cqw system-ui;color:#fff;letter-spacing:.2em}
+.sk-banner{position:absolute;right:2%;top:3%;padding:0 1.2cqw;text-align:right;font:400 2.2cqw 'Yatra One',Kalam;color:#ffd9e8;text-shadow:0 0 12px #e0347a,0 2px 0 #5a0f2e;background:linear-gradient(90deg,transparent,rgba(90,15,46,.6),transparent)}
+.sk-banner small{display:block;font:600 .9cqw system-ui;color:#fff;letter-spacing:.2em}
 .sk-thunder{position:absolute;inset:0;background:#e8f0ff;opacity:0}
 .sk-counter{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#c8b8a0,#8a7660);border-top:4px solid #e8dcc8}
 .sk-clock{position:absolute;right:5%;top:10%;font:700 3cqw monospace;color:#fff;background:#c0392b;padding:.1em .5em;border-radius:8px}
@@ -386,3 +386,4 @@ html[data-quality=low] .room-string .str{filter:none}
 .spots i:nth-child(1){left:2%}.spots i:nth-child(2){left:26%}.spots i:nth-child(3){left:52%}.spots i:nth-child(4){left:76%}
 .round-card{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:30;font:700 clamp(22px,5cqw,60px) Kalam,cursive;color:#ffd36a;-webkit-text-stroke:2px #2a1d17;pointer-events:none}
 .next-card.dark{background:#1b1626 repeating-linear-gradient(45deg,transparent 0 8px,rgba(122,74,176,.25) 8px 10px);border-color:#7a4ab0;box-shadow:0 0 30px rgba(122,74,176,.7)}
+.next-card.frost{background:#2a4a6a repeating-linear-gradient(45deg,transparent 0 8px,rgba(220,236,255,.25) 8px 10px);border-color:#dcecff;box-shadow:0 0 30px rgba(200,228,255,.8)}

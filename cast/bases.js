@@ -183,3 +183,30 @@ person('parashurama', 'sage', {
   palette: { skin: '#a8724e', skinShade: '#8a5a3a', hair: '#141010', lower: '#d8742f', upper: '#d8742f', drape: '#8a2a1e' },
   parts: { facialHair: 'beard', headwear: 'jata' }, personality: { mood: 'raudra', energy: 1.3 },
 }, C3);
+
+/* ───────────── Chapter 4: coronation eve ───────────── */
+const C4 = { chapter: '4' };
+person('manthara', 'queen', { // Kaikeyi's old nurse: small, hunched, sharp-eyed; plain, dark cloth
+  name: 'Manthara', body: { base: 'elder', posture: 14 },
+  palette: { skin: '#b9835e', skinShade: '#9a6a48', hair: '#d8d4cc', lower: '#4a3a5a', upper: '#4a3a5a', drape: '#2a2030' },
+  parts: { headwear: 'none', hairBack: 'bun', drape: 'shawl' }, jewellery: ['bangles'], personality: { mood: 'amarsha', tempo: 0.8 },
+}, C4);
+person('lampseller', 'warrior', {
+  name: 'Lamp seller', body: { base: 'hero', shoulderW: 44, chestW: 38, belly: 0.3 },
+  palette: { skin: '#a8724e', skinShade: '#8a5a3a', hair: '#141010', lower: '#e8d6a0', upper: '#e8d6a0', drape: '#e8742f' },
+  parts: { upper: 'bare', headwear: 'turban', facialHair: 'moustache', drape: 'angavastram' }, personality: { mood: 'harsha' },
+}, C4);
+person('child', 'child', {
+  name: 'Child', palette: { skin: '#b9835e', skinShade: '#9a6a48', hair: '#141010', lower: '#3f6f8a', upper: '#efe6d0', drape: '#f2c14e' },
+  parts: { hairFront: 'none' }, personality: { mood: 'autsukya', tempo: 1.3 },
+}, C4);
+person('maid', 'queen', {
+  name: 'Maid', body: { base: 'heroine', torso: 54 },
+  palette: { skin: '#a8724e', skinShade: '#8a5a3a', hair: '#141010', lower: '#6a9a8a', upper: '#e8d6a0', drape: '#6a9a8a' },
+  parts: { headwear: 'none', hairBack: 'bun' }, jewellery: ['bangles'], personality: { mood: 'nirveda', tempo: 1.1 },
+}, C4);
+person('flowerseller', 'queen', {
+  name: 'Flower seller', body: { base: 'heroine', waistW: 30, hipW: 40 },
+  palette: { skin: '#c98d62', skinShade: '#a8724e', hair: '#141010', lower: '#e8742f', upper: '#f2c14e', drape: '#e04a3a' },
+  parts: { headwear: 'none', hairBack: 'braid' }, jewellery: ['bangles', 'nosering'], personality: { mood: 'harsha' },
+}, C4);

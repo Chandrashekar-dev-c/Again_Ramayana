@@ -424,3 +424,18 @@ definePlace('mithila-road', {
   terrain: { points: [[0, 20], [1, 14]], surfaces: [[0, 1, 'dirt']] },
   items: [{ type: 'tree', x: 0.08, h: 360 }, { type: 'bush', x: 0.4 }, { type: 'tree', x: 0.82, h: 380 }],
 });
+
+/* ───────────── Chapter 4: the exile (WE4: hot still night, purple dry thunder; GR4: palace floors and a courtyard) ───────────── */
+// E4 to E7 and the rooms: the palace corridors at night, lamps in niches.
+definePlace('palace-corridor', {
+  kind: 'indoor', palette: 'palace', length: 1,
+  items: [
+    { type: 'wall', top: 60 }, { type: 'floor' }, { type: 'rug', x: 0.5 }, { type: 'window', x: 0.3 },
+    { type: 'pillar', x: 0.08 }, { type: 'pillar', x: 0.62 }, { type: 'lamp', x: 0.18 }, { type: 'lamp', x: 0.46 }, { type: 'lamp', x: 0.8 },
+  ],
+});
+// E7, ER2, ER3, ER4, ER7: the inner chambers.
+definePlace('palace-chamber', {
+  kind: 'indoor', palette: 'palace', length: 1,
+  items: [{ type: 'wall', top: 70 }, { type: 'floor' }, { type: 'rug', x: 0.45 }, { type: 'window', x: 0.76 }, { type: 'curtain', side: 'left' }, { type: 'lamp', x: 0.62 }, { type: 'pillar', x: 0.96, front: true }],
+});

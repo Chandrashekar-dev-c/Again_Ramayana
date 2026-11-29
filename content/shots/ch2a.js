@@ -137,7 +137,11 @@ async function autoSolve(room) {
   room.freeze();
   while (!room.frozen) await wait(0.1, 'wall');
   const get = (id) => room.things.find((t) => t.id === id);
-  for (const [from, to] of way) { room.moments.touch(get(from)); await wait(0.4, 'wall'); room.moments.touch(get(to)); await wait(0.4, 'wall'); }
+  for (const [from, to, how] of way) { // how 'rev': flip the held card before lending it (U8)
+    room.moments.touch(get(from)); await wait(0.4, 'wall');
+    if (how === 'rev') { room.moments.flip(); await wait(0.3, 'wall'); }
+    room.moments.touch(get(to)); await wait(0.4, 'wall');
+  }
   room.frozen && room.frozen.thaw('player');
 }
 async function playRoom(def) {

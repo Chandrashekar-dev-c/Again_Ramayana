@@ -27,7 +27,7 @@ export const SKINS = {
     return { set: (k, v) => { const b = el.querySelector('.' + k); if (b) { b.textContent = v; gsap.fromTo(b, { scale: 1.6 }, { scale: 1, duration: 0.4 }); } } };
   },
   soap: (el) => {
-    el.innerHTML = '<div class="sk-banner">Raghukul Ki Bahu <small>Episode 1,402</small></div><div class="sk-thunder"></div>';
+    el.innerHTML = '<div class="sk-banner">Raghukul Ki Bahu <small>Episode 4,512</small></div><div class="sk-thunder"></div>';
     const th = el.querySelector('.sk-thunder');
     return { beat: () => { cue('crack'); gsap.fromTo(th, { opacity: 0.9 }, { opacity: 0, duration: 0.5 }); gsap.fromTo(G.screen.cam, { scale: 1.06 }, { scale: 1, duration: 0.6 }); } };
   },
