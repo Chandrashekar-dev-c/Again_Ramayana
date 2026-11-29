@@ -235,6 +235,27 @@ stretch('ch9-restored', 'SR1', 'Z1', { snaps: [['SR2', 150], ['SR4', 200]] });
 stretch('ch10-city', 'Z1', 'R10', { snaps: [['Z3', 200], ['Z6', 200]] });
 stretch('ch10-stair', 'R10', 'ZR1', { snaps: [['Z8', 150]] });
 stretch('ch10-restored', 'ZR1', 'end', { snaps: [['ZR3', 200], ['ZR5', 150]] });
+// Explore mode (Stage 4): walk Ayodhya's gate into the palace street, talk to everyone there, travel to the Kali age,
+// walk back, leave. Checks the city streams place to place and the age changes in place without a page error.
+TESTS['game:explore'] = async () => {
+  const { p, errors } = await open('game', 'explore=ayodhya', true);
+  const lines = [];
+  const where = () => p.evaluate(() => { const E = (window.__P || {}).explore; return E ? `${E.at}/${E.age}` : ''; });
+  const ok1 = await stepUntil(p, () => !!(window.__P && window.__P.explore && window.__P.explore.at === 'street'), 60 * 120);
+  if (!ok1) lines.push(fail(`explore: never walked into the palace street (at ${await where()})`));
+  else { await p.evaluate(() => window.__step(240)); lines.push(await snap(p, 'explore-street')); }
+  const ok2 = await stepUntil(p, () => !!(window.__P.explore.age === 'kali'), 60 * 240);
+  if (!ok2) lines.push(fail(`explore: never reached the Kali age (at ${await where()})`));
+  else { await p.evaluate(() => window.__step(200)); lines.push(await snap(p, 'explore-kali')); }
+  const ok3 = await stepUntil(p, () => !!window.__exploreDone, 60 * 240);
+  if (!ok3) lines.push(fail(`explore: never left (at ${await where()})`));
+  const talked = await p.evaluate(() => Object.keys(window.__P.explore.talked || {}).length);
+  lines.unshift(`walked to ${await where()}, talked to ${talked}`);
+  if (talked < 3) lines.push(fail(`explore: talked to ${talked} people in the palace street, expected 3`));
+  if (errors.length) lines.push(fail(`explore: page errors: ${errors.slice(0, 3).join(' | ')}`));
+  await p.close();
+  return lines;
+};
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');

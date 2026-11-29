@@ -14,7 +14,7 @@ export function titleScreen({ canContinue = false } = {}) {
       <path d="M20,96 Q200,46 380,76" stroke="#e8b23a" stroke-width="2" fill="none" opacity=".7"/><path d="M20,102 Q200,52 380,82" stroke="#e8b23a" stroke-width="1.5" fill="none" opacity=".5"/>
       <path d="M20,108 Q200,58 380,88" stroke="#e8b23a" stroke-width="1" fill="none" opacity=".4"/></svg></div>
       <h1>Again Ramayana</h1>
-      <div class="ts-btns">${canContinue ? '<button data-a="continue">Continue</button>' : ''}<button data-a="begin">${canContinue ? 'Begin again' : 'Begin'}</button></div>
+      <div class="ts-btns">${canContinue ? '<button data-a="continue">Continue</button>' : ''}<button data-a="begin">${canContinue ? 'Begin again' : 'Begin'}</button><button data-a="explore">Walk in Ayodhya</button></div>
       <p class="ts-note">Turn your phone sideways. Sound on.</p>`);
     t.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; t.classList.add('out'); setTimeout0(() => t.remove()); res(b.dataset.a); };
   });

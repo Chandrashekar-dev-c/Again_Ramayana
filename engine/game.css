@@ -403,3 +403,13 @@ html[data-quality=low] .room-string .str{filter:none}
 .sk-embers{position:absolute;right:15%;top:4%;font:700 2cqw system-ui;color:#ffb03a;text-shadow:0 2px 0 #000}
 .next-card.shore{background:#2a6a8a repeating-linear-gradient(45deg,transparent 0 8px,rgba(240,230,200,.25) 8px 10px);border-color:#e8dcc8;box-shadow:0 0 30px rgba(160,210,230,.8)}
 .next-card.soot{box-shadow:inset 0 0 30px #111,0 0 30px rgba(255,140,60,.6)}
+/* explore mode (E1 to E4) */
+.yuga-dial.picker{pointer-events:auto}
+.yuga-dial.picker .age{cursor:pointer}
+.yuga-dial.picker .age .hit{fill:transparent;stroke:none}
+.yuga-dial.picker .age:not(.open) path{opacity:.2}
+.yuga-dial.picker .age.open path{opacity:.8}
+.yuga-dial.picker .age.lit path{opacity:1;stroke:#ffd36a}
+.explore-bar{position:absolute;right:2%;top:3%;display:flex;gap:.6em;z-index:26}
+.explore-bar button{font:700 clamp(11px,1.6cqw,18px) Kalam,cursive;color:#fbf3e2;background:rgba(20,12,8,.62);border:1.5px solid rgba(242,193,78,.6);border-radius:999px;padding:.3em .9em;cursor:pointer}
+.explore-where{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 clamp(13px,2cqw,24px) Kalam,cursive;color:#fbf3e2;text-shadow:0 2px 6px #000;opacity:0;pointer-events:none;z-index:25}

@@ -11,6 +11,9 @@ import { Director } from '../engine/director.js';
 import { titleScreen, pauseMenu } from '../engine/menus.js';
 import { save, load } from '../engine/save.js';
 import { bakeRavanaHeads } from '../cast/heads.js';
+import { explore } from '../engine/explore.js';
+import { P } from '../engine/profile.js';
+import { ATLAS } from './atlas.js';
 import coldopen from './shots/coldopen.js';
 import slip from './shots/slip.js';
 import level1 from './shots/level1.js';
@@ -37,7 +40,7 @@ placeholderTag(s.hud, 'Narada and the cast: procedural stand-ins; all sound is s
 loadVoiceManifest().catch(() => {}); // no voice files yet: every line runs silent on its script timing
 const heads = bakeRavanaHeads(G.SC * 1.05).catch(() => {}); // the nine heads, baked once in the background
 
-if (TEST) window.__G = G;
+if (TEST) { window.__G = G; window.__P = P; }
 const shots = [...coldopen, ...slip, ...level1, ...again, ...ch2a, ...ch2b, ...ch3, ...ch4, ...ch5, ...ch6, ...ch7, ...ch8, ...ch9, ...ch10, sEnd];
 const director = (G.director = new Director(shots, {
   onShot(shot) { if (CHECKPOINTS.includes(shot.id)) save({ shot: shot.id }); },
@@ -47,10 +50,16 @@ pauseMenu({ onRestart: () => director.jump(director.i) });
 
 const q = new URLSearchParams(location.search);
 let at = q.get('at');
-if (!at && !TEST) {
+let ex = q.get('explore'); // explore mode (Stage 4): ?explore=ayodhya walks the city; ?age= and ?place= pick where
+if (!at && !TEST && !ex) {
   const saved = await load();
   const pick = await titleScreen({ canContinue: !!(saved && saved.shot && saved.shot !== '1A') });
   if (pick === 'continue') at = saved.shot;
+  if (pick === 'explore') ex = 'ayodhya';
 }
 await heads;
-director.play(at || 0);
+if (ex && ATLAS[ex]) {
+  const testPlan = TEST ? { steps: [1, 'age', -1, 'leave'], age: 'kali' } : null;
+  await explore({ city: ATLAS[ex], cityId: ex, age: q.get('age') || 'treta', at: q.get('place'), testPlan });
+  if (TEST) window.__exploreDone = true; else location.href = location.pathname; // back to the title
+} else director.play(at || 0);

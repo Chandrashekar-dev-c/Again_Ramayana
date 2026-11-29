@@ -4,11 +4,12 @@
 //              player lends most gets ink-blotted in the next room that asks for it
 //   fragments  card fragments: stored moments, each lent once (U12)
 import { save, load } from './save.js';
+import { holdSteps } from './clocks.js';
 
 export const P = { flags: {}, habits: {}, fragments: [] };
 let ready = null;
 /** Load the saved profile once (missing storage just means a fresh profile). */
-export function loadProfile() { return (ready ||= load().then((d) => { if (d && d.profile) Object.assign(P, d.profile); return P; }).catch(() => P)); }
+export function loadProfile() { return (ready ||= holdSteps(load().then((d) => { if (d && d.profile) Object.assign(P, d.profile); return P; }).catch(() => P))); } // a storage read runs in real time: tests wait for it
 let pending = null;
 /** Save the profile soon (batched, so a burst of habits is one write). */
 export function saveProfile() { if (!pending) pending = Promise.resolve().then(() => { pending = null; return save({ profile: P }); }); return pending; }
