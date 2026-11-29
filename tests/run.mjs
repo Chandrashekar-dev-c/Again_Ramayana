@@ -127,6 +127,27 @@ TESTS['layout:late-frame'] = async () => {
   await p.close();
   return [Math.abs(r.g - r.c) <= 1 ? `world canvas ${r.c} px high fills the ${r.g} px frame` : fail(`layout: world canvas ${r.c} px high in a ${r.g} px frame`)];
 };
+TESTS['layout:no-flash'] = async () => {
+  // Regression for the grey flash on phones: the address bar sliding in and out resizes the page a little, over and
+  // over. The painted world must not repaint from blank each time; it is stretched, and repainted only on a big change.
+  const { p, errors } = await open('spike', 'case=height');
+  await p.evaluate(() => window.__step(30));
+  const px = () => p.evaluate(() => { const c = document.querySelector('#world canvas'); return c.width; });
+  const before = await px();
+  for (const h of [500, 540, 470, 540, 510, 500]) { await p.setViewportSize({ width: 960, height: h }); await p.waitForTimeout(120); await p.evaluate(() => window.__step(6)); }
+  await p.waitForTimeout(300); await p.evaluate(() => window.__step(60));
+  const after = await px();
+  await p.setViewportSize({ width: 960, height: 300 }); // a big change: now it should repaint once, sharp
+  await p.waitForTimeout(300); await p.evaluate(() => window.__step(60));
+  const big = await px();
+  await p.setViewportSize({ width: 960, height: 540 });
+  await p.close();
+  const lines = [`canvas ${before} px wide, ${after} px after six small resizes, ${big} px after a big one`];
+  if (after !== before) lines.push(fail('layout: small resizes repainted the world (it flashes grey on phones)'));
+  if (big === before) lines.push(fail('layout: a big resize never repainted the world'));
+  if (errors.length) lines.push(fail('layout no-flash: page errors: ' + errors.slice(0, 3).join(' | ')));
+  return lines;
+};
 TESTS['speed:spike-freeze'] = async () => {
   // frame cost with a painted place, Ravana walking and Narada live; desktop headless, so only a guard rail
   const { p } = await open('spike', 'case=freeze');
