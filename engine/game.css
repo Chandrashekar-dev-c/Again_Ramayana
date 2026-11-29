@@ -390,3 +390,16 @@ html[data-quality=low] .room-string .str{filter:none}
 .special-banner{position:absolute;left:50%;top:5%;transform:translateX(-50%);z-index:6;padding:.2em 1em;font:700 2.4cqw Kalam,cursive;color:#fff;background:#c0392b;border:3px solid #fff3c0;border-radius:8px;text-align:center;box-shadow:0 4px 0 #6a1a12}
 .special-banner small{display:block;font:700 1.3cqw system-ui;letter-spacing:.2em;color:#ffe08a}
 .blank-page{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none}
+.sk-hp{position:absolute;top:4%;width:34%;font:700 1.4cqw system-ui;color:#fff;text-shadow:0 2px 0 #000}
+.sk-hp.l{left:4%}.sk-hp.r{right:4%;text-align:right}
+.sk-hp i{display:block;height:1.6cqw;margin-top:.3cqw;background:#3a0f0f;border:3px solid #fff;border-radius:4px;overflow:hidden}
+.sk-hp.r i{transform:scaleX(-1)}
+.sk-hp u{display:block;height:100%;width:100%;background:linear-gradient(#ffe08a,#e8b23a)}
+.sk-round{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 2cqw 'Yatra One',Kalam;color:#fff;text-shadow:0 0 10px #e0347a,0 2px 0 #000}
+.versus{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;gap:4cqw;background:linear-gradient(100deg,#7a1f22 0 49.5%,#111 49.5% 50.5%,#1f3a7a 50.5%);font:700 5cqw 'Yatra One',Kalam;color:#fff;text-shadow:0 4px 0 #000}
+.versus em{font-size:3cqw;color:#ffe08a}
+.next-card.golden{background:#b8862a repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,240,180,.3) 8px 10px);border-color:#fff3c0;box-shadow:0 0 34px rgba(255,211,106,.9)}
+.sk-dist{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 2.4cqw monospace;color:#fff;text-shadow:0 2px 0 #000}
+.sk-embers{position:absolute;right:15%;top:4%;font:700 2cqw system-ui;color:#ffb03a;text-shadow:0 2px 0 #000}
+.next-card.shore{background:#2a6a8a repeating-linear-gradient(45deg,transparent 0 8px,rgba(240,230,200,.25) 8px 10px);border-color:#e8dcc8;box-shadow:0 0 30px rgba(160,210,230,.8)}
+.next-card.soot{box-shadow:inset 0 0 30px #111,0 0 30px rgba(255,140,60,.6)}

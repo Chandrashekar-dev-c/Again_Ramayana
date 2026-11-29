@@ -477,3 +477,93 @@ definePlace('shabari-hermitage', {
   terrain: { points: [[0, 12], [1, 12]], surfaces: [[0, 1, 'dirt']] },
   items: [{ type: 'tree', x: 0.08, h: 380 }, { type: 'hut', x: 0.7, w: 140 }, { type: 'bush', x: 0.9 }, { type: 'flowers', x: 0.5 }],
 });
+
+/* ───────────── Chapter 7: Kishkindha (WE7: heavy rain, Rama waits out the season; GR7: Kishkindha is rock) ───────────── */
+// K1, K2 and the hub: boulders above the Tungabhadra.
+definePlace('kishkindha', {
+  kind: 'outdoor', palette: 'mountain', length: 1,
+  sky: { clouds: 0.5 },
+  background: [{ type: 'hills', color: '#a89a80', height: 230, parallax: 0.08 }, { type: 'hills', color: '#8a7a64', height: 140, parallax: 0.2 }],
+  terrain: { points: [[0, 30], [0.3, 50], [0.5, 40], [0.7, 64], [1, 50]], surfaces: [[0, 1, 'rock']] },
+  life: [{ type: 'birds', count: 4 }],
+  items: [{ type: 'boulder', x: 0.12 }, { type: 'palm', x: 0.3 }, { type: 'crag', x: 0.58 }, { type: 'boulder', x: 0.76 }, { type: 'cave', x: 0.92 }],
+});
+// R71: a river channel to jump. Room terrain only: the rooms add their own things.
+definePlace('kishkindha-river', {
+  kind: 'outdoor', palette: 'mountain', length: 1,
+  sky: { clouds: 0.4 },
+  background: [{ type: 'hills', color: '#a89a80', height: 220, parallax: 0.08 }],
+  water: { x0: 0.42, x1: 0.62, level: -70, color: '#5a8aa8' },
+  terrain: { points: [[0, 40], [0.4, 40], [0.43, -90], [0.61, -90], [0.64, 40], [1, 40]], surfaces: [[0, 0.42, 'rock'], [0.63, 1, 'rock']] },
+  items: [{ type: 'palm', x: 0.3 }, { type: 'palm', x: 0.86 }],
+});
+// R72: a slope down to the recruitment queue.
+definePlace('kishkindha-slope', {
+  kind: 'outdoor', palette: 'mountain', length: 1,
+  sky: { clouds: 0.4 },
+  background: [{ type: 'hills', color: '#a89a80', height: 220, parallax: 0.08 }],
+  terrain: { points: [[0, 40], [0.3, 140], [0.5, 90], [0.75, 30], [1, 30]], surfaces: [[0, 1, 'rock']] },
+  items: [{ type: 'bush', x: 0.9 }],
+});
+// R74: the foot of a cliff, and the lookout ledge on top of it.
+definePlace('kishkindha-cliff', {
+  kind: 'outdoor', palette: 'mountain', length: 1,
+  sky: { clouds: 0.5 },
+  background: [{ type: 'hills', color: '#a89a80', height: 220, parallax: 0.08 }],
+  terrain: { points: [[0, 30], [0.62, 30], [0.64, 300], [1, 300]], surfaces: [[0, 1, 'rock']] },
+  items: [{ type: 'palm', x: 0.2 }],
+});
+// K5, K6 to K9 and the set piece: the arena below the brothers' cave.
+definePlace('kishkindha-arena', {
+  kind: 'outdoor', palette: 'mountain', length: 1,
+  sky: { clouds: 0.3 },
+  background: [{ type: 'hills', color: '#a89a80', height: 240, parallax: 0.06 }, { type: 'hills', color: '#8a7a64', height: 150, parallax: 0.16 }],
+  terrain: { points: [[0, 24], [1, 24]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'crag', x: 0.06 }, { type: 'cave', x: 0.9 }],
+});
+// KR4: Sugriva's palace in the rains, a party.
+definePlace('sugriva-palace', {
+  kind: 'indoor', palette: 'palace', length: 1,
+  items: [{ type: 'wall', top: 60 }, { type: 'floor' }, { type: 'rug', x: 0.5 }, { type: 'banner', x: 0.3 }, { type: 'lamp', x: 0.2 }, { type: 'lamp', x: 0.7 }, { type: 'door', x: 0.9 }],
+});
+
+/* ───────────── Chapter 8: Lanka (WE8: clear sky, full moon over gold roofs, a sea wind; GR8: the roofs are the ground) ───────────── */
+// H1: Mount Mahendra at dawn, the army small below.
+definePlace('mahendra', {
+  kind: 'outdoor', palette: 'mountain', length: 1,
+  sky: { clouds: 0.2 },
+  background: [{ type: 'hills', color: '#b0a890', height: 260, parallax: 0.06 }],
+  terrain: { points: [[0, 30], [0.35, 40], [0.55, 260], [0.75, 300], [1, 160]], surfaces: [[0, 1, 'rock']] },
+  items: [{ type: 'pine', x: 0.08, h: 360 }, { type: 'crag', x: 0.3 }],
+});
+// H2 to H6 and the rooms: the golden rooftops of Lanka at night. The roofs are the ground.
+definePlace('lanka-roofs', {
+  kind: 'outdoor', palette: 'lanka', length: 1,
+  sky: { clouds: 0.1, stars: 1 },
+  background: [{ type: 'hills', color: '#3a2a48', height: 200, parallax: 0.06 }],
+  terrain: { points: [[0, 120], [0.3, 130], [0.6, 120], [1, 128]], surfaces: [[0, 1, 'gold']] },
+  items: [{ type: 'flag', x: 0.2 }, { type: 'lamp', x: 0.5 }, { type: 'flag', x: 0.84 }],
+});
+// H5: the streets of Lanka by night, the palace kitchens.
+definePlace('lanka-street', {
+  kind: 'outdoor', palette: 'lanka', length: 1.4,
+  sky: { clouds: 0.1, stars: 1 },
+  background: [{ type: 'hills', color: '#3a2a48', height: 220, parallax: 0.06 }],
+  terrain: { points: [[0, 20], [1, 20]], surfaces: [[0, 1, 'stone']] },
+  items: [{ type: 'lamp', x: 0.1 }, { type: 'wall', x: 0.3 }, { type: 'lamp', x: 0.5 }, { type: 'arch', x: 0.7 }, { type: 'lamp', x: 0.9 }],
+});
+// HR2: mid-ocean.
+definePlace('mid-ocean', {
+  kind: 'outdoor', palette: 'coast', length: 1,
+  sky: { clouds: 0.3 },
+  water: { x0: 0, x1: 1, level: 0, color: '#3a6a8a' },
+  terrain: { points: [[0, -60], [1, -60]], surfaces: [[0, 1, 'sand']] },
+  items: [],
+});
+// HR4, HR5: the ashoka grove inside the palace walls.
+definePlace('ashoka-grove', {
+  kind: 'outdoor', palette: 'lanka', length: 1,
+  sky: { clouds: 0.1, stars: 1 },
+  terrain: { points: [[0, 16], [1, 16]], surfaces: [[0, 1, 'grass']] },
+  items: [{ type: 'tree', x: 0.3, h: 420 }, { type: 'wall', x: 0.04 }, { type: 'tree', x: 0.78, h: 380 }, { type: 'flowers', x: 0.5 }],
+});

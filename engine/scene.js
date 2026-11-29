@@ -22,6 +22,7 @@ export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   G.stage.defs.insertAdjacentHTML('beforeend', glow);
   G.front.defs.insertAdjacentHTML('beforeend', glow);
   G.blackout = document.createElement('div'); G.blackout.className = 'blackout'; screen.game.appendChild(G.blackout);
+  if (TEST) G.blackout.style.transition = 'none'; // a CSS fade runs on real time, not the stepped clock: in test runs it would land wherever the machine's speed put it
   G.under = svgEl('g', { class: 'ar-under' }, G.stage.layers.bg);
   G.over = svgEl('g', { class: 'ar-over' }, G.stage.layers.fx);
   G.frontUnder = svgEl('g', {}, G.front.layers.bg);

@@ -235,3 +235,47 @@ person('shabari', 'queen', { // very old, tiny, bright-eyed; a forest woman in b
   palette: { skin: '#8a5a3a', skinShade: '#6a4228', hair: '#ece8e0', lower: '#7a5a3a', upper: '#7a5a3a', drape: '#9a7a4a' },
   parts: { headwear: 'none', hairBack: 'bun', drape: 'shawl' }, jewellery: [], personality: { mood: 'harsha', tempo: 0.7 },
 }, C6);
+
+/* ───────────── Chapter 7: Kishkindha ───────────── */
+const C7 = { chapter: '7' };
+const VAN = { skin: '#b8743c', skinShade: '#96582a', hair: '#8a4a20', muzzle: '#f0c49a', lips: '#7a2a20' };
+person('vanaraclerk', 'vanara', { // the recruitment desk: spectacles of leaf, a stylus behind one ear
+  name: 'Vanara clerk', palette: { ...VAN, lower: '#e8d6a0', drape: '#3f6f8a' }, parts: { drape: 'angavastram' }, personality: { mood: 'nirveda', tempo: 0.9 },
+}, C7);
+person('youngvanara', 'vanara', {
+  name: 'Young vanara', palette: { ...VAN, skin: '#c8844a', lower: '#e05a2a' }, personality: { mood: 'autsukya', tempo: 1.4 },
+}, C7);
+person('vanarachild', 'vanara', {
+  name: 'Child', body: { base: 'child' }, palette: { ...VAN, skin: '#d0945a', lower: '#4a8a5a' }, personality: { mood: 'hasya', tempo: 1.5 },
+}, C7);
+person('sugriva', 'vanara', { // the brothers look exactly alike: only Sugriva's garland (KR2) tells them apart
+  name: 'Sugriva', body: { base: 'monkey', shoulderW: 52, chestW: 46 },
+  palette: { ...VAN, skin: '#a8642c', lower: '#c8742f', lowerTrim: '#f2c14e', drape: '#e8b23a' }, parts: { headwear: 'mukuta', drape: 'angavastram' }, jewellery: ['necklace', 'armlets', 'earrings'], personality: { mood: 'chinta' },
+}, C7);
+person('vali', 'vanara', {
+  name: 'Vali', body: { base: 'monkey', shoulderW: 52, chestW: 46 },
+  palette: { ...VAN, skin: '#a8642c', lower: '#c8742f', lowerTrim: '#f2c14e', drape: '#e8b23a' }, parts: { headwear: 'mukuta', drape: 'angavastram' }, jewellery: ['necklace', 'armlets', 'earrings'], personality: { mood: 'garva' },
+}, C7);
+person('tara', 'vanara', { // Vali's queen: wise, quick, the one who sobers Sugriva up
+  name: 'Tara', body: { base: 'monkey', torso: 58, shoulderW: 40, chestW: 34 },
+  palette: { ...VAN, skin: '#c08050', lower: '#3f6f8a', upper: '#3f6f8a', drape: '#f2c14e' }, parts: { headwear: 'tiara', upper: 'blouse', lower: 'saree', drape: 'pallu' }, jewellery: ['necklace', 'earrings', 'bangles'], personality: { mood: 'dhriti' },
+}, C7);
+
+/* ───────────── Chapter 8: Lanka ───────────── */
+const C8 = { chapter: '8' };
+person('nightguard', 'demon', { // Lanka's night watch: big, bored, a helmet slightly too small
+  name: 'Night guard', palette: { skin: '#5a6a8a', skinShade: '#3a4a6a', hair: '#141018', lower: '#3a2448', upper: '#c8a050', drape: '#7a1f22' },
+  parts: { headwear: 'circlet', upper: 'armor' }, personality: { mood: 'nirveda', tempo: 0.8 },
+}, C8);
+person('palacecook', 'demon', {
+  name: 'Palace cook', body: { base: 'giant', belly: 0.8 }, palette: { skin: '#7a6a8a', skinShade: '#5a4a6a', hair: '#141018', lower: '#e8dcc8', drape: '#e8dcc8' },
+  parts: { headwear: 'turban', mouthExtra: 'none' }, personality: { mood: 'amarsha', tempo: 1 },
+}, C8);
+person('catkeeper', 'queen', {
+  name: 'Cat-keeper', palette: { skin: '#8a6a7a', skinShade: '#6a4a5a', hair: '#141018', lower: '#5a3a6a', upper: '#e8b23a', drape: '#5a3a6a' },
+  parts: { headwear: 'none', hairBack: 'bun' }, personality: { mood: 'harsha', tempo: 0.9 },
+}, C8);
+person('surasa', 'queen', { // mother of serpents, risen from mid-ocean: vast, green, amused
+  name: 'Surasa', body: { base: 'heroine', torso: 64 }, palette: { skin: '#4a7a5a', skinShade: '#2a5a3a', hair: '#1a2a1a', lower: '#2a5a4a', upper: '#2a5a4a', drape: '#c8b040' },
+  parts: { headwear: 'tiara', hairBack: 'long' }, jewellery: ['necklace', 'earrings'], personality: { mood: 'hasya', tempo: 0.8 },
+}, C8);
