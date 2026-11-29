@@ -149,9 +149,40 @@ const shot1D = {
     n.shrug && n.shrug(); // shrug to us
     await line('1D.1', n, { emotion: 'veera' });
     S.phrase([0, 4, 7, 9, 12], { gap: 0.06, vol: 0.4 });
-    await wait(0.5); // whoosh: smash cut
+    await yugaDial(n); // wordless: he aims for Valmiki's age and the strings overshoot to ours. Then the smash cut.
   },
 };
+/** Mahati's four strings as a dial of the ages (the same dial explore mode uses): a bead slides from the first age to
+ *  the second, Valmiki's, and settles there; one pluck too hard and it shoots past the third to the last, ours. */
+const AGES = [
+  'M0,6 C-8,-2 -8,-10 0,-14 C8,-10 8,-2 0,6Z M0,6 C-12,4 -16,-4 -14,-8 M0,6 C12,4 16,-4 14,-8', // a lotus
+  'M-6,-14 C10,-8 10,8 -6,14 M-6,-14 L-6,14 M-12,0 L12,0 M8,-3 L12,0 L8,3', // a bow and arrow
+  'M0,-13 A13,13 0 1,0 0.1,-13Z M0,-13 L0,13 M-13,0 L13,0 M-9,-9 L9,9 M9,-9 L-9,9', // a chariot wheel
+  'M-13,-6 h26 v18 h-26z M-6,-6 L-10,-16 M6,-6 L10,-16 M-9,-1 h18 v9 h-18z', // a television
+];
+async function yugaDial(n) {
+  const W = 600, xs = [60, 220, 380, 540];
+  const d = div('yuga-dial', G.screen.game, `<svg viewBox="0 0 ${W} 120">
+    ${[0, 1, 2, 3].map((i) => `<path class="str" d="M20,${36 + i * 16} H${W - 20}"/>`).join('')}
+    ${xs.map((x, i) => `<g class="age" transform="translate(${x},4) scale(1.7)"><path d="${AGES[i]}"/></g>`).join('')}
+    <circle class="bead" r="9" cx="${xs[0]}" cy="60"/></svg>`);
+  onClear(() => d.remove());
+  const bead = d.querySelector('.bead'), ages = d.querySelectorAll('.age'), strs = d.querySelectorAll('.str');
+  const lit = (i) => ages.forEach((a, k) => a.classList.toggle('lit', k === i));
+  lit(0);
+  await tween(d, { opacity: 1, duration: 0.25 });
+  cue('mahati.pluck');
+  await tween(bead, { attr: { cx: xs[1] }, duration: 0.9, ease: 'power2.out', onUpdate: () => { if (+bead.getAttribute('cx') > xs[1] - 30) lit(1); } });
+  await wait(0.35); // right there: Valmiki's age
+  S.pluck(S.note(7, 1), { vol: 0.7 }); // one pluck too many
+  gsap.fromTo(strs, { attr: { 'stroke-width': 5 } }, { attr: { 'stroke-width': 2 }, duration: 0.5, stagger: 0.04 });
+  cue('whoosh');
+  await tween(bead, { attr: { cx: xs[3] }, duration: 0.3, ease: 'power3.in', onUpdate: () => { const x = +bead.getAttribute('cx'); lit(x > xs[3] - 30 ? 3 : x > xs[2] - 30 ? 2 : -1); } });
+  ages[3].classList.add('flick');
+  n.react('vismaya', 0.9); // that was not the plan
+  await wait(0.4);
+}
+
 
 /* ---------- 2, 3, 4: three wrong landings ---------- */
 const NAMES = ['MR. LOUD', 'DR. LOUDER', 'PROF. CAPS LOCK', 'ADV. INTERRUPT', 'SRI DECIBEL', 'MS. "LET ME FINISH"', 'GEN. (RETD.) VOLUME', 'BABA OUTRAGE'];

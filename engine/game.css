@@ -349,3 +349,12 @@ html[data-quality=low] .room-string .str{filter:none}
 .deck-text{position:absolute;left:0;right:0;bottom:8%;z-index:31;display:flex;justify-content:center;gap:2.5em;color:#fbf3e2;font:500 clamp(10px,1.4vw,16px) system-ui;pointer-events:none}
 .deck-bg{position:absolute;inset:0;z-index:29;background:radial-gradient(ellipse at 50% 45%,#3a2a20,#120c08 70%)}
 .deck-text{font-family:Kalam,cursive}
+/* the yuga dial (1D): Mahati's four strings, four ages, one bead that overshoots */
+.yuga-dial{position:absolute;left:50%;bottom:7%;width:70%;padding:2.2% 3% 1.6%;border-radius:40%;background:radial-gradient(closest-side,rgba(28,18,40,.62),rgba(28,18,40,.35) 70%,transparent);transform:translateX(-50%);opacity:0;z-index:25;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,230,170,.6))}
+.yuga-dial svg{width:100%;display:block;overflow:visible}
+.yuga-dial .str{stroke:#f2e2b0;stroke-width:2.5;opacity:.9}
+.yuga-dial .age path{fill:none;stroke:#f6ead0;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;opacity:.55;transition:opacity .15s}
+.yuga-dial .age.lit path{opacity:1;stroke:#ffd36a}
+.yuga-dial .age.flick path{animation:yd-flick .12s steps(2) 4}
+.yuga-dial .bead{fill:#ffd36a;stroke:#2a1d17;stroke-width:2}
+@keyframes yd-flick{50%{opacity:.2}}
