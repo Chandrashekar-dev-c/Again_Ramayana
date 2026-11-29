@@ -204,7 +204,7 @@ const shot2 = {
   async run() {
     const { W, H } = G;
     const V = vignette('#14121c');
-    const whipped = whip(V.d, 'in');
+    const whipped = whip(V.d, 'in'); whipped.catch(() => {}); // a jump away mid-whip must not leave it unhandled
     const bw = W / 4, bh = (H - 70) / 2;
     const boxes = svgEl('g', {}, V.st.layers.bg), tint = ['#3a2a5a', '#5a2a2a', '#2a4a5a', '#5a4a1a', '#2a5a3a', '#4a2a4a', '#5a3a2a', '#2a3a5a'];
     const anchors = [];
