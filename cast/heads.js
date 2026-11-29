@@ -8,6 +8,7 @@
 // feeling swaps its picture.
 import * as Bhava from 'bhava-js';
 import { addHeads } from 'bhava-js/ravana';
+import { holdSteps } from '../engine/clocks.js';
 export { addHeads };
 
 const { gsap } = Bhava;
@@ -71,7 +72,7 @@ export function bakeHeads(scale, onProgress) {
     r.destroy(); st.destroy(); host.remove();
     return atlas;
   })();
-  return atlasP;
+  return holdSteps(atlasP); // rasterising runs in real time: tests wait for it
 }
 function rasterise(item) {
   return new Promise((res) => {

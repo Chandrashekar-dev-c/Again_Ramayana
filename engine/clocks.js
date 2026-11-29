@@ -35,11 +35,36 @@ export function step(dt) {
   }
 }
 
+const holding = new Set();
+if (TEST && typeof window !== "undefined") window.__holding = holding;
+/** Test mode: hold the stepped clock until this promise settles (see startLoop). Elsewhere it does nothing. */
+export function holdSteps(promise) {
+  if (!TEST || !promise || !promise.then) return promise;
+  holding.add(promise); const off = () => holding.delete(promise); promise.then(off, off);
+  return promise;
+}
 export function startLoop() {
   if (running) return;
   running = true;
   Bhava.frame.useOwnLoop(Bhava.gsap);
-  if (TEST) { window.__step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); return clocks.frame; }; return; }
+  if (TEST) {
+    // A place painting on a worker finishes in real time, however many frames the harness steps meanwhile, so a
+    // cut waiting for it would land on a different frame on a slower machine. While anything is held, the step
+    // waits (in real time, up to 10 s) instead of moving the story on, so every frame count is the same everywhere.
+    const frameWait = () => new Promise((r) => requestAnimationFrame(() => r()));
+    window.__step = (n = 1, dt = 1 / 60) => {
+      let i = 0;
+      const run = async () => {
+        const t0 = performance.now();
+        while (holding.size && performance.now() - t0 < 10000) await frameWait();
+        holding.clear();
+        return go();
+      };
+      const go = () => { for (; i < n; i++) { if (holding.size) return run(); step(dt); } return clocks.frame; };
+      return go();
+    };
+    return;
+  }
   lastNow = performance.now();
   const loop = (now) => {
     step(Math.min(0.1, (now - lastNow) / 1000));

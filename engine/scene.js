@@ -7,12 +7,14 @@ import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
 import { G, A_, svgEl, onClear } from './game.js';
 import { attachWorld, TEST } from './clocks.js';
+import { testHooks } from './boot.js';
 
 /** Build the World and the front stage inside the screen parts from makeScreen(). */
 export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   const H = screen.game.clientHeight;
   const w = new World(Bhava, screen.world, { place, time, pan: false, height: H, cache: true, quality: TEST ? 'high' : 'auto' });
   w.layers.clockEl.style.display = 'none';
+  if (TEST) testHooks(w);
   w.dayRun = false;
   attachWorld(w);
   useHeights(w); // figures can stand on balconies and float (setLift)
