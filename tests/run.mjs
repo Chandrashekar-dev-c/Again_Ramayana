@@ -191,7 +191,7 @@ stretch('coldopen', '1A', '8A', { snaps: [['1C', 240], ['6A3', 150]] });
 stretch('slip', '8A', 'L0', { snaps: [['12', 200]] });
 stretch('level1', 'L0', 'A1', { snaps: [['L2', 420], ['L4', 300]] });
 stretch('again', 'A1', '2.1', { snaps: [['A4', 300]] });
-// the roof shots (2.4, 2.9) stack seven heads and a shimmering water strip: on CI they land 2 to 4% off the
+// the roof shots (2.4, 2.9) and the tower on a crag (K5) stack seven heads and a shimmering water strip: on CI they land 2 to 4% off the
 // local picture (1% locally run to run), so they get a looser budget than the rest
 const ROOF = 0.05;
 stretch('ch2a-market', '2.1', 'R2A1', { snaps: [['2.3', 60], ['2.4', 60, null, ROOF]] });
@@ -220,7 +220,7 @@ stretch('ch5-rooms-way2', 'R51', 'P6', { q: 'way=2' });
 stretch('ch5-restored', 'PR1', 'X1', { snaps: [['PR3', 150, settled], ['PR6', 150, settled]] });
 stretch('ch6-hut', 'X1', 'X7', { snaps: [['X2', 200], ['X5', 200]] });
 stretch('ch6-restored', 'X7', 'K1', { snaps: [['XR3', 120, settled], ['XR5', 360, settled]] });
-stretch('ch7-city', 'K1', 'R71', { snaps: [['K5', 60], ['K7', 200]] });
+stretch('ch7-city', 'K1', 'R71', { snaps: [['K5', 60, null, ROOF], ['K7', 200]] });
 stretch('ch7-rooms', 'R71', 'KR1', { snaps: [['R71', 200, inRoom('R71')], ['R74', 200, inRoom('R74')]] });
 stretch('ch7-rooms-way2', 'R71', 'K8', { q: 'way=2' });
 stretch('ch7-restored', 'KR1', 'H1', { snaps: [['KR3', 150], ['KR4', 150]] });

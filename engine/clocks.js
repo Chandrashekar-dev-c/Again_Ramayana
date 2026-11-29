@@ -21,8 +21,20 @@ export const TEST = typeof location !== 'undefined' && new URLSearchParams(locat
 export function attachWorld(w) { world = w; if (w) w.running = !clocks.frozen && !clocks.paused; }
 
 /** Advance every clock by dt seconds and run one frame. */
+/** Test mode: CSS animations (pulses, blinks, the hard cut's flash) run on the stepped clock too, not on real time. */
+function stepCss(dt) {
+  if (!document.getAnimations) return;
+  for (const a of document.getAnimations()) {
+    if (a.playState === 'finished' || !(a instanceof CSSAnimation)) continue;
+    if (a.playState !== 'paused') a.pause();
+    const end = a.effect && a.effect.getComputedTiming().endTime;
+    const t = (a.currentTime || 0) + dt * 1000;
+    if (end != null && isFinite(end) && t >= end) a.finish(); else a.currentTime = t;
+  }
+}
 export function step(dt) {
   clocks.frame++;
+  if (TEST) stepCss(dt);
   if (clocks.paused) return;
   clocks.wall += dt;
   clocks.story += dt;
