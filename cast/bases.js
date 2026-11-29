@@ -52,24 +52,42 @@ person('rishyashringa', 'sage', {
   parts: { facialHair: 'beard' }, // a young sage: dark hair, short beard
   personality: { mood: 'hasya', moodIntensity: 0.25 },
 });
-person('kausalya', 'queen', { name: 'Kausalya', palette: { skin: '#c98d62', skinShade: '#a8714a', hair: '#1a1210', lower: '#e8b23a', upper: '#8a1f2a', drape: '#e8b23a', ...AYO } });
-person('kaikeyi', 'queen', { name: 'Kaikeyi', palette: { skin: '#d9a072', skinShade: '#b9835e', hair: '#141010', lower: '#3f6f8a', upper: '#e8b23a', drape: '#3f6f8a', ...AYO }, personality: { mood: 'garva', moodIntensity: 0.3 } });
-person('sumitra', 'queen', { name: 'Sumitra', palette: { skin: '#b9805a', skinShade: '#9a6644', hair: '#1f1612', lower: '#5a8a4a', upper: '#f2e6c8', drape: '#5a8a4a', ...AYO }, personality: { mood: 'harsha', moodIntensity: 0.3 } });
+// the three queens and the market women each get their own build, face, hair and clothes, so no two look alike
+person('kausalya', 'queen', { // the eldest queen: fuller, older, hair in a low bun, a shawl over the shoulders
+  name: 'Kausalya', body: { base: 'heroine', headR: 19, headW: 0.9, jaw: 0.45, waistW: 31, hipW: 42, belly: 0.2, posture: 3, browW: 2.2 },
+  palette: { skin: '#b9805a', skinShade: '#9a6644', hair: '#3a2a24', lower: '#e8b23a', upper: '#8a1f2a', drape: '#f2e6c8', ...AYO },
+  parts: { hairBack: 'bun', hairFront: 'parted', headwear: 'mukuta', drape: 'shawl', faceMark: 'bindi' }, jewellery: ['necklace', 'earrings', 'bangles'],
+  personality: { mood: 'shanta', moodIntensity: 0.35, tempo: 0.8 },
+});
+person('kaikeyi', 'queen', { // the youngest, tallest and proudest: long loose hair, a circlet, a sash, the most gold
+  name: 'Kaikeyi', body: { base: 'heroine', headR: 17, headW: 0.8, headH: 1.22, jaw: 0.6, torso: 66, shoulderW: 42, waistW: 23, thigh: 64, shin: 60, browW: 1.6 },
+  palette: { skin: '#e3ae84', skinShade: '#c68a62', hair: '#0e0a0a', lower: '#3f6f8a', upper: '#e8b23a', drape: '#7a1f4a', ...AYO },
+  parts: { hairBack: 'long', hairFront: 'swept', headwear: 'circlet', drape: 'sash', faceMark: 'none' }, jewellery: ['necklace', 'earrings', 'bangles', 'armlets', 'nosering'],
+  personality: { mood: 'garva', moodIntensity: 0.4, tempo: 1.1 },
+});
+person('sumitra', 'queen', { // small and round-faced, quick to smile: a short braid, no crown, flowers
+  name: 'Sumitra', body: { base: 'heroine', headR: 19, headW: 0.94, headH: 1.06, jaw: 0.35, torso: 56, shoulderW: 38, thigh: 54, shin: 50, browW: 2 },
+  palette: { skin: '#a8714a', skinShade: '#8d5a3c', hair: '#1f1612', lower: '#5a8a4a', upper: '#f2e6c8', drape: '#d8742f', ...AYO },
+  parts: { hairBack: 'shoulder', hairFront: 'fringe', headwear: 'none', drape: 'pallu', faceMark: 'bindi' }, jewellery: ['earrings', 'bangles', 'anklets'],
+  personality: { mood: 'harsha', moodIntensity: 0.35, tempo: 1.2 },
+});
 person('milkman', 'king', {
   name: 'Milkman', body: { base: 'stout' },
   palette: { skin: '#a8714a', skinShade: '#8d5a3c', hair: '#1f1716', lower: '#f4ecdc', upper: '#f4ecdc', drape: '#6a9aa8', ...AYO },
   parts: { headwear: 'horns', faceMark: 'none', hairBack: 'short', hairFront: 'swept' }, // "It is a hat."
   jewellery: ['earrings'], personality: { mood: 'garva', moodIntensity: 0.4, tempo: 1.1 },
 });
-person('gheeseller', 'queen', {
-  name: 'Ghee seller', body: { base: 'stout' },
-  palette: { skin: '#c98d62', skinShade: '#a8714a', hair: '#141010', lower: '#d8742f', upper: '#efe6d0', drape: '#e8b23a', ...AYO },
-  parts: { headwear: 'none', hairBack: 'bun' }, personality: { mood: 'hasya', moodIntensity: 0.3, tempo: 1.2 },
+person('gheeseller', 'queen', { // a market woman: broad, sleeves rolled, a turban against the dust, a sash tied for work
+  name: 'Ghee seller', body: { base: 'stout', headR: 20, headW: 0.98, jaw: 0.4, bust: 0.5, hipW: 50, browW: 3 },
+  palette: { skin: '#8d5a3c', skinShade: '#6e4430', hair: '#141010', lower: '#d8742f', upper: '#6a9aa8', drape: '#e8b23a', ...AYO },
+  parts: { headwear: 'turban', hairBack: 'none', hairFront: 'none', drape: 'sash', upper: 'shirt', faceMark: 'none' }, jewellery: ['earrings', 'beads'],
+  personality: { mood: 'hasya', moodIntensity: 0.3, tempo: 1.2 },
 });
-person('oldwoman', 'queen', {
-  name: 'Old woman', body: { base: 'elder' },
-  palette: { skin: '#a8714a', skinShade: '#8d5a3c', hair: '#e8e2d8', lower: '#efe6d0', upper: '#efe6d0', drape: '#efe6d0', ...AYO },
-  parts: { headwear: 'none', hairBack: 'bun', hairFront: 'receding' }, jewellery: ['bangles'], personality: { mood: 'karuna', moodIntensity: 0.25, tempo: 0.8 },
+person('oldwoman', 'queen', { // thin and stooped, white hair under a plain shawl, no ornaments but bangles
+  name: 'Old woman', body: { base: 'elder', headR: 18, headW: 0.82, jaw: 0.3, shoulderW: 36, chestW: 32, waistW: 28, hipW: 32, posture: 12, browW: 2.4 },
+  palette: { skin: '#a8714a', skinShade: '#8d5a3c', hair: '#ece8e0', lower: '#9a8a7a', upper: '#efe6d0', drape: '#efe6d0', ...AYO },
+  parts: { headwear: 'none', hairBack: 'short', hairFront: 'receding', drape: 'shawl', upper: 'robeTop', faceMark: 'none' }, jewellery: ['bangles'],
+  personality: { mood: 'karuna', moodIntensity: 0.25, tempo: 0.75 },
 });
 person('raider', 'demon', {
   name: 'Raider (purple ink)', body: { base: 'hero', shoulderW: 50, chestW: 42 }, // painted in by the strategist: human-sized, purple
