@@ -125,12 +125,24 @@ const shot1D = {
     n.turnTo(180); // he holds his hand out to the giant veena behind him
     await wait(1);
     n.pose('point', { duration: 0.3 });
+    // the veena he will carry is already in his hand, unseen; the giant one flies down an arc and becomes it
+    const cv = carryVeena(n);
+    cv.g.style.visibility = 'hidden';
+    await wait(0.35);
+    const toLocal = (r) => { const m = V.big.parentNode.getScreenCTM().inverse(), q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(m); return { x: q.x, y: q.y, s: r.width * m.a }; };
+    const a = toLocal(V.big.getBoundingClientRect()), b = toLocal(cv.g.getBoundingClientRect());
+    const k = Math.max(0.04, b.s / a.s), dx = b.x - a.x, dy = b.y - a.y;
+    const wrap = svgEl('g', {}, V.big.parentNode); wrap.appendChild(V.big); // a clean group to fly, in the parent's units
     cue('whoosh.down');
-    await tween(V.big, { scale: 0.12, x: n.x - 40, y: n.y - 260 * n.scale, opacity: 0, svgOrigin: `${G.W / 2} ${V.by}`, duration: 1.6, ease: 'power2.in' });
-    V.big.remove();
+    await tween(wrap, { keyframes: [
+      { x: dx * 0.5, y: dy * 0.5 - 60, scale: (1 + k) / 3, rotation: 20, duration: 0.8, ease: 'sine.out' }, // up and over
+      { x: dx, y: dy, scale: k, rotation: 40, duration: 0.9, ease: 'power2.inOut' }, // down into the palm
+    ], svgOrigin: `${a.x} ${a.y}` });
+    cv.g.style.visibility = '';
+    wrap.remove();
+    n.react('harsha', 0.6); // the catch
     shot(n, { size: 0.5, aim: 'body', at: [0.4, 0.52], over: 1 });
-    carryVeena(n);
-    n.pose('stand', { duration: 0.3 });
+    n.pose('stand', { duration: 0.4 });
     cue('mahati.pluck');
     await wait(0.3);
     toPlayer(n);
@@ -381,15 +393,25 @@ const shot6A = {
     await wait(1.5); // hold the silence
   },
 };
+/** The world has stopped, so Narada steps out of it: a twin on the front stage, which the freeze doesn't hold, takes
+ *  his place (the world's one is hidden). Everything from 6A2 on uses the twin. */
+function unfrozenNarada(ctx) {
+  const n = ctx.state.n;
+  if (n._front) return n;
+  ctx.state.pv && ctx.state.pv.remove();
+  const f = free('narada', n.x, n.y, { front: true, scale: n.scale / G.SC, face: n.facing || 1 });
+  f._front = true;
+  carryVeena(f);
+  n.root && (n.root.style.opacity = 0);
+  ctx.state.n = f;
+  return f;
+}
 const shot6A2 = {
   id: '6A2', title: '"A lovely arrangement."', place: 'tamasa', keep: true,
   async setup(ctx) { await shot5A2.setup(ctx); if (!ctx.state.drop) await shot6A.run(ctx); },
   async run(ctx) {
-    const n = ctx.state.n;
+    const n = unfrozenNarada(ctx);
     // Narada stands, in colour, on the right third; the frozen hermitage grey behind him
-    G.front.root?.appendChild?.(n.root); // keep him drawn over the greyed world
-    n.root.style.filter = 'none';
-    ctx.state.pv && ctx.state.pv.remove();
     n.pose('stand', { duration: 0.5 });
     shot(n, { size: 0.75, aim: 'body', at: [0.66, 0.5] });
     await wait(0.6);
@@ -405,7 +427,7 @@ const shot6A2 = {
 const shot6A3 = {
   // The first lift (new, approved): touch the drop to lift its falling, touch the mango to lend it. ~15 s, can't fail.
   id: '6A3', title: 'The first lift: a mango', place: 'tamasa', keep: true,
-  async setup(ctx) { await shot6A2.setup(ctx); },
+  async setup(ctx) { await shot6A2.setup(ctx); unfrozenNarada(ctx); },
   async run(ctx) {
     const T = G.tamasa, v = T.v, n = ctx.state.n, D = ctx.state.drop;
     fromPlayer(n);
