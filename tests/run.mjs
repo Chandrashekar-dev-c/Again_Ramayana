@@ -34,6 +34,7 @@ async function open(page, q, fresh) {
   const errors = [];
   p.on('pageerror', (e) => (errors.push(e.message), process.env.STACK && console.log(e.stack)));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  if (process.env.THROTTLE) await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.THROTTLE }); // to mimic a slow CI machine
   await p.goto(url(page, q));
   await p.waitForFunction(() => typeof window.__step === 'function');
   return { p, errors };
@@ -58,7 +59,14 @@ async function snap(p, name, budget = BUDGET.snapDiff) {
   const diff = new PNG({ width: a.width, height: a.height });
   const n = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold: 0.15 });
   const frac = n / (a.width * a.height);
-  if (frac > budget) { writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff)); return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
+  if (frac > budget) {
+    writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff));
+    // CI artifacts can't always be fetched, so the log also gets a rough map of where the pixels differ (32 x 9 cells)
+    const GX = 32, GY = 9, cell = Array(GX * GY).fill(0);
+    for (let y = 0; y < a.height; y++) for (let x = 0; x < a.width; x++) { const i = (y * a.width + x) * 4; if (diff.data[i] === 255 && diff.data[i + 1] === 0) cell[((y * GY / a.height) | 0) * GX + ((x * GX / a.width) | 0)]++; }
+    const per = (a.width / GX) * (a.height / GY);
+    console.log(`  where ${name} differs:\n` + Array.from({ length: GY }, (_, r) => '    |' + cell.slice(r * GX, r * GX + GX).map((c) => ' .:*#'[Math.min(4, Math.ceil((c / per) * 8))]).join('') + '|').join('\n'));
+    return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
   return `snapshot ${name} matches (${(frac * 100).toFixed(2)}% differ)`;
 }
 function fail(s) { fails.push(s); return 'FAIL ' + s; }
