@@ -277,11 +277,11 @@
 .sk-spot.l{left:5%;transform:rotate(12deg)}.sk-spot.r{right:5%;transform:rotate(-12deg)}
 .sk-score{position:absolute;left:50%;top:10%;transform:translateX(-50%);display:flex;gap:3cqw;background:#2a1458;border:3px solid #f2c14e;color:#fff;padding:.2em 1.2em;border-radius:10px;font-size:clamp(11px,1.6cqw,18px)}
 .sk-score b{display:inline-block;color:#f2c14e;margin-left:.3em}
-.sk-banner{position:absolute;left:0;right:0;bottom:10%;text-align:center;font:400 3.4cqw 'Yatra One',Kalam;color:#ffd9e8;text-shadow:0 0 12px #e0347a,0 2px 0 #5a0f2e;background:linear-gradient(90deg,transparent,rgba(90,15,46,.6),transparent)}
-.sk-banner small{display:block;font:600 1.2cqw system-ui;color:#fff;letter-spacing:.2em}
+.sk-banner{position:absolute;right:2%;top:3%;padding:0 1.2cqw;text-align:right;font:400 2.2cqw 'Yatra One',Kalam;color:#ffd9e8;text-shadow:0 0 12px #e0347a,0 2px 0 #5a0f2e;background:linear-gradient(90deg,transparent,rgba(90,15,46,.6),transparent)}
+.sk-banner small{display:block;font:600 .9cqw system-ui;color:#fff;letter-spacing:.2em}
 .sk-thunder{position:absolute;inset:0;background:#e8f0ff;opacity:0}
 .sk-counter{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#c8b8a0,#8a7660);border-top:4px solid #e8dcc8}
-.sk-clock{position:absolute;right:5%;top:10%;font:700 3cqw monospace;color:#fff;background:#c0392b;padding:.1em .5em;border-radius:8px}
+.sk-clock{position:absolute;right:15%;top:4%;font:700 3cqw monospace;color:#fff;background:#c0392b;padding:.1em .5em;border-radius:8px}
 .sk-clock.hot{animation:hot .5s infinite alternate}
 /* scene kinds (M12) and quality (M13) */
 #game.kind-painful .sb{transition-duration:.6s}
@@ -349,3 +349,57 @@ html[data-quality=low] .room-string .str{filter:none}
 .deck-text{position:absolute;left:0;right:0;bottom:8%;z-index:31;display:flex;justify-content:center;gap:2.5em;color:#fbf3e2;font:500 clamp(10px,1.4vw,16px) system-ui;pointer-events:none}
 .deck-bg{position:absolute;inset:0;z-index:29;background:radial-gradient(ellipse at 50% 45%,#3a2a20,#120c08 70%)}
 .deck-text{font-family:Kalam,cursive}
+/* the yuga dial (1D): Mahati's four strings, four ages, one bead that overshoots */
+.yuga-dial{position:absolute;left:50%;bottom:7%;width:70%;padding:2.2% 3% 1.6%;border-radius:40%;background:radial-gradient(closest-side,rgba(28,18,40,.62),rgba(28,18,40,.35) 70%,transparent);transform:translateX(-50%);opacity:0;z-index:25;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,230,170,.6))}
+.yuga-dial svg{width:100%;display:block;overflow:visible}
+.yuga-dial .str{stroke:#f2e2b0;stroke-width:2.5;opacity:.9}
+.yuga-dial .age path{fill:none;stroke:#f6ead0;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;opacity:.55;transition:opacity .15s}
+.yuga-dial .age.lit path{opacity:1;stroke:#ffd36a}
+.yuga-dial .age.flick path{animation:yd-flick .12s steps(2) 4}
+.yuga-dial .bead{fill:#ffd36a;stroke:#2a1d17;stroke-width:2}
+@keyframes yd-flick{50%{opacity:.2}}
+.jump-star{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:26;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,#ffe39a 30%,rgba(255,211,106,0) 70%)}
+/* Chapter 2B props */
+.ph-voice{font:italic 700 22px Kalam,cursive;fill:#b48ae0;stroke:#2a1d17;stroke-width:.6;paint-order:stroke}
+.ph-sound{font:700 26px Kalam,cursive;fill:#f6ead0;stroke:#2a1d17;stroke-width:1;paint-order:stroke}
+.ph-sound.big{font-size:44px;fill:#ffd36a}
+.ph-mist{pointer-events:none}
+.warmap .dark{stroke:#2a1d17}
+.warmap .static{fill:url(#none);opacity:0}
+.play-path .walker{offset-path:path('M10,50 H60 q10,-4 26,-22');animation:tear-cart 1.8s ease-in forwards}
+.play-path .static{fill:#8a8a8a;animation:tear-static .2s 1.8s steps(2) 6 forwards}
+@keyframes tear-static{0%{opacity:.9}50%{opacity:.2}100%{opacity:.8}}
+.play-fork .g{offset-path:path('M50,40 L90,64');animation:tear-cart 1.8s ease-in forwards}.play-fork .g2{animation-delay:.2s}.play-fork .g3{animation-delay:.4s}
+.play-ferry .drift{offset-path:path('M30,52 Q60,56 96,40');animation:tear-cart 2s ease-in forwards}
+.play-camp .g{animation:tear-scatter 1.2s .8s ease-out forwards;--dx:-30px;--dy:4px}.play-camp .g2{--dx:-36px;--dy:-6px}
+/* Chapter 2B shots */
+.found-footage{filter:saturate(.35) sepia(.25) hue-rotate(40deg) brightness(.8)}
+.br-dust{position:absolute;inset:40% 0 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(170,150,120,.55));opacity:0}
+.br-light{fill:#fff2c8;stroke:#ffd36a;stroke-width:2;filter:drop-shadow(0 0 6px #ffd36a)}
+.next-card{position:absolute;left:50%;top:46%;width:18vw;max-width:220px;aspect-ratio:2/3;transform:translate(-50%,-50%);z-index:30;border-radius:10px;border:3px solid #f2c14e;background:#7a1f22 repeating-linear-gradient(45deg,transparent 0 8px,rgba(242,193,78,.25) 8px 10px);box-shadow:0 0 30px rgba(255,211,106,.7);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10%}
+.next-card b{font:700 clamp(14px,2.4cqw,28px) Kalam,cursive;color:#f6ead0}
+.next-card .heads{position:absolute;top:16%;width:60%;height:34%;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 40%,#3a2448 0 30%,transparent 31%),radial-gradient(circle at 22% 55%,#3a2448 0 18%,transparent 19%),radial-gradient(circle at 78% 55%,#3a2448 0 18%,transparent 19%);opacity:.3}
+/* Chapter 3: the studio */
+.applause-sign{position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:24;padding:.3em .9em;border:3px solid #2a1d17;border-radius:8px;background:#e04a3a;color:#fff6d8;font:700 clamp(12px,2cqw,24px) Kalam,cursive;letter-spacing:.1em;box-shadow:0 0 18px rgba(224,74,58,.8);pointer-events:none}
+.spots{position:absolute;inset:0;pointer-events:none;z-index:23}
+.spots i{position:absolute;top:-10%;width:22%;height:120%;opacity:0;background:linear-gradient(rgba(255,246,200,.45),rgba(255,246,200,0) 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+.spots i:nth-child(1){left:2%}.spots i:nth-child(2){left:26%}.spots i:nth-child(3){left:52%}.spots i:nth-child(4){left:76%}
+.round-card{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:30;font:700 clamp(22px,5cqw,60px) Kalam,cursive;color:#ffd36a;-webkit-text-stroke:2px #2a1d17;pointer-events:none}
+.next-card.dark{background:#1b1626 repeating-linear-gradient(45deg,transparent 0 8px,rgba(122,74,176,.25) 8px 10px);border-color:#7a4ab0;box-shadow:0 0 30px rgba(122,74,176,.7)}
+.next-card.frost{background:#2a4a6a repeating-linear-gradient(45deg,transparent 0 8px,rgba(220,236,255,.25) 8px 10px);border-color:#dcecff;box-shadow:0 0 30px rgba(200,228,255,.8)}
+.special-banner{position:absolute;left:50%;top:5%;transform:translateX(-50%);z-index:6;padding:.2em 1em;font:700 2.4cqw Kalam,cursive;color:#fff;background:#c0392b;border:3px solid #fff3c0;border-radius:8px;text-align:center;box-shadow:0 4px 0 #6a1a12}
+.special-banner small{display:block;font:700 1.3cqw system-ui;letter-spacing:.2em;color:#ffe08a}
+.blank-page{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none}
+.sk-hp{position:absolute;top:4%;width:34%;font:700 1.4cqw system-ui;color:#fff;text-shadow:0 2px 0 #000}
+.sk-hp.l{left:4%}.sk-hp.r{right:4%;text-align:right}
+.sk-hp i{display:block;height:1.6cqw;margin-top:.3cqw;background:#3a0f0f;border:3px solid #fff;border-radius:4px;overflow:hidden}
+.sk-hp.r i{transform:scaleX(-1)}
+.sk-hp u{display:block;height:100%;width:100%;background:linear-gradient(#ffe08a,#e8b23a)}
+.sk-round{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 2cqw 'Yatra One',Kalam;color:#fff;text-shadow:0 0 10px #e0347a,0 2px 0 #000}
+.versus{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;gap:4cqw;background:linear-gradient(100deg,#7a1f22 0 49.5%,#111 49.5% 50.5%,#1f3a7a 50.5%);font:700 5cqw 'Yatra One',Kalam;color:#fff;text-shadow:0 4px 0 #000}
+.versus em{font-size:3cqw;color:#ffe08a}
+.next-card.golden{background:#b8862a repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,240,180,.3) 8px 10px);border-color:#fff3c0;box-shadow:0 0 34px rgba(255,211,106,.9)}
+.sk-dist{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:700 2.4cqw monospace;color:#fff;text-shadow:0 2px 0 #000}
+.sk-embers{position:absolute;right:15%;top:4%;font:700 2cqw system-ui;color:#ffb03a;text-shadow:0 2px 0 #000}
+.next-card.shore{background:#2a6a8a repeating-linear-gradient(45deg,transparent 0 8px,rgba(240,230,200,.25) 8px 10px);border-color:#e8dcc8;box-shadow:0 0 30px rgba(160,210,230,.8)}
+.next-card.soot{box-shadow:inset 0 0 30px #111,0 0 30px rgba(255,140,60,.6)}

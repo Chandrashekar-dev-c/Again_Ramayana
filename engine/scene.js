@@ -7,12 +7,14 @@ import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
 import { G, A_, svgEl, onClear } from './game.js';
 import { attachWorld, TEST } from './clocks.js';
+import { testHooks } from './boot.js';
 
 /** Build the World and the front stage inside the screen parts from makeScreen(). */
 export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   const H = screen.game.clientHeight;
   const w = new World(Bhava, screen.world, { place, time, pan: false, height: H, cache: true, quality: TEST ? 'high' : 'auto' });
   w.layers.clockEl.style.display = 'none';
+  if (TEST) testHooks(w);
   w.dayRun = false;
   attachWorld(w);
   useHeights(w); // figures can stand on balconies and float (setLift)
@@ -22,6 +24,7 @@ export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   G.stage.defs.insertAdjacentHTML('beforeend', glow);
   G.front.defs.insertAdjacentHTML('beforeend', glow);
   G.blackout = document.createElement('div'); G.blackout.className = 'blackout'; screen.game.appendChild(G.blackout);
+  if (TEST) G.blackout.style.transition = 'none'; // a CSS fade runs on real time, not the stepped clock: in test runs it would land wherever the machine's speed put it
   G.under = svgEl('g', { class: 'ar-under' }, G.stage.layers.bg);
   G.over = svgEl('g', { class: 'ar-over' }, G.stage.layers.fx);
   G.frontUnder = svgEl('g', {}, G.front.layers.bg);

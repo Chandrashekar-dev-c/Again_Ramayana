@@ -137,7 +137,13 @@ async function autoSolve(room) {
   room.freeze();
   while (!room.frozen) await wait(0.1, 'wall');
   const get = (id) => room.things.find((t) => t.id === id);
-  for (const [from, to] of way) { room.moments.touch(get(from)); await wait(0.4, 'wall'); room.moments.touch(get(to)); await wait(0.4, 'wall'); }
+  for (const [from, to, how] of way) { // how 'rev': flip the held card before lending it (U8)
+    if (from === 'flip') { room.moments.flip(); await wait(0.3, 'wall'); continue; } // ['flip']: flip the last card held
+    room.moments.touch(get(from)); await wait(0.4, 'wall');
+    if (to === undefined) continue; // [id]: one touch (two hands: lift, lift, then lend, lend)
+    if (how === 'rev') { room.moments.flip(); await wait(0.3, 'wall'); }
+    room.moments.touch(get(to)); await wait(0.4, 'wall');
+  }
   room.frozen && room.frozen.thaw('player');
 }
 async function playRoom(def) {
@@ -200,7 +206,7 @@ const s210 = {
 const sEnd = {
   id: 'end', title: 'End of the slice', bars: false,
   async run() {
-    const e = div('end ui', G.screen.game, '<small>End of the first slice</small><h2>Again Ramayana</h2><p>The cold open, the slip, Level 1 and the first room in Ayodhya.</p><p class="sub">Tap to play again</p>');
+    const e = div('end ui', G.screen.game, '<small>End of the preview</small><h2>Again Ramayana</h2><p>The whole story, start to finish, with placeholder art and no voices yet.</p><p class="sub">Tap to play again</p>');
     gsap.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.8 });
     placeholderTag(e, 'end card for the slice preview', 0.02, 0.92);
     onClear(() => e.remove());
@@ -208,4 +214,5 @@ const sEnd = {
   },
 };
 
-export default [s21, s22, s23, s24, s25, s26, s27, sRoom, sRoom2, sRoom3, sRoom4, s28, s29, s210, ...restored, sEnd];
+export { tower, WH, playRoom, roomShot, sEnd };
+export default [s21, s22, s23, s24, s25, s26, s27, sRoom, sRoom2, sRoom3, sRoom4, s28, s29, s210, ...restored];

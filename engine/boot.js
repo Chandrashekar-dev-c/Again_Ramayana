@@ -3,7 +3,7 @@ import { keepWorldSize } from './resize.js';
 import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
 import { makeScreen } from './screen.js';
-import { startLoop, attachWorld, TEST } from './clocks.js';
+import { startLoop, attachWorld, TEST, holdSteps } from './clocks.js';
 import { startInput } from './input.js';
 import { startDebug } from './debug.js';
 import { speechLayer } from './speech.js';
@@ -30,6 +30,7 @@ export async function boot(opts = {}) {
   const H = s.game.clientHeight;
   const w = new World(Bhava, s.world, { place: opts.place, time: opts.time ?? 17, pan: false, height: H, cache: true, quality: TEST ? 'high' : 'auto' });
   w.layers.clockEl.style.display = 'none';
+  if (TEST) testHooks(w);
   w.dayRun = false;
   attachWorld(w);
   keepWorldSize(w, s.game);
@@ -37,6 +38,13 @@ export async function boot(opts = {}) {
   return { ...s, Bhava, w, frontStage: front };
 }
 
+/** Test runs: everything that would run on real time is held to the stepped clock, so a picture taken N frames
+ *  into a shot is the same picture on every machine, however busy. */
+export function testHooks(w) {
+  const st = document.createElement('style'); st.textContent = '*,*::before,*::after{transition:none!important}'; document.head.appendChild(st); // CSS fades
+  const pb = w.prebake.bind(w); w.prebake = (...a) => holdSteps(pb(...a)); // painting ahead on a worker: the clock waits for it
+  const op = w._onPage.bind(w); w._onPage = (job) => { op(job); w._finish(job); }; // painting on the page: all at once, not a few ms a frame
+}
 /** A pink tag on screen that marks a placeholder, so friends know what to replace. */
 export function placeholderTag(host, text, x, y) {
   const t = document.createElement('div');

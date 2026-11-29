@@ -17,6 +17,14 @@ const PIECES = {
   awning: '<rect x="20" y="30" width="16" height="16" class="sq a"/><rect x="40" y="30" width="16" height="16" class="sq b"/><rect x="60" y="30" width="16" height="16" class="sq c"/>',
   // guests scatter away from a flame mark that stays alone
   guests: '<path d="M80,40 q-4,-8 0,-14 q4,6 0,14z" class="flame"/><circle cx="62" cy="40" r="3" class="g g1"/><circle cx="66" cy="46" r="3" class="g g2"/><circle cx="60" cy="48" r="3" class="g g3"/>',
+  // Chapter 2B: a dot walks off the path into the dark (and the picture cuts to static)
+  path: '<path d="M10,50 H60" class="lane"/><path d="M60,50 q10,-4 26,-22" class="lane dark"/><circle cx="0" cy="0" r="3" class="g walker"/><rect x="2" y="2" width="96" height="76" class="static"/>',
+  // villagers follow a voice down the wrong fork
+  fork: '<path d="M10,60 L50,40 L90,20 M50,40 L90,64" class="lane"/><circle cx="50" cy="40" r="3" class="g g1"/><circle cx="44" cy="44" r="3" class="g g2"/><circle cx="38" cy="47" r="3" class="g g3"/>',
+  // the ferry drifts off its rope, empty
+  ferry: '<path d="M2,52 h96" class="lane"/><path d="M30,48 v-10" class="lane"/><g class="piece drift"><rect x="-10" y="-3" width="20" height="6" rx="2"/></g>',
+  // the minions reach the camp, see one calm boy with a bow, and back away
+  camp: '<path d="M78,44 q-4,-10 0,-16 M82,30 v14" class="flame"/><circle cx="56" cy="40" r="3" class="g g1"/><circle cx="50" cy="44" r="3" class="g g2"/>',
   // two flags planted
   flags: '<path d="M30,60 v-26 l12,5 l-12,5" class="flag f1"/><path d="M66,60 v-26 l12,5 l-12,5" class="flag f2"/>',
 };

@@ -34,6 +34,7 @@ async function open(page, q, fresh) {
   const errors = [];
   p.on('pageerror', (e) => (errors.push(e.message), process.env.STACK && console.log(e.stack)));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  if (process.env.THROTTLE) await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.THROTTLE }); // to mimic a slow CI machine
   await p.goto(url(page, q));
   await p.waitForFunction(() => typeof window.__step === 'function');
   return { p, errors };
@@ -58,7 +59,14 @@ async function snap(p, name, budget = BUDGET.snapDiff) {
   const diff = new PNG({ width: a.width, height: a.height });
   const n = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold: 0.15 });
   const frac = n / (a.width * a.height);
-  if (frac > budget) { writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff)); return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
+  if (frac > budget) {
+    writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff));
+    // CI artifacts can't always be fetched, so the log also gets a rough map of where the pixels differ (32 x 9 cells)
+    const GX = 32, GY = 9, cell = Array(GX * GY).fill(0);
+    for (let y = 0; y < a.height; y++) for (let x = 0; x < a.width; x++) { const i = (y * a.width + x) * 4; if (diff.data[i] === 255 && diff.data[i + 1] === 0) cell[((y * GY / a.height) | 0) * GX + ((x * GX / a.width) | 0)]++; }
+    const per = (a.width / GX) * (a.height / GY);
+    console.log(`  where ${name} differs:\n` + Array.from({ length: GY }, (_, r) => '    |' + cell.slice(r * GX, r * GX + GX).map((c) => ' .:*#'[Math.min(4, Math.ceil((c / per) * 8))]).join('') + '|').join('\n'));
+    return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
   return `snapshot ${name} matches (${(frac * 100).toFixed(2)}% differ)`;
 }
 function fail(s) { fails.push(s); return 'FAIL ' + s; }
@@ -183,16 +191,50 @@ stretch('coldopen', '1A', '8A', { snaps: [['1C', 240], ['6A3', 150]] });
 stretch('slip', '8A', 'L0', { snaps: [['12', 200]] });
 stretch('level1', 'L0', 'A1', { snaps: [['L2', 420], ['L4', 300]] });
 stretch('again', 'A1', '2.1', { snaps: [['A4', 300]] });
-// the roof shots (2.4, 2.9) stack seven heads and a shimmering water strip: on CI they land 2 to 4% off the
+// the roof shots (2.4, 2.9) and the tower on a crag (K5) stack seven heads and a shimmering water strip: on CI they land 2 to 4% off the
 // local picture (1% locally run to run), so they get a looser budget than the rest
 const ROOF = 0.05;
 stretch('ch2a-market', '2.1', 'R2A1', { snaps: [['2.3', 60], ['2.4', 60, null, ROOF]] });
 stretch('room-cow', 'R2A1', 'R2A2', { snaps: [['R2A1', 240, 'window.__G.room && window.__G.room.stringEl']] });
 // Chapter 2A (Stage 3): every room solved both ways, the set piece, the restored episode and the cliffhanger
+const settled = '!window.__G.world._cutEl'; // a wipe or flash has finished
 const inRoom = (id) => `window.__G.room && window.__G.room.def.id === '${id}' && window.__G.room.stringEl`; // not the last room, still on screen under the wipe
 stretch('ch2a-rooms', 'R2A2', '2.9', { snaps: [['R2A2', 200, inRoom('R2A2')], ['R2A4', 200, inRoom('R2A4')], ['2.8', 300, inRoom('2.8')]] });
 stretch('ch2a-rooms-way2', 'R2A2', '2.9', { q: 'way=2' });
-stretch('ch2a-restored', '2.9', 'end', { snaps: [['2.9', 200, null, ROOF], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
+stretch('ch2a-restored', '2.9', 'B1', { snaps: [['2.9', 200, null, ROOF], ['2R3', 300], ['2.11', 150], ['2.13', 150]] });
+stretch('ch2b-court', 'B1', 'R2B1', { snaps: [['B3', 40], ['B4', 200, settled]] });
+stretch('ch2b-rooms', 'R2B1', 'BR1', { snaps: [['R2B1', 200, inRoom('R2B1')], ['R2B3', 200, inRoom('R2B3')], ['B9', 60, "!!(window.__G.world.figs || {}).minion"]] });
+stretch('ch2b-rooms-way2', 'R2B1', 'BR1', { q: 'way=2' });
+stretch('ch2b-restored', 'BR1', 'M1', { snaps: [['BR3', 300], ['BR6', 300]] });
+stretch('ch3-city', 'M1', 'R31', { snaps: [['M2', 200, settled], ['M5', 200]] });
+stretch('ch3-rooms', 'R31', 'MR1', { snaps: [['R31', 200, inRoom('R31')], ['R33', 200, inRoom('R33')]] });
+stretch('ch3-rooms-way2', 'R31', 'M7', { q: 'way=2' });
+stretch('ch3-restored', 'MR1', 'E1', { snaps: [['MR4', 300], ['MR7', 300]] });
+stretch('ch4-city', 'E1', 'R41', { snaps: [['E3', 60], ['E5', 200]] });
+stretch('ch4-rooms', 'R41', 'ER1', { snaps: [['R41', 200, inRoom('R41')], ['R44', 200, inRoom('R44')]] });
+stretch('ch4-rooms-way2', 'R41', 'E6', { q: 'way=2' });
+stretch('ch4-restored', 'ER1', 'P1', { snaps: [['ER4', 150, settled], ['ER6', 100, settled]] });
+stretch('ch5-city', 'P1', 'R51', { snaps: [['P3', 60], ['P5', 200]] });
+stretch('ch5-rooms', 'R51', 'PR1', { snaps: [['R51', 200, inRoom('R51')], ['R53', 200, inRoom('R53')]] });
+stretch('ch5-rooms-way2', 'R51', 'P6', { q: 'way=2' });
+stretch('ch5-restored', 'PR1', 'X1', { snaps: [['PR3', 150, settled], ['PR6', 150, settled]] });
+stretch('ch6-hut', 'X1', 'X7', { snaps: [['X2', 200], ['X5', 200]] });
+stretch('ch6-restored', 'X7', 'K1', { snaps: [['XR3', 120, settled], ['XR5', 360, settled]] });
+stretch('ch7-city', 'K1', 'R71', { snaps: [['K5', 60, null, ROOF], ['K7', 200]] });
+stretch('ch7-rooms', 'R71', 'KR1', { snaps: [['R71', 200, inRoom('R71')], ['R74', 200, inRoom('R74')]] });
+stretch('ch7-rooms-way2', 'R71', 'K8', { q: 'way=2' });
+stretch('ch7-restored', 'KR1', 'H1', { snaps: [['KR3', 150], ['KR4', 150]] });
+stretch('ch8-city', 'H1', 'R81', { snaps: [['H1', 200], ['H3', 200]] });
+stretch('ch8-rooms', 'R81', 'HR1', { snaps: [['R81', 200, inRoom('R81')], ['R84', 200, inRoom('R84')]] });
+stretch('ch8-rooms-way2', 'R81', 'H4', { q: 'way=2' });
+stretch('ch8-restored', 'HR1', 'S1', { snaps: [['HR4', 150], ['HR5', 150]] });
+stretch('ch9-city', 'S1', 'R91', { snaps: [['S1', 200], ['S5', 200]] });
+stretch('ch9-rooms', 'R91', 'SR1', { snaps: [['R92', 200, inRoom('R92')], ['R94', 200, inRoom('R94')]] });
+stretch('ch9-rooms-way2', 'R91', 'S6', { q: 'way=2' });
+stretch('ch9-restored', 'SR1', 'Z1', { snaps: [['SR2', 150], ['SR4', 200]] });
+stretch('ch10-city', 'Z1', 'R10', { snaps: [['Z3', 200], ['Z6', 200]] });
+stretch('ch10-stair', 'R10', 'ZR1', { snaps: [['Z8', 150]] });
+stretch('ch10-restored', 'ZR1', 'end', { snaps: [['ZR3', 200], ['ZR5', 150]] });
 TESTS['game:ch2a-tear'] = async () => {
   // leave the raider alone: his torch reaches the awning, the tear shows the strategist's map, and the room rewinds
   const { p, errors } = await open('game', 'at=R2A2&way=none');

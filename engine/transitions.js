@@ -8,12 +8,14 @@
 //   torn       torn watercolour: the old picture tears down the middle and the halves fall away
 //   palm       a palm leaf sweeps across, the new scene under it
 import { G, gsap, A_, div } from './game.js';
+import { holdSteps } from './clocks.js';
 
 const tw = (t, v) => A_(new Promise((r) => gsap.to(t, { ...v, onComplete: r })));
 const fromTo = (t, a, b) => A_(new Promise((r) => gsap.fromTo(t, a, { ...b, onComplete: r })));
 
 /** A picture of the frame as it is now: the painted layers and both figure stages, in one canvas over the game. */
-export async function snapshot() {
+export function snapshot() { return holdSteps(takeSnapshot()); } // the decode runs in real time: tests wait for it
+async function takeSnapshot() {
   const game = G.screen.game, W = game.clientWidth, H = game.clientHeight;
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.className = 'snap';
   const x = c.getContext('2d');

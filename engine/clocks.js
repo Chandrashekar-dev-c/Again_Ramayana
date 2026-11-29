@@ -21,8 +21,20 @@ export const TEST = typeof location !== 'undefined' && new URLSearchParams(locat
 export function attachWorld(w) { world = w; if (w) w.running = !clocks.frozen && !clocks.paused; }
 
 /** Advance every clock by dt seconds and run one frame. */
+/** Test mode: CSS animations (pulses, blinks, the hard cut's flash) run on the stepped clock too, not on real time. */
+function stepCss(dt) {
+  if (!document.getAnimations) return;
+  for (const a of document.getAnimations()) {
+    if (a.playState === 'finished' || !(a instanceof CSSAnimation)) continue;
+    if (a.playState !== 'paused') a.pause();
+    const end = a.effect && a.effect.getComputedTiming().endTime;
+    const t = (a.currentTime || 0) + dt * 1000;
+    if (end != null && isFinite(end) && t >= end) a.finish(); else a.currentTime = t;
+  }
+}
 export function step(dt) {
   clocks.frame++;
+  if (TEST) stepCss(dt);
   if (clocks.paused) return;
   clocks.wall += dt;
   clocks.story += dt;
@@ -35,11 +47,36 @@ export function step(dt) {
   }
 }
 
+const holding = new Set();
+if (TEST && typeof window !== "undefined") window.__holding = holding;
+/** Test mode: hold the stepped clock until this promise settles (see startLoop). Elsewhere it does nothing. */
+export function holdSteps(promise) {
+  if (!TEST || !promise || !promise.then) return promise;
+  holding.add(promise); const off = () => holding.delete(promise); promise.then(off, off);
+  return promise;
+}
 export function startLoop() {
   if (running) return;
   running = true;
   Bhava.frame.useOwnLoop(Bhava.gsap);
-  if (TEST) { window.__step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); return clocks.frame; }; return; }
+  if (TEST) {
+    // A place painting on a worker finishes in real time, however many frames the harness steps meanwhile, so a
+    // cut waiting for it would land on a different frame on a slower machine. While anything is held, the step
+    // waits (in real time, up to 10 s) instead of moving the story on, so every frame count is the same everywhere.
+    const frameWait = () => new Promise((r) => requestAnimationFrame(() => r()));
+    window.__step = (n = 1, dt = 1 / 60) => {
+      let i = 0;
+      const run = async () => {
+        const t0 = performance.now();
+        while (holding.size && performance.now() - t0 < 10000) await frameWait();
+        holding.clear();
+        return go();
+      };
+      const go = () => { for (; i < n; i++) { if (holding.size) return run(); step(dt); } return clocks.frame; };
+      return go();
+    };
+    return;
+  }
   lastNow = performance.now();
   const loop = (now) => {
     step(Math.min(0.1, (now - lastNow) / 1000));

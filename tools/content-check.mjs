@@ -15,6 +15,15 @@ export const FINISHED = {
   'level 1': /^L\d$/,
   again: /^A\d$/,
   'chapter 2A': /^(2\.\d+|2R\d|R2A\d[a-e]|H2A[a-e]|TR2A\d|BM2A|WE2A)$/,
+  'chapter 3': /^(M\d+|MR\d|R3\d[a-e]|H3[a-e]|TR3\d|BM3|WE3|GR3)$/,
+  'chapter 4': /^(E\d+|ER\d|R4\d[a-e]|H4[a-e]|TR4\d|BM4|WE4|GR4)$/,
+  'chapter 5': /^(P\d|PR\d|R5\d[a-e]|H5[a-e]|TR5\d|BM5|WE5|GR5)$/,
+  'chapter 6': /^(X\d+b?|XR\d|R6[a-e]|TR6\d?|BM6|WE6|GR6)$/,
+  'chapter 7': /^(K\d+|KR\d|R7\d[a-e]|H7[a-e]|TR7\d|BM7|WE7|GR7)$/,
+  'chapter 8': /^(H\d+|HR\d|R8\d[a-e]|H8[a-e]|TR8\d|BM8|WE8|GR8)$/,
+  'chapter 9': /^(S\d|SR\d|R9\d[a-e]|H9[a-e]|TR9\d|BM9|WE9|GR9)$/,
+  'chapter 10': /^(Z\d|ZR\d|R10[a-c]|TR10|BM10|WE10|GR10)$/,
+  'chapter 2B': /^(B\d+|BR\d|R2B\d[a-e]|H2B[a-e]|TR2B\d|BM2B|WE2B|GR2B)$/,
 };
 const EXTRA_IDS = new Set(['end', 'title']); // shots of our own that no board frame names
 

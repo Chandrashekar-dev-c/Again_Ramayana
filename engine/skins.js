@@ -5,6 +5,8 @@
 //   studio         3:  game-show spotlights and a scoreboard
 //   soap           4:  a daily-soap banner, and thunder on a dramatic beat (skin.beat())
 //   kitchen        5:  a cooking-show counter and a countdown
+//   runner         8:  an endless runner's distance counter and embers
+//   fighter        7:  a fighting game's health bars (SUGRIVA, VALI) and the round
 // setSkin(name) puts one on (taking off the last); setSkin(null) takes it off. A restored episode turns skins off.
 import { G, div, gsap, each } from './game.js';
 import { clocks } from './clocks.js';
@@ -27,9 +29,19 @@ export const SKINS = {
     return { set: (k, v) => { const b = el.querySelector('.' + k); if (b) { b.textContent = v; gsap.fromTo(b, { scale: 1.6 }, { scale: 1, duration: 0.4 }); } } };
   },
   soap: (el) => {
-    el.innerHTML = '<div class="sk-banner">Raghukul Ki Bahu <small>Episode 1,402</small></div><div class="sk-thunder"></div>';
+    el.innerHTML = '<div class="sk-banner">Raghukul Ki Bahu <small>Episode 4,512</small></div><div class="sk-thunder"></div>';
     const th = el.querySelector('.sk-thunder');
     return { beat: () => { cue('crack'); gsap.fromTo(th, { opacity: 0.9 }, { opacity: 0, duration: 0.5 }); gsap.fromTo(G.screen.cam, { scale: 1.06 }, { scale: 1, duration: 0.6 }); } };
+  },
+  fighter: (el) => { // the fighter head's versus screen (Chapter 7): two health bars and the round
+    el.innerHTML = '<div class="sk-hp l"><b>SUGRIVA</b><i><u class="a"></u></i></div><div class="sk-hp r"><b>VALI</b><i><u class="b"></u></i></div><div class="sk-round">ROUND 1</div>';
+    return { set: (k, v) => { const u = el.querySelector('.' + k); if (u) gsap.to(u, { width: Math.max(0, Math.min(100, v)) + '%', duration: 0.3 }); } };
+  },
+  runner: (el) => { // the speed head's endless runner (Chapter 8): a distance counter and embers collected
+    el.innerHTML = '<div class="sk-dist">0 m</div><div class="sk-embers">✦ <b>0</b></div>';
+    const d = el.querySelector('.sk-dist'), e = el.querySelector('.sk-embers b'); let m = 0, n = 0;
+    const stop = each((dt) => { if (!clocks.frozen) { m += dt * 9; d.textContent = Math.floor(m) + ' m'; } });
+    return { off: stop, ember: () => { n++; e.textContent = n; gsap.fromTo(e, { scale: 1.6 }, { scale: 1, duration: 0.3 }); } };
   },
   kitchen: (el) => {
     el.innerHTML = '<div class="sk-counter"></div><div class="sk-clock">03:00</div>';
