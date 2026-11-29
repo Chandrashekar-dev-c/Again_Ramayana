@@ -17,9 +17,9 @@ async function tx(mode, f) {
   const db = await open();
   return new Promise((res, rej) => { const t = db.transaction(STORE, mode); const q = f(t.objectStore(STORE)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); });
 }
-/** Save { shot, settings, ... } with the version and time. */
+/** Save { shot, settings, profile, ... } with the version and time. Fields not given keep their saved values. */
 export async function save(data) {
-  try { await tx('readwrite', (s) => s.put({ ...data, v: SAVE_VERSION, at: Date.now() }, SLOT)); return true; } catch (e) { return false; }
+  try { const old = (await load()) || {}; await tx('readwrite', (s) => s.put({ ...old, ...data, v: SAVE_VERSION, at: Date.now() }, SLOT)); return true; } catch (e) { return false; }
 }
 /** The saved game, or null. A save from a newer version is ignored rather than misread. */
 export async function load() {
