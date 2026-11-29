@@ -389,3 +389,4 @@ html[data-quality=low] .room-string .str{filter:none}
 .next-card.frost{background:#2a4a6a repeating-linear-gradient(45deg,transparent 0 8px,rgba(220,236,255,.25) 8px 10px);border-color:#dcecff;box-shadow:0 0 30px rgba(200,228,255,.8)}
 .special-banner{position:absolute;left:50%;top:5%;transform:translateX(-50%);z-index:6;padding:.2em 1em;font:700 2.4cqw Kalam,cursive;color:#fff;background:#c0392b;border:3px solid #fff3c0;border-radius:8px;text-align:center;box-shadow:0 4px 0 #6a1a12}
 .special-banner small{display:block;font:700 1.3cqw system-ui;letter-spacing:.2em;color:#ffe08a}
+.blank-page{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none}

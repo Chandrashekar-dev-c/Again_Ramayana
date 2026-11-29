@@ -227,3 +227,11 @@ person('shurpanakha', 'queen', { // Ravana's sister: tall, sharp, all in dark re
   palette: { skin: '#7a5a6a', skinShade: '#5a3a4a', hair: '#141010', lower: '#5a1828', upper: '#5a1828', drape: '#e8b23a' },
   parts: { headwear: 'none', hairBack: 'wild' }, jewellery: ['bangles', 'nosering'], personality: { mood: 'garva', tempo: 1.1 },
 }, C5);
+
+/* ───────────── Chapter 6: the abduction ───────────── */
+const C6 = { chapter: '6' };
+person('shabari', 'queen', { // very old, tiny, bright-eyed; a forest woman in bark-brown, a broom in her life for years
+  name: 'Shabari', body: { base: 'elder', headR: 18, shoulderW: 34, chestW: 30, waistW: 28, hipW: 30, posture: 16 },
+  palette: { skin: '#8a5a3a', skinShade: '#6a4228', hair: '#ece8e0', lower: '#7a5a3a', upper: '#7a5a3a', drape: '#9a7a4a' },
+  parts: { headwear: 'none', hairBack: 'bun', drape: 'shawl' }, jewellery: [], personality: { mood: 'harsha', tempo: 0.7 },
+}, C6);

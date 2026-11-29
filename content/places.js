@@ -467,3 +467,13 @@ definePlace('maricha-hermitage', {
   terrain: { points: [[0, 10], [0.66, 8], [0.72, -16], [1, -16]], surfaces: [[0, 0.7, 'sand']] },
   items: [{ type: 'palm', x: 0.1 }, { type: 'hut', x: 0.36, w: 160 }, { type: 'palm', x: 0.62 }],
 });
+
+/* ───────────── Chapter 6: the abduction (WE6: no weather; GR6: the clearing, kept plain) ───────────── */
+// XR5: Shabari's tiny hermitage, the path swept clean.
+definePlace('shabari-hermitage', {
+  kind: 'outdoor', palette: 'ashram', length: 1,
+  sky: { clouds: 0.2 },
+  background: [{ type: 'hills', color: '#a0a890', height: 160, parallax: 0.08, trees: true }],
+  terrain: { points: [[0, 12], [1, 12]], surfaces: [[0, 1, 'dirt']] },
+  items: [{ type: 'tree', x: 0.08, h: 380 }, { type: 'hut', x: 0.7, w: 140 }, { type: 'bush', x: 0.9 }, { type: 'flowers', x: 0.5 }],
+});
