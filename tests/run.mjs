@@ -96,6 +96,9 @@ TESTS['shell:input'] = async () => {
   // pause: an upright phone shows the rotate card and every clock stops
   const before = await p.evaluate(() => window.__step(1) && document.querySelector('#note').textContent);
   await p.setViewportSize({ width: 400, height: 800 });
+  // the orientation change reaches the page a moment later on some machines: wait for the card, then step
+  await p.waitForFunction(() => document.getElementById('rotate').classList.contains('on'), null, { timeout: 5000 }).catch(() => {});
+  const atCard = await p.evaluate(() => document.querySelector('#note').textContent);
   await p.evaluate(() => window.__step(120));
   const during = await p.evaluate(() => document.querySelector('#note').textContent);
   const card = await p.evaluate(() => document.getElementById('rotate').classList.contains('on'));
@@ -103,8 +106,8 @@ TESTS['shell:input'] = async () => {
   await p.waitForTimeout(400); // Bhava repaints after a resize on its own 200 ms real-time delay
   await p.evaluate(() => window.__step(120));
   const story = (t) => Number((t.match(/story ([\d.]+)/) || [])[1]);
-  lines.push(`rotate card ${card}, story clock ${story(before)} s then ${story(during)} s upright`);
-  if (!card || Math.abs(story(during) - story(before)) > 0.05) lines.push(fail('shell: upright phone did not pause the story clock'));
+  lines.push(`rotate card ${card}, story clock ${story(atCard)} s when the card showed, ${story(during)} s after 2 s upright`);
+  if (!card || Math.abs(story(during) - story(atCard)) > 0.05) lines.push(fail('shell: upright phone did not pause the story clock'));
   lines.push(await snap(p, 'shell'));
   if (errors.length) lines.push(fail('shell: page errors: ' + errors.slice(0, 3).join(' | ')));
   await p.close();
