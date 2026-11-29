@@ -1,0 +1,36 @@
+# Every push: check, build, run the tests, then publish the build as a preview page.
+#   a branch  -> https://chandrashekar-dev-c.github.io/Again_Ramayana/previews/<branch>/
+#   main      -> https://chandrashekar-dev-c.github.io/Again_Ramayana/        (the main game, approved merges only)
+name: build, test, preview
+on:
+  push:
+  pull_request:
+permissions:
+  contents: write
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/check.mjs
+      - run: node build.mjs
+        env: { BRANCH: "${{ github.head_ref || github.ref_name }}" }
+      - run: node tests/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-pictures, path: tests/out, if-no-files-found: ignore }
+      - name: publish preview
+        if: github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: dist
+          destination_dir: ${{ github.ref_name == 'main' && '.' || format('previews/{0}', github.ref_name) }}
+          keep_files: true

@@ -1,0 +1,147 @@
+// The test harness (F5). Runs every page headless in Chromium with a fixed seed and a fixed 1/60 s time step,
+// checks each page's own result, compares key frames with the pictures in tests/snapshots/, and checks frame
+// time and painted memory against budgets.
+//   node tests/run.mjs            run everything
+//   node tests/run.mjs --update   write new snapshot pictures (do this only when a change is meant)
+//   node tests/run.mjs spike:height   run one
+import { chromium } from 'playwright';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist'), snaps = join(root, 'tests/snapshots'), out = join(root, 'tests/out');
+mkdirSync(snaps, { recursive: true }); mkdirSync(out, { recursive: true });
+const UPDATE = process.argv.includes('--update');
+const ONLY = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const BUDGET = { workMs: 12, memoryMB: 400, snapDiff: 0.02 }; // desktop headless; the phone pass (V15) sets the real ones
+
+const fails = [];
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
+await ctx.addInitScript(() => {
+  // seed Math.random before any module runs, so every run paints the same frames
+  let a = 1;
+  Math.random = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+});
+
+const url = (page, q) => pathToFileURL(join(dist, page + '.html')).href + '?test=1&seed=1' + (q ? '&' + q : '');
+async function open(page, q) {
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await p.goto(url(page, q));
+  await p.waitForFunction(() => typeof window.__step === 'function');
+  return { p, errors };
+}
+// step the game until cond() is true in the page, letting real time pass a little for bake workers
+async function stepUntil(p, cond, maxFrames = 60 * 30) {
+  for (let f = 0; f < maxFrames; f += 10) {
+    await p.evaluate(() => window.__step(10));
+    if (await p.evaluate(cond)) return true;
+    if (f % 120 === 0) await p.waitForTimeout(5);
+  }
+  return false;
+}
+async function snap(p, name) {
+  // system-font text (notes, placeholder tags, debug bar) differs between machines, so it is hidden for the picture
+  const buf = await p.screenshot({ style: '#note,.ph-tag,#dbg{visibility:hidden!important}' });
+  writeFileSync(join(out, name + '.png'), buf);
+  const ref = join(snaps, name + '.png');
+  if (UPDATE || !existsSync(ref)) { writeFileSync(ref, buf); return `snapshot ${name} written`; }
+  const a = PNG.sync.read(readFileSync(ref)), b = PNG.sync.read(buf);
+  if (a.width !== b.width || a.height !== b.height) return fail(`${name}: snapshot size changed`);
+  const diff = new PNG({ width: a.width, height: a.height });
+  const n = pixelmatch(a.data, b.data, diff.data, a.width, a.height, { threshold: 0.15 });
+  const frac = n / (a.width * a.height);
+  if (frac > BUDGET.snapDiff) { writeFileSync(join(out, name + '.diff.png'), PNG.sync.write(diff)); return fail(`${name}: ${(frac * 100).toFixed(1)}% of pixels differ from the snapshot`); }
+  return `snapshot ${name} matches (${(frac * 100).toFixed(2)}% differ)`;
+}
+function fail(s) { fails.push(s); return 'FAIL ' + s; }
+
+const TESTS = {};
+for (const c of ['freeze', 'height', 'mouth', 'frozen-render', 'memory']) {
+  TESTS['spike:' + c] = async () => {
+    const { p, errors } = await open('spike', 'case=' + c);
+    const ok = await stepUntil(p, () => window.__spike && window.__spike.done);
+    const r = await p.evaluate(() => window.__spike);
+    const stats = await p.evaluate(() => ({ work: window.__bhavaStats?.() }));
+    const lines = [...(r?.notes || [])];
+    if (!ok) lines.push(fail(`spike ${c}: did not finish`));
+    else if (!r.pass) lines.push(fail(`spike ${c}: ${r.notes.join(' | ')}`));
+    if (r?.memory && r.memory.two > BUDGET.memoryMB) lines.push(fail(`spike memory: ${r.memory.two} MB over ${BUDGET.memoryMB} MB`));
+    lines.push(await snap(p, 'spike-' + c));
+    if (errors.length) lines.push(fail(`spike ${c}: page errors: ${errors.slice(0, 3).join(' | ')}`));
+    void stats;
+    await p.close();
+    return lines;
+  };
+}
+TESTS['shell:input'] = async () => {
+  const { p, errors } = await open('shell');
+  await p.evaluate(() => window.__step(30));
+  const box = await p.locator('#game').boundingBox();
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  const lines = [];
+  await p.mouse.move(cx, cy); await p.mouse.down(); await p.evaluate(() => window.__step(5)); await p.mouse.up();
+  await p.mouse.move(cx, cy); await p.mouse.down(); await p.evaluate(() => window.__step(30)); await p.mouse.up();
+  await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx + 80, cy, { steps: 4 }); await p.mouse.up();
+  await p.evaluate(() => window.__step(60 * 9));
+  const s = await p.evaluate(() => window.__shell);
+  lines.push(`tap ${s.tap}, hold ${s.hold}/${s.holdend}, drag ${s.dragstart}/${s.dragend}, idle ${s.idle}`);
+  if (!(s.tap === 1 && s.hold === 1 && s.holdend === 1 && s.dragstart === 1 && s.dragend === 1 && s.idle >= 1)) lines.push(fail('shell: gestures not recognised as expected'));
+  // pause: an upright phone shows the rotate card and every clock stops
+  const before = await p.evaluate(() => window.__step(1) && document.querySelector('#note').textContent);
+  await p.setViewportSize({ width: 400, height: 800 });
+  // the orientation change reaches the page a moment later on some machines: wait for the card, then step
+  await p.waitForFunction(() => document.getElementById('rotate').classList.contains('on'), null, { timeout: 5000 }).catch(() => {});
+  const atCard = await p.evaluate(() => document.querySelector('#note').textContent);
+  await p.evaluate(() => window.__step(120));
+  const during = await p.evaluate(() => document.querySelector('#note').textContent);
+  const card = await p.evaluate(() => document.getElementById('rotate').classList.contains('on'));
+  await p.setViewportSize({ width: 960, height: 540 });
+  await p.waitForTimeout(400); // Bhava repaints after a resize on its own 200 ms real-time delay
+  await p.evaluate(() => window.__step(120));
+  const story = (t) => Number((t.match(/story ([\d.]+)/) || [])[1]);
+  lines.push(`rotate card ${card}, story clock ${story(atCard)} s when the card showed, ${story(during)} s after 2 s upright`);
+  if (!card || Math.abs(story(during) - story(atCard)) > 0.05) lines.push(fail('shell: upright phone did not pause the story clock'));
+  lines.push(await snap(p, 'shell'));
+  if (errors.length) lines.push(fail('shell: page errors: ' + errors.slice(0, 3).join(' | ')));
+  await p.close();
+  return lines;
+};
+TESTS['layout:late-frame'] = async () => {
+  // Regression for the blank screen in the Stage 0 preview: the page opens before its frame has a size (as inside
+  // the preview viewer), then gets one. The World must wait and then fill the frame.
+  const p = await ctx.newPage();
+  await p.setViewportSize({ width: 300, height: 1 });
+  await p.goto(url('spike', 'case=height'));
+  await p.waitForTimeout(300);
+  await p.setViewportSize({ width: 960, height: 540 });
+  await p.waitForFunction(() => typeof window.__step === 'function');
+  await p.evaluate(() => window.__step(30));
+  const r = await p.evaluate(() => { const g = document.getElementById('game'), c = document.querySelector('#world canvas'); return { g: g.clientHeight, c: c ? c.clientHeight : 0 }; });
+  await p.close();
+  return [Math.abs(r.g - r.c) <= 1 ? `world canvas ${r.c} px high fills the ${r.g} px frame` : fail(`layout: world canvas ${r.c} px high in a ${r.g} px frame`)];
+};
+TESTS['speed:spike-freeze'] = async () => {
+  // frame cost with a painted place, Ravana walking and Narada live; desktop headless, so only a guard rail
+  const { p } = await open('spike', 'case=freeze');
+  await p.evaluate(() => window.__step(60));
+  const t = await p.evaluate(() => { const a = performance.now(); window.__step(120); return (performance.now() - a) / 120; });
+  await p.close();
+  return [t > BUDGET.workMs ? fail(`speed: ${t.toFixed(1)} ms a frame, budget ${BUDGET.workMs}`) : `speed: ${t.toFixed(1)} ms a frame (budget ${BUDGET.workMs} ms, desktop)`];
+};
+
+for (const [name, run] of Object.entries(TESTS)) {
+  if (ONLY && name !== ONLY) continue;
+  let lines;
+  try { lines = await run(); } catch (e) { lines = [fail(`${name}: ${e.message}`)]; }
+  console.log(`\n${name}\n  ` + lines.join('\n  '));
+}
+await browser.close();
+console.log(fails.length ? `\n${fails.length} failed:\n  ` + fails.join('\n  ') : '\nall tests passed');
+process.exit(fails.length ? 1 : 0);
