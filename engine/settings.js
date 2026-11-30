@@ -7,9 +7,10 @@ import { save, load } from './save.js';
 import { setBlend } from './lines.js';
 import { quality } from './quality.js';
 import { TEST, holdSteps } from './clocks.js';
+import { dev } from './dev.js';
 
 const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const S = { textSize: 'm', captions: false, reducedMotion: reduce, language: 'en', quality: 'auto' };
+export const S = { textSize: 'm', captions: false, reducedMotion: reduce, language: 'en', quality: 'auto', dev: false };
 const SIZES = { s: 0.9, m: 1, l: 1.2, xl: 1.4 };
 
 /* ---------- K3: language blends. English is in the game; each blend is its own small download. ---------- */
@@ -54,6 +55,7 @@ export function applySettings() {
   if (g) g.classList.toggle('reduced-motion', !!S.reducedMotion);
   if (!TEST) quality.set(S.quality);
   applyMix(); // volumes and mute, from the saved settings or a slider
+  dev.on = !!S.dev;
 }
 /** Load the saved settings and put them into effect (at boot). */
 export async function loadSettings() {
@@ -82,7 +84,8 @@ export function settingsHTML() {
     <label>Picture <select data-k="quality">${opt('auto', S.quality, 'Automatic')}${opt('high', S.quality, 'High')}${opt('medium', S.quality, 'Medium')}${opt('low', S.quality, 'Low (older phones)')}</select></label>
     <label class="row"><input type="checkbox" data-k="captions" ${S.captions ? 'checked' : ''}> Captions for sounds</label>
     <label class="row"><input type="checkbox" data-k="reducedMotion" ${S.reducedMotion ? 'checked' : ''}> Reduce motion</label>
-    <label class="row"><input type="checkbox" data-k="mute" ${mix.muted ? 'checked' : ''}> Mute everything</label>`;
+    <label class="row"><input type="checkbox" data-k="mute" ${mix.muted ? 'checked' : ''}> Mute everything</label>
+    <label class="row dev-row"><input type="checkbox" data-k="dev" ${S.dev ? 'checked' : ''}> Dev mode (open every chapter, jump to any shot, S skips)</label>`;
 }
 /** Wire a panel's inputs. */
 export function wireSettings(el) {

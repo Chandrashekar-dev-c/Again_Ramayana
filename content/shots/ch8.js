@@ -101,7 +101,7 @@ const sH5 = {
 const sR3 = run(R83, 'Room: the gap with a lamp');
 const sR4 = run(R84, 'Room: one second');
 const sH4 = {
-  id: 'H4', title: 'Set piece: the rooftop chase', place: 'lanka-roofs', time: 22, kind: 'gameplay', enter: 'fade',
+  id: 'H4', title: 'Set piece: the rooftop chase', place: 'lanka-roofs', time: 22, kind: 'gameplay', enter: 'torn',
   async setup() { runner(); },
   async run() {
     const close = effect('strings'); await wait(1); close(); // strings glow along the roof edges
@@ -113,7 +113,7 @@ const sH4 = {
   },
 };
 const sH6 = {
-  id: 'H6', title: '"Why does the track end?"', place: 'lanka-roofs', time: 23, kind: 'cinematic', enter: 'wipe',
+  id: 'H6', title: '"Why does the track end?"', place: 'lanka-roofs', time: 23, kind: 'cinematic', enter: 'whip-pan',
   async run() {
     runner();
     const n = cast('narada', X(0.3), { face: 1 }); carryVeena(n);
@@ -130,7 +130,7 @@ const sH6 = {
 
 /* ---------- the Ramayana, restored (HR1 to HR8) ---------- */
 const sHR1 = {
-  id: 'HR1', title: 'The leaf: one line', place: 'mahendra', time: 7, kind: 'restored', enter: 'fade',
+  id: 'HR1', title: 'The leaf: one line', place: 'mahendra', time: 7, kind: 'restored', enter: 'palm',
   async run() {
     setSkin(null);
     tagged('Palm leaf: drawn placeholder');
@@ -144,7 +144,7 @@ const sHR1 = {
   },
 };
 const sHR2 = {
-  id: 'HR2', title: 'Surasa', place: 'mid-ocean', time: 12, kind: 'restored', enter: 'fade',
+  id: 'HR2', title: 'Surasa', place: 'mid-ocean', time: 12, kind: 'restored', enter: 'ripple',
   async run() {
     const s = cast('surasa', X(0.6), { face: -1, scale: 1.6 }); // she rises with her mouth open
     const h = cast('hanuman', X(0.36), { face: 1 }); setLift(h, 160);

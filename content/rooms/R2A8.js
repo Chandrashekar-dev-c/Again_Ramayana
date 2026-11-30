@@ -15,7 +15,7 @@ const FIRE = 0.88;
 /** A purple stampede: a few drawn bulls running as one, painted on by the head. */
 function stampede() {
   const g = svgEl('g', { class: 'ph-stampede' }, G.under);
-  for (const [dx, dy, s] of [[0, 0, 1], [-70, -8, 0.85], [-130, 4, 0.9], [-40, -20, 0.7]]) {
+  for (const [dx, dy, s] of [[95, 0, 1], [25, -10, 0.85], [-40, 4, 0.9], [165, -16, 0.75]]) { // spread along the lane, clear of Narada's feet
     const b = svgEl('g', { transform: `translate(${dx},${dy}) scale(${s})` }, g);
     svgEl('ellipse', { cx: 0, cy: -40, rx: 46, ry: 24, fill: '#7a5a9a', ...INK }, b);
     svgEl('path', { d: 'M40,-50 q22,-4 26,10 q-10,10 -26,4 z M50,-60 q4,-14 14,-14', fill: '#7a5a9a', ...INK }, b);
@@ -34,7 +34,7 @@ function wave(n) {
     build(R) {
       const X = (f) => f * G.W, gy = (x) => G.world.groundAt(x), s = R.state;
       skin() && skin().set && skin().set('w', n);
-      s.raiders = [0.56, 0.62].map((f, i) => { const r = cast('raider', X(f), { face: 1, key: 'raider' + i }); r.motion.walk = 1; r.feel('raudra', 0.5); return r; });
+      s.raiders = [0.48, 0.62].map((f, i) => { const r = cast('raider', X(f), { face: 1, key: 'raider' + i, scale: i ? 0.94 : 1 }); r.motion.walk = 1; r.motion.step = i * 0.7; r.feel('raudra', 0.5); return r; }); // out of step and not quite the same size, so they read as two
       s.torches = s.raiders.map((r) => torch(r, { purple: true }));
       s.torches.forEach((t) => (t.k = 0.4));
       s.raidersT = R.thing({ id: 'raiders', name: 'the raiders', fig: s.raiders[0], w: 160, h: 170, moments: [{ tag: 'heat', purple: true }],
@@ -73,7 +73,7 @@ function wave(n) {
     take(R) { const s = R.state; return { xs: s.raiders.map((r) => r.x), sx: s.st.x }; },
     give(R, st) {
       const s = R.state, X = (f) => f * G.W;
-      s.raiders.forEach((r, i) => { r.x = Math.min(st ? st.xs[i] : X(0.56 + i * 0.06), X(0.66 + i * 0.06)); r.motion.walk = 1; });
+      s.raiders.forEach((r, i) => { r.x = Math.min(st ? st.xs[i] : X(0.48 + i * 0.14), X(0.6 + i * 0.12)); r.motion.walk = 1; });
       if (n === 1) { s.st.x = Math.min(st ? st.sx : X(0.3), X(0.4)); s.st.draw(); }
       s.torches.forEach((t) => t.relight());
       s.pushed = false;

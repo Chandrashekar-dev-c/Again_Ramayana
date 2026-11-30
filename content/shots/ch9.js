@@ -79,7 +79,7 @@ const sS3 = {
   },
 };
 const sS4 = {
-  id: 'S4', title: 'Ocean closed for lunch', place: 'southern-shore', time: 12, kind: 'cinematic', enter: 'fade',
+  id: 'S4', title: 'Ocean closed for lunch', place: 'southern-shore', time: 12, kind: 'cinematic', enter: 'torn',
   async run() {
     camReset();
     const parts = office(); gsap.from(parts.slice(0, 2), { y: '+=140', duration: 0.6, stagger: 0.3, ease: 'back.out' }); cue('slam'); // counters rise out of the sand
@@ -119,7 +119,7 @@ const sS6 = {
   },
 };
 const sS7 = {
-  id: 'S7', title: '"The applicant has escalated."', place: 'southern-shore', time: 15, kind: 'cinematic', enter: 'wipe',
+  id: 'S7', title: '"The applicant has escalated."', place: 'southern-shore', time: 15, kind: 'cinematic', enter: 'whip-pan',
   async run() {
     const parts = office();
     const rama = cast('rama', X(0.5), { face: 1 }); rama.pose('point', { duration: 0.8 }); // he raises his bow at the water's edge
@@ -136,7 +136,7 @@ const sS7 = {
 
 /* ---------- the Ramayana, restored (SR1 to SR8) ---------- */
 const sSR1 = {
-  id: 'SR1', title: 'The leaf: a coastline', place: 'tamasa', time: 9, kind: 'restored', enter: 'fade',
+  id: 'SR1', title: 'The leaf: a coastline', place: 'tamasa', time: 9, kind: 'restored', enter: 'palm',
   async run() {
     tagged('Palm leaf: drawn placeholder');
     const l = leaf(), ink = l.querySelector('.ink');
@@ -174,7 +174,7 @@ const sSR3 = {
   },
 };
 const sSR4 = {
-  id: 'SR4', title: 'The ocean answers', place: 'southern-shore', time: 6, kind: 'restored', enter: 'fade',
+  id: 'SR4', title: 'The ocean answers', place: 'southern-shore', time: 6, kind: 'restored', enter: 'ripple',
   async run() {
     const rama = cast('rama', X(0.5), { face: 1 }); rama.feel('dhriti', 0.6);
     await wait(1.4); // three days in a dissolve

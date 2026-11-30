@@ -28,8 +28,8 @@ const keep = (el) => (onClear(() => el.remove()), el);
 function ravanas({ young = 0.2, old = 0.7 } = {}) {
   const y = cast('ravana', X(young), { face: 1, key: 'young', scale: 0.9 });
   y.root.style.filter = 'sepia(.7) saturate(1.6) hue-rotate(-12deg)'; // the disguise
-  const staff = keep(svgEl('path', { d: '', ...INK, 'stroke-width': 4 }, G.over));
-  const stop = each(() => staff.setAttribute('d', `M${y.x + 26},${y.y} v-220`)); onClear(stop);
+  const staff = keep(svgEl('path', { d: '', ...INK, 'stroke-width': 4 }, G.under)); // behind him, in the far hand: it never cuts across an arm
+  const stop = each(() => staff.setAttribute('d', `M${y.x + 34},${y.y} v-220`)); onClear(stop);
   const o = cast('ravana', X(old), { face: -1, key: 'old', scale: 0.9 });
   o.root.style.filter = 'grayscale(.55) brightness(.85)'; carryVeena(o); // worn, Mahati in his arms
   tagged('Both Ravanas: procedural stand-ins (the disguise and the age are tints for now)');
@@ -118,7 +118,7 @@ const sX2 = {
     const stop = loop('wind'); onClear(stop);
     cast('sita', X(0.42), { face: 1 });
     const { y, o } = ravanas({ young: 0.18, old: 0.3 });
-    await shot([y, o], { size: 0.85, aim: 'body', at: [0.46, 0.52] });
+    await shot([y, o], { size: 0.7, aim: 'body', at: [0.46, 0.6] }); // room above the crowns for the speech
     o.pose('give', { duration: 0.6 }); // a hand on the younger one's chest
     o.feel('karuna', 0.8); await line('X2.1', o);
     y.feel('amarsha', 0.8); await line('X2.2', y);

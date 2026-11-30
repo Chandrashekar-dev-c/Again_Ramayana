@@ -137,7 +137,7 @@ const sB5 = {
   },
 };
 const sB6 = {
-  id: 'B6', title: "The mimic's pitch", place: 'horror-forest', time: 21, kind: 'dialogue', enter: 'wipe',
+  id: 'B6', title: "The mimic's pitch", place: 'horror-forest', time: 21, kind: 'dialogue', enter: 'torn',
   async run() {
     const { r, heads } = tower();
     await shot(r, { size: 1.3, aim: 'head', at: [0.62, 0.4] });
@@ -185,7 +185,7 @@ const sB8 = {
   },
 };
 const sB9 = {
-  id: 'B9', title: '"That one is not ours."', place: 'horror-forest', time: 23, kind: 'cinematic', enter: 'wipe',
+  id: 'B9', title: '"That one is not ours."', place: 'horror-forest', time: 23, kind: 'cinematic', enter: 'whip-pan',
   async run() {
     G.worldEl.classList.add('found-footage'); if (!skin()) setSkin('footage');
     const mn = cast('minion', X(0.5), { face: 1 });
@@ -212,7 +212,7 @@ const sB9 = {
 /* ---------- the Ramayana, restored (BR1 to BR7): no skin, no effects; the telling strip carries it ---------- */
 const grey = (on, over = 0) => gsap.to(G.worldEl, { filter: on ? 'grayscale(1) brightness(.92)' : 'grayscale(0) brightness(1)', duration: over });
 const sBR1 = {
-  id: 'BR1', title: 'The leaf: a dead forest', place: 'tataka-forest', time: 15, kind: 'restored', enter: 'fade',
+  id: 'BR1', title: 'The leaf: a dead forest', place: 'tataka-forest', time: 15, kind: 'restored', enter: 'palm',
   async run() {
     setSkin(null); grey(true);
     tagged('Palm leaf: drawn placeholder');

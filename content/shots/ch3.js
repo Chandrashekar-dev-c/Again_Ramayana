@@ -83,7 +83,7 @@ const sM3 = {
   },
 };
 const sM4 = {
-  id: 'M4', title: 'Ravana in the crowd', place: 'mithila-studio', time: 19.5, kind: 'dialogue', enter: 'wipe',
+  id: 'M4', title: 'Ravana in the crowd', place: 'mithila-studio', time: 19.5, kind: 'dialogue', enter: 'torn',
   async run() {
     const { r, heads } = tower();
     r.root.style.filter = 'brightness(.7)'; // hooded, heads tucked away badly
@@ -145,7 +145,7 @@ const sM7 = {
   },
 };
 const sM8 = {
-  id: 'M8', title: '"We will be right back."', place: 'mithila-studio', time: 20.5, kind: 'cinematic', enter: 'wipe',
+  id: 'M8', title: '"We will be right back."', place: 'mithila-studio', time: 20.5, kind: 'cinematic', enter: 'whip-pan',
   async run() {
     const { scr } = studio();
     const lights = div('spots', G.screen.game, '<i></i><i></i><i></i><i></i>'); onClear(() => lights.remove());
@@ -163,7 +163,7 @@ const sM8 = {
 
 /* ---------- the Ramayana, restored (MR1 to MR8) ---------- */
 const sMR1 = {
-  id: 'MR1', title: 'The leaf: the court', place: 'mithila-court', time: 11, kind: 'restored', enter: 'fade',
+  id: 'MR1', title: 'The leaf: the court', place: 'mithila-court', time: 11, kind: 'restored', enter: 'palm',
   async run() {
     setSkin(null);
     tagged('Palm leaf and the bow on its cart: drawn placeholders');

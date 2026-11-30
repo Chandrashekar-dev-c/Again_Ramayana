@@ -30,7 +30,7 @@ export function leaf() {
   return l;
 }
 const s2R1 = {
-  id: '2R1', title: 'The leaf', place: 'tamasa', time: 6.4, kind: 'restored', enter: 'fade',
+  id: '2R1', title: 'The leaf', place: 'tamasa', time: 6.4, kind: 'restored', enter: 'palm',
   async run() {
     tagged('Palm leaf: drawn placeholder');
     const l = leaf(), ink = l.querySelector('.ink');

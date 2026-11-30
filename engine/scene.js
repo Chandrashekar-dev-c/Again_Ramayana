@@ -88,7 +88,7 @@ export function toPlayer(f) { f.turnTo(0); f.follow(() => ({ x: f.x, y: f.headPo
 export function fromPlayer(f) { f.angleMode = 'auto'; f.lookAhead(); }
 
 /** Mahati in a hand, tilted over the shoulder (the 'veena' prop from cast/cast.js). */
-export function carryVeena(fig, { angle = -62, dx = -6, dy = 2, hand = 0 } = {}) {
+export function carryVeena(fig, { angle = -45, dx = -6, dy = 26, hand = 0 } = {}) {
   const p = fig.hold('veena', { hand });
   const inner = p.inner;
   const cfg = { angle, dx, dy };
