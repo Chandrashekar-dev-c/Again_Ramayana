@@ -17,10 +17,10 @@ export function unlock() {
   if (!AC) return;
   ctx = new AC();
   master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-  // a short synthetic room, built at a quarter of the rate (the tail is soft noise: nobody hears the difference)
-  // so the first tap stays cheap on a slow phone
+  // a short synthetic room: 1.4 s at the context's rate (a convolver refuses any other rate), with a cheap cube for
+  // the decay instead of Math.pow, so the first tap stays light on a slow phone
   rev = ctx.createConvolver();
-  const sr = Math.round(ctx.sampleRate / 4), len = Math.round(sr * 1.8), b = ctx.createBuffer(2, len, sr);
+  const sr = ctx.sampleRate, len = Math.round(sr * 1.4), b = ctx.createBuffer(2, len, sr);
   for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) { const k = 1 - i / len; d[i] = (rnd() * 2 - 1) * k * k * k; } }
   rev.buffer = b;
   const revGain = ctx.createGain(); revGain.gain.value = 0.28; rev.connect(revGain).connect(master);
