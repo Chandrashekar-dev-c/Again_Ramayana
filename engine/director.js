@@ -13,7 +13,8 @@ import { G, Abort } from './game.js';
 import { setPlace, prebake, cinema, clearScene } from './scene.js';
 import { clearSpeech } from './speech.js';
 import { wait as clockWait, clocks } from './clocks.js';
-import { debugButton, debugLine } from './debug.js';
+import { debugButton, debugLine, DEBUG, typing } from './debug.js';
+import { endFreeze } from './freeze.js';
 import { enterKind, exitKind } from './kinds.js';
 import { transition } from './transitions.js';
 
@@ -25,14 +26,16 @@ export class Director {
     debugButton('◀ shot', () => this.jump(Math.max(0, this.i - 1)));
     debugButton('skip ▶', () => this.skip());
     debugButton('shots…', () => this.picker());
-    addEventListener('keydown', (e) => { if (e.key === 's' || e.key === 'S') this.skip(); });
+    if (DEBUG) addEventListener('keydown', (e) => { if ((e.key === 's' || e.key === 'S') && !typing(e)) this.skip(); }); // a preview tool only: never on the public page, never while typing a save code
   }
   /** Start at a shot index or id. */
   play(at = 0) { this.jump(typeof at === 'string' ? (this.index.get(at) ?? 0) : at); }
   skip() { if (this.i + 1 < this.shots.length) this.jump(this.i + 1); }
-  async jump(i) {
+  async jump(i, next = false) { // next: the story moving on by itself, not a skip, a jump back or a restart
     G.run++; // stops whatever was running
     clearSpeech();
+    if (!next) endFreeze(); // a skip or restart mid-freeze must never leave the world stopped. Scripted freezes that
+    // run across shots (the cold open's hanging drop) carry on when the story moves on by itself.
     if (this.cur) { exitKind(this.cur); this.cur = null; }
     if (this.gate) i = this.gate(i);
     const my = G.run;
@@ -50,12 +53,12 @@ export class Director {
       if (shot.prebake) prebake(shot.prebake);
       if (shot.run) await shot.run(this.ctx(shot));
       if (my !== G.run) return;
-      if (i + 1 < this.shots.length) this.jump(i + 1);
+      if (i + 1 < this.shots.length) this.jump(i + 1, true);
       else { this.onEnd && this.onEnd(); }
     } catch (e) {
       if (e && e.abort) return; // skipped or jumped: the next shot is already starting
       console.error(`shot ${shot.id}:`, e);
-      if (my === G.run && i + 1 < this.shots.length) this.jump(i + 1); // a broken shot never stops the game
+      if (my === G.run && i + 1 < this.shots.length) this.jump(i + 1, true); // a broken shot never stops the game
     }
   }
   async enter(shot, my) {

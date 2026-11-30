@@ -5,6 +5,7 @@
 //   idle:  no input for idle seconds (default 8, wall clock), once per quiet spell
 // Space or Enter is a tap; holding Space is a hold. Points are fractions of the 16:9 frame.
 import { clocks, onFrame } from './clocks.js';
+import { typing } from './debug.js';
 
 const subs = {};
 export function on(evt, f) { (subs[evt] ||= new Set()).add(f); return () => subs[evt].delete(f); }
@@ -54,12 +55,12 @@ export function startInput(el) {
   el.addEventListener('pointerup', up);
   el.addEventListener('pointercancel', (e) => { if (input.down && input.down.mode === 'hold') emit('holdend', pt(e)); input.down = null; });
   addEventListener('keydown', (e) => {
-    if (e.repeat || !input.enabled) return;
+    if (e.repeat || !input.enabled || typing(e)) return; // Space and Enter in the save-code box type, they don't tap
     if (e.key === ' ' || e.key === 'Enter') { mark(); input.down = { key: e.key, t0: clocks.wall, mode: 'press', last: { x: 0.5, y: 0.5 } }; e.preventDefault(); }
   });
   addEventListener('keyup', (e) => {
     const d = input.down;
-    if (!d || d.key !== e.key) return;
+    if (!d || d.key !== e.key || typing(e)) return;
     input.down = null;
     emit(d.mode === 'hold' ? 'holdend' : 'tap', d.last);
   });
