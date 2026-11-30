@@ -299,6 +299,18 @@ export function* bakePlaceSteps(w) {
         g.scale(ctx.S, ctx.S);
         g.translate(-ix, -ctx.GY);
       }
+      // Again Ramayana patch: an outdoor wall stops at the ground. Its base is painted at the flat ground line,
+      // which on a slope runs below the terrain and showed through it as a band.
+      if (it.type === 'wall' && pl.kind !== 'indoor') {
+        const x0 = it.x0 != null ? w.X(it.x0) : 0, x1 = it.x1 != null ? w.X(it.x1) : WW;
+        g.beginPath();
+        g.moveTo(x0 - 2, -1000);
+        for (let x = x0 - 2; x < x1 + 2; x += 12) g.lineTo(x, terrain.groundAt(x) + 8);
+        g.lineTo(x1 + 2, terrain.groundAt(x1 + 2) + 8);
+        g.lineTo(x1 + 2, -1000);
+        g.closePath();
+        g.clip();
+      }
       def.paint(g, it, ctx);
       g.restore();
     }

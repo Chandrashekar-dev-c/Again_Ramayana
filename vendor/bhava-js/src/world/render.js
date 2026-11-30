@@ -577,7 +577,15 @@ export class Renderer {
       }
       for (const w of geo.walls) {
         g.fillStyle = mix(amb, ambIn, 0.35);
-        g.fillRect(w.x0, w.top, w.x1 - w.x0, H + 400 - w.top);
+        // Again Ramayana patch: an outdoor wall's shade stops at the ground in front of it. It ran to the bottom
+        // of the frame, so on a slope the ground under a wall was tinted as a band.
+        g.beginPath();
+        g.moveTo(w.x0, w.top);
+        g.lineTo(w.x1, w.top);
+        for (let x = w.x1; x > w.x0; x -= 12) g.lineTo(x, world.terrain.groundAt(x) + 8);
+        g.lineTo(w.x0, world.terrain.groundAt(w.x0) + 8);
+        g.closePath();
+        g.fill();
         g.fillStyle = amb;
         for (const o of geo.openings) {
           archPath(g, o.x, o.top, o.w, o.bottom);

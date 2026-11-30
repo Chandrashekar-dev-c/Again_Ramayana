@@ -44,7 +44,7 @@ export default {
     // the cow across the top of the lane
     const cx = X(0.07);
     s.cowEl = drawCow(cx, gy(cx));
-    R.thing({ id: 'cow', name: 'the cow', x: cx, y: gy(cx) - 40, w: 150, h: 70, moments: [{ tag: 'stillness' }] });
+    R.thing({ id: 'cow', name: 'the cow', x: cx, y: gy(cx) - 40, w: 150, h: 70, stand: 125, moments: [{ tag: 'stillness' }] });
     // the watchman asleep on his step
     const wx = X(0.42);
     const w = (s.watchman = cast('watchman', wx, { face: 1 }));

@@ -92,9 +92,10 @@ export function carryVeena(fig, { angle = -62, dx = -6, dy = 2, hand = 0 } = {})
   const p = fig.hold('veena', { hand });
   const inner = p.inner;
   const cfg = { angle, dx, dy };
-  const place = () => inner.setAttribute('transform', `scale(${fig.facing || 1},1) translate(${cfg.dx},${cfg.dy}) rotate(${cfg.angle}) translate(-30,0)`);
+  let was = '', wasO = ''; // touch the DOM only when something changed, not every frame
+  const place = () => { const t = `scale(${fig.facing || 1},1) translate(${cfg.dx},${cfg.dy}) rotate(${cfg.angle}) translate(-30,0)`; if (t !== was) { was = t; inner.setAttribute('transform', t); } };
   place();
-  const off = fig.stage.on('tick', () => { place(); p.g.style.opacity = fig.root.style.opacity || 1; });
+  const off = fig.stage.on('tick', () => { place(); const o = String(fig.root.style.opacity || 1); if (o !== wasO) { wasO = o; p.g.style.opacity = o; } });
   const v = { g: p.g, prop: p, cfg, remove() { off(); if (fig._held && fig._held[hand] === p) fig._held[hand] = null; try { p.destroy(); } catch (e) { /* gone */ } } };
   onClear(() => v.remove());
   return v;

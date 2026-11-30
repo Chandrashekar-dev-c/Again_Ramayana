@@ -1,0 +1,48 @@
+# Removes preview pages that nobody needs any more, so gh-pages stays small.
+# A folder previews/<branch>/ is removed when its branch is gone, or when the branch's pull request is closed or
+# merged and no open pull request uses it. A branch with no pull request yet (work in progress) keeps its preview.
+# Runs when a pull request closes. The branch-deleted, weekly and by-hand triggers only work once this file is on the
+# repository's default branch (GitHub reads those from there; today the default is gh-pages).
+name: prune previews
+on:
+  pull_request:
+    types: [closed]
+  delete:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: prune-previews
+  cancel-in-progress: false
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, fetch-depth: 1 }
+      - name: remove previews that are done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -d previews ] || { echo "no previews folder"; exit 0; }
+          branches=$(gh api "repos/$REPO/branches" --paginate -q '.[].name')
+          open=$(gh pr list -R "$REPO" --state open --limit 200 --json headRefName -q '.[].headRefName')
+          removed=0
+          for d in previews/*/; do
+            b=$(basename "$d")
+            if printf '%s\n' $open | grep -qxF "$b"; then continue; fi        # an open pull request: keep
+            if ! printf '%s\n' $branches | grep -qxF "$b"; then why="branch is gone"
+            elif [ "$(gh pr list -R "$REPO" --state all --head "$b" --json number -q 'length')" != "0" ]; then why="pull request closed or merged"
+            else continue; fi                                                  # no pull request yet: keep
+            echo "removing $d ($why)"; git rm -rq "$d"; removed=1
+          done
+          [ "$removed" = 1 ] || { echo "nothing to remove"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Prune finished previews"
+          for i in 1 2 3; do git push && exit 0; sleep $((i * 5)); git pull --rebase -q; done
+          exit 1
