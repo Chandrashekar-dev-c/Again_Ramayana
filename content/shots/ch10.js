@@ -5,7 +5,7 @@
 // in the restored half. Ravana is a procedural stand-in.
 import { G, gsap, wait, A_, div, svgEl, onClear, tapOrWait } from '../../engine/game.js';
 import { cast, carryVeena, toPlayer, fromPlayer } from '../../engine/scene.js';
-import { shot, camReset } from '../../engine/camera.js';
+import { shot, camReset, nudge } from '../../engine/camera.js';
 import { line } from '../../engine/lines.js';
 import { tell } from '../../engine/telling.js';
 import { hub } from '../../engine/hub.js';
@@ -144,11 +144,13 @@ const sZ8 = {
     shot(n, { size: 1.4, aim: 'head', at: [0.68, 0.36] });
     n.lookAt(X(0.86), G.GY - 200); // the empty door, as in 7B
     await wait(1.5);
+    nudge(0.05, 7); // a slow push in under the lines
     toPlayer(n);
     await line('Z8.1', n, { emotion: 'karuna' });
     await line('Z8.2', n, { emotion: 'shanta' });
     fromPlayer(n);
     n.lookAt(n.x + 40, n.y); // he looks down at Mahati
+    n.pose('slump', { duration: 1.4 });
     await wait(2);
   },
 };

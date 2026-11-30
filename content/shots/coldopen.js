@@ -87,7 +87,7 @@ const shot1C = {
     await line('1C.1', n, { emotion: 'hasya' });
     await line('1C.2', n, { emotion: 'shanka' });
     // medium close-up, chest up, head on the upper third; a tiny push on each joke
-    await shot(n, { size: 1.55, aim: 'head', at: [0.5, 0.3], over: 1.2 });
+    await shot(n, { size: 1.55, aim: 'head', at: [0.6, 0.3], over: 1.2 }); // off centre, the veena's side of the frame left open
     await line('1C.3', n, { emotion: 'garva' });
     await line('1C.4', n, { emotion: 'hasya' });
     nudge(0.04);
