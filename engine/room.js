@@ -148,7 +148,7 @@ export class Room {
     this.frozen = null;
     n.pose('stand', { duration: 0.2 });
     this.moments.settle(); // a card still held flies home
-    await this.resolve(why);
+    try { await this.resolve(why); } catch (e) { if (!e || !e.abort) throw e; } // the scene was skipped mid-thaw: nothing left to resolve
   }
   /** Play what was lent, then let the room read it. */
   async resolve(why) {
