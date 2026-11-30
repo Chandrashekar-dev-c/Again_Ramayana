@@ -305,3 +305,18 @@ person('ocean', 'king', { // the ocean, risen as a figure out of the water
   name: 'The ocean', palette: { skin: '#3a7a9a', skinShade: '#2a5a7a', hair: '#e8f4fa', lower: '#2a5a7a', drape: '#e8f4fa' },
   parts: { headwear: 'mukuta', facialHair: 'longbeard' }, jewellery: ['necklace', 'earrings'], personality: { mood: 'dhriti', tempo: 0.7 },
 }, C9);
+
+/* ---------- storytelling poses (review, section 11): recoil, lean, clasp, slump. guard is Bhava's own. ---------- */
+// Front-rig channels, then the turned rig's; spine > 0 leans forward, headTilt / nod > 0 bows the head.
+Bhava.defineFullPose('recoil', // torso back, a forearm up: surprise, dread
+  { armL: 38, elbowL: 118, armR: 24, elbowR: 84, wL: 1, wR: 1, hipL: 6, hipR: 12, kneeR: 10, spine: -8, headTilt: -4, handL: 'open', handR: 'open' },
+  { aP0: 40, aR0: 12, e0: 108, aP1: 28, aR1: 10, e1: 84, w0: 1, w1: 1, lP0: 4, lP1: -10, k1: 10, spine: -8, nod: -4 });
+Bhava.defineFullPose('lean', // a slight lean in: a confidence, an aside
+  { armR: 14, elbowR: 38, wR: 1, spine: 8, headTilt: 5 },
+  { aP1: 12, aR1: 8, e1: 36, w1: 1, spine: 9, nod: 6 });
+Bhava.defineFullPose('clasp', // hands folded at the waist: reverence, waiting, grief held in
+  { armL: 16, elbowL: 74, armR: 16, elbowR: 74, wL: 1, wR: 1, headTilt: 4, handL: 'flat', handR: 'flat' },
+  { aP0: 18, aR0: 6, e0: 72, aP1: 18, aR1: 6, e1: 72, w0: 1, w1: 1, nod: 5 });
+Bhava.defineFullPose('slump', // shoulders down, head bowed
+  { armL: 3, armR: 3, elbowL: 6, elbowR: 6, spine: 9, headTilt: 11, kneeL: 4, kneeR: 4 },
+  { aP0: 0, aP1: 0, e0: 6, e1: 6, spine: 12, nod: 12, k0: 4, k1: 4 });
