@@ -139,7 +139,7 @@ const s12 = {
     r.lookAt(n.x, n.headPos.y);
     r.feel('shanka', 1);
     await A_(shot(r, { size: 2, aim: 'head', at: [0.5, 0.42], over: 0.6 })); // the main face last
-    await line('12.1', r, { emotion: 'vitarka' });
+    await line('12.1', r, { emotion: 'vitarka', beat: 0.8 }); // the heads' turn lands before he speaks
     shot(n, { size: 1.3, aim: 'head', at: [0.55, 0.32] });
     await line('12.2', n, { emotion: 'vrida' });
   },

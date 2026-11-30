@@ -161,7 +161,7 @@ const sRoom2 = roomShot(R2A2, 'Room: the torch and the awning', { weather: 'heat
 const sRoom3 = roomShot(R2A3, 'Room: who brings a torch to a fire?');
 const sRoom4 = roomShot(R2A4, 'Room: two in one breath');
 const s28 = {
-  id: '2.8', title: 'Set piece: the long street', place: 'ayodhya-longstreet', time: 18.4, kind: 'gameplay', enter: 'fade',
+  id: '2.8', title: 'Set piece: the long street', place: 'ayodhya-longstreet', time: 18.4, kind: 'gameplay', enter: 'torn',
   async run(ctx) {
     if (!skin()) setSkin('strategy');
     await playRoom(WAVE1);

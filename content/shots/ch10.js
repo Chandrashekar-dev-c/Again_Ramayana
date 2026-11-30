@@ -5,7 +5,7 @@
 // in the restored half. Ravana is a procedural stand-in.
 import { G, gsap, wait, A_, div, svgEl, onClear, tapOrWait } from '../../engine/game.js';
 import { cast, carryVeena, toPlayer, fromPlayer } from '../../engine/scene.js';
-import { shot, camReset } from '../../engine/camera.js';
+import { shot, camReset, nudge } from '../../engine/camera.js';
 import { line } from '../../engine/lines.js';
 import { tell } from '../../engine/telling.js';
 import { hub } from '../../engine/hub.js';
@@ -65,7 +65,7 @@ const sZ2 = {
   },
 };
 const sZ3 = {
-  id: 'Z3', title: '"Still flat."', place: 'lanka-dusk', time: 19.2, weather: 'fog', prebake: 'lanka-throne', kind: 'dialogue', enter: 'fade',
+  id: 'Z3', title: '"Still flat."', place: 'lanka-dusk', time: 19.2, weather: 'fog', prebake: 'lanka-throne', kind: 'dialogue', enter: 'whip-pan',
   async run() {
     const { r } = seated(true); // Mahati across his knees
     const n = cast('narada', X(0.16), { face: 1 }); n.motion.walk = 1;
@@ -144,18 +144,20 @@ const sZ8 = {
     shot(n, { size: 1.4, aim: 'head', at: [0.68, 0.36] });
     n.lookAt(X(0.86), G.GY - 200); // the empty door, as in 7B
     await wait(1.5);
+    nudge(0.05, 7); // a slow push in under the lines
     toPlayer(n);
     await line('Z8.1', n, { emotion: 'karuna' });
     await line('Z8.2', n, { emotion: 'shanta' });
     fromPlayer(n);
     n.lookAt(n.x + 40, n.y); // he looks down at Mahati
+    n.pose('slump', { duration: 1.4 });
     await wait(2);
   },
 };
 
 /* ---------- the Ramayana, restored (ZR1 to ZR7) ---------- */
 const sZR1 = {
-  id: 'ZR1', title: 'The last leaf', place: 'tamasa', time: 9, kind: 'restored', enter: 'fade',
+  id: 'ZR1', title: 'The last leaf', place: 'tamasa', time: 9, kind: 'restored', enter: 'palm',
   async run() {
     tagged('Palm leaf: drawn placeholder');
     const l = leaf(), ink = l.querySelector('.ink');
@@ -205,7 +207,7 @@ const sZR4 = {
   },
 };
 const sZR5 = {
-  id: 'ZR5', title: 'The Tamasa, dawn', place: 'tamasa', time: 6.2, kind: 'restored', enter: 'fade',
+  id: 'ZR5', title: 'The Tamasa, dawn', place: 'tamasa', time: 6.2, kind: 'restored', enter: 'ripple',
   async run() {
     const v = cast('valmiki', X(0.36), { face: 1 }); v.pose('sit', { duration: 0.01 }); // he sets down the stylus
     const n = cast('narada', X(0.54), { face: -1 }); carryVeena(n);

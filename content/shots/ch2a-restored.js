@@ -30,7 +30,7 @@ export function leaf() {
   return l;
 }
 const s2R1 = {
-  id: '2R1', title: 'The leaf', place: 'tamasa', time: 6.4, kind: 'restored', enter: 'fade',
+  id: '2R1', title: 'The leaf', place: 'tamasa', time: 6.4, kind: 'restored', enter: 'palm',
   async run() {
     tagged('Palm leaf: drawn placeholder');
     const l = leaf(), ink = l.querySelector('.ink');
@@ -67,7 +67,7 @@ const s2R3 = {
   id: '2R3', title: 'From the fire', place: 'ayodhya-yagna', time: 19, kind: 'restored', keep: true,
   async run() {
     camReset();
-    const d = cast('dasharatha', X(0.3), { face: 1 });
+    const d = cast('dasharatha', X(0.3), { face: 1 }); d.pose('clasp', { duration: 0.01 }); // hands folded before the fire
     const f = cast('fireborn', X(0.5), { face: -1, scale: 1.15 });
     f.root.style.opacity = 0; f.root.style.filter = 'drop-shadow(0 0 18px #ffd27a)';
     gsap.to(G.screen.cam, { scale: 1.2, duration: 10.5, ease: 'none', onComplete: () => gsap.set(G.screen.cam, { clearProps: 'scale' }) }); // a slow 1.2x push

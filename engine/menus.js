@@ -6,6 +6,7 @@ import { settingsHTML, wireSettings } from './settings.js';
 import { listSlots, useSlot, slotIndex, exportCode, importCode } from './save.js';
 import { owned, UNLOCKS } from './unlocks.js';
 import { offer } from './store.js';
+import { isDev } from './dev.js';
 
 /** The chapters, by their first shot. The title screen lists the ones the player has reached. */
 export const CHAPTERS = [
@@ -36,7 +37,7 @@ export function titleScreen({ canContinue = false, reached = [], cities = {}, ne
     const list = (rows) => `<div class="pm-list">${rows.join('')}</div>`;
     const panels = {
       chapters: () => show('Chapters', list(CHAPTERS.map(([id, name]) => {
-        const seen = reached.includes(id) || id === '1A', ok = owned(needs(id));
+        const seen = isDev() || reached.includes(id) || id === '1A', ok = owned(needs(id));
         return `<button data-shot="${id}" ${seen ? '' : 'disabled'}>${esc(name)}${seen ? (ok ? '' : ' (locked)') : ' (not reached yet)'}</button>`;
       })), (b) => { if (b.dataset.shot) done({ a: 'chapter', shot: b.dataset.shot }); }),
       walk: () => show('Walk', list(Object.entries(cities).map(([id, c]) => `<button data-city="${id}">${esc(c.name)}${owned(c.unlock) ? '' : ' (locked)'}</button>`)),
@@ -90,7 +91,11 @@ export function pauseMenu({ onRestart } = {}) {
       <div class="pm-card"><h2>Paused</h2>
         ${panelHTML}
         <div class="pm-btns"><button data-a="resume">Resume</button>${roomPause() && G.room.def.hint && !G.room.frozen ? '<button data-a="hint">Where should I look?</button>' : ''}${onRestart ? '<button data-a="restart">Restart this scene</button>' : ''}</div>
+        ${isDev() && G.director ? `<div class="pm-dev"><b>Dev</b> <select data-dev="chapter"><option value="">Jump to chapter…</option>${CHAPTERS.map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('')}</select>
+          <button data-a="dev-shots">Shots…</button><button data-a="dev-back">◀ Shot</button><button data-a="dev-skip">Skip ▶</button><span class="pm-dev-at">${esc(G.director.shots[G.director.i]?.id || '')}</span></div>` : ''}
       </div>`);
+    const jumpTo = (id) => { const i = G.director.index.get(id); if (i == null) return; close(); G.director.jump(i); };
+    menu.querySelector('[data-dev="chapter"]')?.addEventListener('change', (e) => { if (e.target.value) jumpTo(e.target.value); });
     wireSettings(menu);
     menu.onclick = (e) => {
       const a = e.target.closest('button')?.dataset.a;
@@ -100,6 +105,9 @@ export function pauseMenu({ onRestart } = {}) {
         G.room.hint().finally(() => { if (held) { held = false; thawWorld(); G.screen.game.classList.remove('frozen'); } });
       }
       if (a === 'restart') { close(); onRestart(); }
+      if (a === 'dev-shots') { close(); G.director.picker(); }
+      if (a === 'dev-back') { close(); G.director.jump(Math.max(0, G.director.i - 1)); }
+      if (a === 'dev-skip') { close(); G.director.skip(); }
     };
   }
   return { open, close, get open_() { return !!menu; }, clocks };

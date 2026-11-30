@@ -87,7 +87,7 @@ function court() {
   return [['maid', 0.3, 1], ['lampseller', 0.58, -1], ['flowerseller', 0.72, -1]].map(([id, f, face], i) => cast(id, X(f), { face, key: 'c' + i }));
 }
 const sE4 = {
-  id: 'E4', title: 'Episode 4,512', place: 'palace-corridor', time: 21, kind: 'cinematic', enter: 'wipe',
+  id: 'E4', title: 'Episode 4,512', place: 'palace-corridor', time: 21, kind: 'cinematic', enter: 'torn',
   async run() {
     camReset();
     const tx = X(0.46), ty = gy(tx) - 90;
@@ -140,7 +140,7 @@ const sE6 = {
   },
 };
 const sE7 = {
-  id: 'E7', title: '"Even I will not score this one."', place: 'palace-chamber', time: 21, kind: 'cinematic', enter: 'wipe',
+  id: 'E7', title: '"Even I will not score this one."', place: 'palace-chamber', time: 21, kind: 'cinematic', enter: 'whip-pan',
   async run() {
     soap();
     const dx = X(0.46); door(dx, gy(dx), { w: 110, h: 230, fill: '#5a2a1a' }); // the king's chamber door
@@ -161,7 +161,7 @@ const sE7 = {
 
 /* ---------- the Ramayana, restored (ER1 to ER8) ---------- */
 const sER1 = {
-  id: 'ER1', title: 'The leaf: one lamp', place: 'palace-chamber', time: 22, kind: 'restored', enter: 'fade',
+  id: 'ER1', title: 'The leaf: one lamp', place: 'palace-chamber', time: 22, kind: 'restored', enter: 'palm',
   async run() {
     setSkin(null);
     tagged('Palm leaf and the window lamp: drawn placeholders');
@@ -226,7 +226,7 @@ const sER5 = {
   },
 };
 const sER6 = {
-  id: 'ER6', title: 'The river at dawn', place: 'tamasa', time: 18.4, kind: 'restored', enter: 'fade',
+  id: 'ER6', title: 'The river at dawn', place: 'tamasa', time: 18.4, kind: 'restored', enter: 'ripple',
   async run() {
     const city = ['lampseller', 'maid', 'flowerseller', 'child'].map((id, i) => { const p = cast(id, X(0.08 + i * 0.07), { face: 1, key: 'f' + i, scale: 0.9 }); p.motion.walk = 1; gsap.to(p, { x: p.x + X(0.18), duration: 4, ease: 'sine.out', onComplete: () => (p.motion.walk = 0) }); return p; });
     const three = ['rama', 'sita', 'lakshmana'].map((id, i) => cast(id, X(0.44 + i * 0.05), { face: 1, key: 't' + i, scale: 0.9 }));

@@ -13,7 +13,8 @@ import { G, Abort } from './game.js';
 import { setPlace, prebake, cinema, clearScene } from './scene.js';
 import { clearSpeech } from './speech.js';
 import { wait as clockWait, clocks } from './clocks.js';
-import { debugButton, debugLine, DEBUG, typing } from './debug.js';
+import { debugButton, debugLine, typing } from './debug.js';
+import { isDev } from './dev.js';
 import { endFreeze } from './freeze.js';
 import { enterKind, exitKind } from './kinds.js';
 import { transition } from './transitions.js';
@@ -26,7 +27,7 @@ export class Director {
     debugButton('◀ shot', () => this.jump(Math.max(0, this.i - 1)));
     debugButton('skip ▶', () => this.skip());
     debugButton('shots…', () => this.picker());
-    if (DEBUG) addEventListener('keydown', (e) => { if ((e.key === 's' || e.key === 'S') && !typing(e)) this.skip(); }); // a preview tool only: never on the public page, never while typing a save code
+    addEventListener('keydown', (e) => { if ((e.key === 's' || e.key === 'S') && isDev() && !typing(e)) this.skip(); }); // dev mode only (Settings or ?debug=1), never while typing a save code
   }
   /** Start at a shot index or id. */
   play(at = 0) { this.jump(typeof at === 'string' ? (this.index.get(at) ?? 0) : at); }
@@ -64,7 +65,11 @@ export class Director {
   async enter(shot, my) {
     cinema(shot.bars !== false);
     const fade = shot.enter === 'fade';
-    if (fade) G.blackout.classList.add('on');
+    if (fade && !G.blackout.classList.contains('on')) { // fade out to full black first, then change the picture in the dark
+      G.blackout.classList.add('on');
+      await clockWait(0.25, 'wall');
+      if (my !== G.run) throw new Abort();
+    }
     if (shot.place) {
       const same = G.world.place?.id === shot.place && shot.keep;
       const ours = { smash: 'smash', ripple: 'ripple', torn: 'torn', palm: 'palm', 'whip-pan': 'whip' }[shot.enter];
@@ -72,7 +77,7 @@ export class Director {
       if (!same) await (ours ? transition(ours, { then: put }) : put());
     } else if (!shot.keep) clearScene();
     if (my !== G.run) throw new Abort();
-    if (fade) { await clockWait(0.05, 'wall'); G.blackout.classList.remove('on'); }
+    if (fade) { await clockWait(0.1, 'wall'); G.blackout.classList.remove('on'); } // a breath of black, then up
   }
   ctx(shot) { return { shot, state: this.state, director: this }; }
   /** A list of every shot, for jumping in previews. */

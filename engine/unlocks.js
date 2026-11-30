@@ -2,6 +2,7 @@
 // map all ask this one list. An unlock is free, earned (by reaching a shot) or bought (one purchase, the rest of the
 // story). ?unlock=all opens everything for previews; test runs open everything unless ?locked=1.
 import { TEST } from './clocks.js';
+import { isDev } from './dev.js';
 import { P, saveProfile } from './profile.js';
 
 export const UNLOCKS = {
@@ -18,7 +19,7 @@ const openAll = q.get('unlock') === 'all' || (TEST && !q.has('locked'));
 
 /** Is this unlock held? */
 export function owned(key) {
-  if (!key || openAll) return true;
+  if (!key || openAll || isDev()) return true; // dev mode opens everything
   const u = UNLOCKS[key];
   return !!(u && (u.how === 'free' || (P.unlocks && P.unlocks[key])));
 }

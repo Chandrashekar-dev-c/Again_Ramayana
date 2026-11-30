@@ -207,7 +207,7 @@ const L2 = {
     const home = r.x;
     const tiles = floor();
     onClear(() => tiles.remove());
-    shot([r, n], { size: 0.55, aim: 'body', at: [0.5, 0.5] });
+    shot([r, n], { size: 0.5, aim: 'body', at: [0.58, 0.5] }); // the side heads clear the left edge (x >= 0.16)
     heads.ripple('vitarka'); // the heads argue about the tiles
     for (const k of [2, 5, 6, 3]) { heads.get(k).react('amarsha'); await wait(0.7); }
     await untilWon(T, async () => {

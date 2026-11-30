@@ -101,7 +101,7 @@ export default {
       w.feel('garva', 0.6);
       await wait(0.8);
     } else {
-      await line('R2A1d.1', R.narada); /* uses BM2A.1 */ // the same line, on the chapter's directed frame
+      await line('R2A1d.1', R.narada, { beat: 0.8 }); /* uses BM2A.1 */ // the same line, on the chapter's directed frame
     }
     return 'solved';
   },
