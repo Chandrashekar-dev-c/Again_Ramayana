@@ -3,6 +3,11 @@
 import * as Bhava from 'bhava-js';
 import { clocks, onFrame, setPaused, freezeWorld, thawWorld } from './clocks.js';
 
+/** True on a preview opened with ?debug=1: preview tools (the S skip, placeholder tags) show only then. */
+export const DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug');
+/** A key pressed while the player types in a field (the save code box) belongs to the field, not the game. */
+export const typing = (e) => !!(e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'));
+
 const extras = []; // [label, fn] buttons a page adds
 const lines = []; // () => string, extra readout lines a page adds
 export function debugButton(label, fn) { extras.push([label, fn]); render?.(); }

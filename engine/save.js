@@ -18,18 +18,33 @@ export function migrate(d) {
   return x;
 }
 
+let dbp = null; // one connection for the whole session, opened on first use
 function open() {
-  return new Promise((res, rej) => {
+  if (dbp) return dbp;
+  dbp = new Promise((res, rej) => {
     if (typeof indexedDB === 'undefined') return rej(new Error('no IndexedDB'));
     const r = indexedDB.open(DB, 1);
     r.onupgradeneeded = () => r.result.createObjectStore(STORE);
-    r.onsuccess = () => res(r.result);
+    r.onsuccess = () => { const db = r.result; db.onversionchange = () => { db.close(); dbp = null; }; db.onclose = () => { dbp = null; }; res(db); };
     r.onerror = () => rej(r.error);
   });
+  dbp.catch(() => { dbp = null; }); // a refusal now (private mode) may not be a refusal later
+  return dbp;
 }
 async function tx(mode, f) {
   const db = await open();
-  return new Promise((res, rej) => { const t = db.transaction(STORE, mode); const q = f(t.objectStore(STORE)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); });
+  return new Promise((res, rej) => { const t = db.transaction(STORE, mode); const q = f(t.objectStore(STORE)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); });
+}
+/** Read, change and write one slot inside a single readwrite transaction, so two saves on the same tick merge
+ *  instead of the later one writing back a stale copy over the earlier one. */
+async function update(slot, change) {
+  const db = await open();
+  return new Promise((res, rej) => {
+    const t = db.transaction(STORE, 'readwrite'), s = t.objectStore(STORE);
+    const g = s.get(slot);
+    g.onsuccess = () => s.put(change(migrate(g.result) || {}), slot);
+    t.oncomplete = () => res(true); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  });
 }
 /** Which slot the game reads and writes (0, 1 or 2). */
 export function useSlot(n) { SLOT = SLOTS[n] || SLOTS[0]; try { localStorage.setItem('ar-slot', SLOT); } catch (e) { /* no storage */ } }
@@ -37,7 +52,7 @@ try { const s = localStorage.getItem('ar-slot'); if (SLOTS.includes(s)) SLOT = s
 export const slotIndex = () => SLOTS.indexOf(SLOT);
 /** Save { shot, settings, profile, ... } with the version and time. Fields not given keep their saved values. */
 export async function save(data, slot = SLOT) {
-  try { const old = (await load(slot)) || {}; await tx('readwrite', (s) => s.put({ ...old, ...data, v: SAVE_VERSION, at: Date.now() }, slot)); return true; } catch (e) { return false; }
+  try { return await update(slot, (old) => ({ ...old, ...data, v: SAVE_VERSION, at: Date.now() })); } catch (e) { return false; }
 }
 /** The saved game in a slot, migrated to this version, or null. */
 export async function load(slot = SLOT) {
@@ -63,7 +78,5 @@ export async function exportCode(slot = SLOT) { const d = await load(slot); retu
 export async function importCode(code, slot = SLOT) {
   const d = decodeSave(code); if (!d) return false;
   if (d.profile) d.profile.unlocks = {}; // purchases come back from the store (Stage 6), never from a code; earned ones are earned again on the way
-  const old = (await load(slot)) || {};
-  await tx('readwrite', (s) => s.put({ ...d, settings: old.settings, at: Date.now() }, slot));
-  return true;
+  try { return await update(slot, (old) => ({ ...d, settings: old.settings, at: Date.now() })); } catch (e) { return false; }
 }

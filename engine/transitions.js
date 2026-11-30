@@ -40,40 +40,44 @@ export const TRANSITIONS = {
     await then();
     const f = div('fx-flash', G.screen.game);
     gsap.fromTo(G.screen.cam, { x: 14 }, { x: 0, duration: 0.35, ease: 'elastic.out(1,0.3)' });
-    await fromTo(f, { opacity: 1 }, { opacity: 0, duration: 0.18 }); f.remove();
+    try { await fromTo(f, { opacity: 1 }, { opacity: 0, duration: 0.18 }); } finally { f.remove(); }
   },
   async whip({ then, dir = 1 }) {
     const cam = G.screen.cam;
-    await tw(cam, { xPercent: -40 * dir, filter: 'blur(10px)', duration: 0.16, ease: 'power2.in' });
-    await then();
-    await fromTo(cam, { xPercent: 40 * dir, filter: 'blur(10px)' }, { xPercent: 0, filter: 'blur(0px)', duration: 0.22, ease: 'power2.out' });
-    cam.style.filter = '';
+    try {
+      await tw(cam, { xPercent: -40 * dir, filter: 'blur(10px)', duration: 0.16, ease: 'power2.in' });
+      await then();
+      await fromTo(cam, { xPercent: 40 * dir, filter: 'blur(10px)' }, { xPercent: 0, filter: 'blur(0px)', duration: 0.22, ease: 'power2.out' });
+    } finally { gsap.killTweensOf(cam, 'xPercent,filter'); gsap.set(cam, { xPercent: 0 }); cam.style.filter = ''; } // a skip mid-pan never leaves the frame off-centre or blurred
   },
   async ripple({ then }) {
     const s = cover(await snapshot());
-    await then();
-    s.style.filter = 'url(#ar-ripple)';
-    ensureRipple();
-    const o = { r: 0 };
-    await tw(o, { r: 1, duration: 0.9, ease: 'sine.in', onUpdate: () => { s.style.clipPath = `circle(${(1 - o.r) * 80}% at 50% 50%)`; G.ripple && G.ripple.setAttribute('scale', 30 * (1 - o.r) + 4); } });
-    s.remove();
+    try {
+      await then();
+      s.style.filter = 'url(#ar-ripple)';
+      ensureRipple();
+      const o = { r: 0 };
+      await tw(o, { r: 1, duration: 0.9, ease: 'sine.in', onUpdate: () => { s.style.clipPath = `circle(${(1 - o.r) * 80}% at 50% 50%)`; G.ripple && G.ripple.setAttribute('scale', 30 * (1 - o.r) + 4); } });
+    } finally { s.remove(); }
   },
   async torn({ then }) {
     const s = await snapshot(), L = cover(s), R = cover(cloneCanvas(s));
-    const edge = Array.from({ length: 12 }, (_, i) => `${50 + ((i * 37) % 9) - 4}% ${(i / 11) * 100}%`);
-    L.style.clipPath = `polygon(0 0, ${edge.join(', ')}, 0 100%)`;
-    R.style.clipPath = `polygon(100% 0, ${edge.join(', ')}, 100% 100%)`;
-    await then();
-    gsap.to(L, { xPercent: -60, yPercent: 30, rotation: -12, opacity: 0, duration: 0.9, ease: 'power2.in' });
-    await tw(R, { xPercent: 60, yPercent: 30, rotation: 12, opacity: 0, duration: 0.9, ease: 'power2.in' });
-    L.remove(); R.remove();
+    try {
+      const edge = Array.from({ length: 12 }, (_, i) => `${50 + ((i * 37) % 9) - 4}% ${(i / 11) * 100}%`);
+      L.style.clipPath = `polygon(0 0, ${edge.join(', ')}, 0 100%)`;
+      R.style.clipPath = `polygon(100% 0, ${edge.join(', ')}, 100% 100%)`;
+      await then();
+      gsap.to(L, { xPercent: -60, yPercent: 30, rotation: -12, opacity: 0, duration: 0.9, ease: 'power2.in' });
+      await tw(R, { xPercent: 60, yPercent: 30, rotation: 12, opacity: 0, duration: 0.9, ease: 'power2.in' });
+    } finally { gsap.killTweensOf([L, R]); L.remove(); R.remove(); }
   },
   async palm({ then }) {
     const leaf = div('fx-palm', G.screen.game, '<i></i><i></i><i></i>');
-    await fromTo(leaf, { xPercent: -110 }, { xPercent: 0, duration: 0.45, ease: 'power2.in' });
-    await then();
-    await tw(leaf, { xPercent: 110, duration: 0.5, ease: 'power2.out' });
-    leaf.remove();
+    try {
+      await fromTo(leaf, { xPercent: -110 }, { xPercent: 0, duration: 0.45, ease: 'power2.in' });
+      await then();
+      await tw(leaf, { xPercent: 110, duration: 0.5, ease: 'power2.out' });
+    } finally { gsap.killTweensOf(leaf); leaf.remove(); }
   },
 };
 function cloneCanvas(c) { const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); return d; }

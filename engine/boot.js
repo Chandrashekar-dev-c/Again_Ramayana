@@ -5,7 +5,7 @@ import { World } from 'bhava-js/world';
 import { makeScreen } from './screen.js';
 import { startLoop, attachWorld, TEST, holdSteps } from './clocks.js';
 import { startInput } from './input.js';
-import { startDebug } from './debug.js';
+import { startDebug, DEBUG } from './debug.js';
 import { speechLayer } from './speech.js';
 import { seedRandom } from './random.js';
 
@@ -45,9 +45,11 @@ export function testHooks(w) {
   const pb = w.prebake.bind(w); w.prebake = (...a) => holdSteps(pb(...a)); // painting ahead on a worker: the clock waits for it
   const op = w._onPage.bind(w); w._onPage = (job) => { op(job); w._finish(job); }; // painting on the page: all at once, not a few ms a frame
 }
-/** A pink tag on screen that marks a placeholder, so friends know what to replace. */
+/** A pink tag on screen that marks a placeholder, so friends know what to replace. Previews only (?debug=1): the
+ *  public page never shows them, and the tag comes back detached so callers can still remove() it. */
 export function placeholderTag(host, text, x, y) {
   const t = document.createElement('div');
+  if (!DEBUG) return t;
   t.className = 'ph-tag';
   t.textContent = 'PLACEHOLDER: ' + text;
   Object.assign(t.style, { left: x * 100 + '%', top: y * 100 + '%' });

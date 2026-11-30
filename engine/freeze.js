@@ -8,6 +8,7 @@ import { cue } from './audio.js';
 import { nudge } from './camera.js';
 
 let ring = null;
+let active = null; // the freeze now running, so a skip or a cleared scene can end it
 function breathRing() {
   if (ring) return ring;
   ring = div('breath ui', G.screen.hud, `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg"/></svg>`);
@@ -46,6 +47,7 @@ export function startFreeze(o = {}) {
   f.thaw = (why = 'player') => {
     if (f.over) return;
     f.over = true;
+    if (active === f) active = null;
     stop();
     thawWorld();
     cue('freeze.out');
@@ -55,5 +57,23 @@ export function startFreeze(o = {}) {
     gsap.to(cam, { tx: tx0, duration: 0.4 });
     resolve(why);
   };
+  f.end = () => { // ended from outside (a skip, a restart): no sounds or camera moves, just everything back as it was
+    if (f.over) return;
+    f.over = true;
+    stop();
+    thawWorld();
+    G.screen.game.classList.remove('frozen');
+    r.classList.remove('on', 'low');
+    gsap.killTweensOf(cam, 'tx'); cam.tx = tx0;
+  };
+  active = f;
   return f;
+}
+/** End any freeze still running, quietly. clearScene() and every jump call this. */
+export function endFreeze() {
+  const f = active; active = null;
+  if (f) f.end();
+  else if (clocks.frozen) thawWorld(); // a freeze started without startFreeze (the debug bar's button)
+  G.screen?.game?.classList.remove('frozen');
+  if (ring) ring.classList.remove('on', 'low');
 }
