@@ -29,6 +29,7 @@ export function setCityWeather(city, age, o = {}) {
 export function rain(room, { x0, x1, count = 60, top = 40 } = {}) {
   const n = Math.min(60, count), g = svgEl('g', { class: 'w-rain' }, G.over), p = svgEl('path', {}, g);
   const drops = Array.from({ length: n }, (_, i) => ({ x: x0 + ((i * 7919) % 997) / 997 * (x1 - x0), y: top + ((i * 4801) % 991) / 991 * 400 }));
+  for (const q of drops) { q.fTop = room.ground.floorBelow(q.x, top); q.floor = room.ground.floorBelow(q.x, q.y); } // the ground doesn't move: measure each drop's floor once
   const t = room.thing({ id: 'rain', name: 'the rain', x: (x0 + x1) / 2, y: top + 120, w: (x1 - x0) / 2, h: 160, sky: true, moments: [{ tag: 'falling' }],
     on: { floating: () => { t.rising = true; }, falling: () => { t.rising = false; } } });
   const stop = each((dt) => {
@@ -37,8 +38,7 @@ export function rain(room, { x0, x1, count = 60, top = 40 } = {}) {
     let d = '';
     for (const q of drops) {
       q.y += v * dt;
-      const floor = room.ground.floorBelow(q.x, q.y);
-      if (q.y > floor) q.y = top; else if (q.y < top - 40) q.y = floor - 10;
+      if (q.y > q.floor) { q.y = top; q.floor = q.fTop; } else if (q.y < top - 40) { q.y = q.fTop - 10; q.floor = q.fTop; }
       d += `M${q.x.toFixed(0)},${q.y.toFixed(0)}v${falls || t.rising ? 14 : 5}`;
     }
     p.setAttribute('d', d);

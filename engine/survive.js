@@ -18,6 +18,7 @@ export function holdAndSurvive(fig, pattern, { length } = {}) {
   game.addEventListener('pointerdown', dn); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   return new Promise((res) => {
     const finish = (v) => { if (settled) return; settled = true; stop(); game.removeEventListener('pointerdown', dn); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); gsap.to(fig, { x: home, duration: 0.4 }); gsap.set(G.screen.cam, { x: 0, y: 0 }); res(v); };
+    let felt = null, feltAmt = -1;
     const stop = each((dt) => {
       if (!started) return; // waits for the finger
       if (!down) return finish('released');
@@ -25,7 +26,8 @@ export function holdAndSurvive(fig, pattern, { length } = {}) {
       const s = pattern.find((q) => t >= q.t && t < q.t + q.dur);
       const k = s ? s.strength * Math.sin(Math.PI * (t - s.t) / s.dur) : 0;
       fig.x = home + (s ? s.pull : 0) * k * 60 + (Math.random() - 0.5) * k * 8;
-      fig.feel(k > 0.5 ? 'bhaya' : 'dhriti', clamp(0.4 + k, 0, 1));
+      const mood = k > 0.5 ? 'bhaya' : 'dhriti', amt = Math.round(clamp(0.4 + k, 0, 1) * 10) / 10;
+      if (mood !== felt || amt !== feltAmt) { felt = mood; feltAmt = amt; fig.feel(mood, amt); } // a face change only when it shows
       gsap.set(G.screen.cam, { x: (Math.random() - 0.5) * k * 14, y: (Math.random() - 0.5) * k * 10 });
       if (t >= end) finish('survived');
     });

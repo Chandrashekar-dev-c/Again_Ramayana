@@ -126,20 +126,21 @@ export class Room {
   }
   walk(x, speed = 170) {
     const n = this.narada, to = this.ground.clampX(x);
+    this.walks = (this.walks || 0) + 1;
     n.face(to > n.x ? 1 : -1);
     return n.walkTo(to, { speed }).catch(() => {});
   }
   async freeze() {
     const n = this.narada, d = this.def;
-    this.busy = true;
-    await this.walk(this.stringX - 40, 220);
-    n.face(1);
-    n.pose('point', { duration: 0.15 });
-    this.busy = false;
+    // the world stops the moment the string is touched; Narada steps up to it inside the freeze (he lives on his
+    // own stage), and the glow set is read from where he will stand
     const f = (this.frozen = startFreeze({ breath: d.breath ?? 8 }));
     if (!f) return;
+    const at = this.ground.clampX(this.stringX - 40);
+    const arrive = Math.abs(n.x - at) > 4 ? this.walk(at, 320) : Promise.resolve(), w = this.walks;
+    arrive.then(() => { if (this.frozen === f && this.walks === w) { n.face(1); n.pose('point', { duration: 0.15 }); } });
     this.breaths++;
-    this.moments.freezeStart(n.x);
+    this.moments.freezeStart(at);
     this.showHint(true);
     const why = await f.done;
     this.showHint(false);
@@ -147,7 +148,7 @@ export class Room {
     this.frozen = null;
     n.pose('stand', { duration: 0.2 });
     this.moments.settle(); // a card still held flies home
-    await this.resolve(why);
+    try { await this.resolve(why); } catch (e) { if (!e || !e.abort) throw e; } // the scene was skipped mid-thaw: nothing left to resolve
   }
   /** Play what was lent, then let the room read it. */
   async resolve(why) {

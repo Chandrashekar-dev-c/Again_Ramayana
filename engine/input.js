@@ -18,13 +18,19 @@ export const nextTap = () => new Promise((r) => { const off = on('tap', (e) => {
 export const input = { idleAfter: 8, lastInput: 0, down: null, enabled: true };
 let frameEl = null;
 
+// The frame's box, measured once and again only when the layout changes (a resize, a rotation), not on every move.
+let rect = null;
+const box = () => rect || (rect = frameEl.getBoundingClientRect());
 const pt = (e) => {
-  const r = frameEl.getBoundingClientRect();
+  const r = box();
   return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, target: e.target };
 };
 
 export function startInput(el) {
   frameEl = el;
+  const stale = () => { rect = null; };
+  addEventListener('resize', stale); addEventListener('scroll', stale, true); addEventListener('orientationchange', stale);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(stale).observe(el);
   const mark = () => { input.lastInput = clocks.wall; input.idled = false; };
   el.addEventListener('pointerdown', (e) => {
     if (!input.enabled || (e.target.closest && e.target.closest('button,a,input,select,.ui'))) return;
@@ -38,7 +44,7 @@ export function startInput(el) {
     if (!d || d.id !== e.pointerId) return;
     const p = pt(e);
     d.last = p;
-    const r = el.getBoundingClientRect();
+    const r = box();
     const moved = Math.hypot((p.x - d.x0) * r.width, (p.y - d.y0) * r.height);
     if (d.mode === 'press' && moved > 12) { d.mode = 'drag'; emit('dragstart', { ...p, x0: d.x0, y0: d.y0 }); }
     if (d.mode === 'drag') { mark(); emit('drag', { ...p, x0: d.x0, y0: d.y0 }); }

@@ -23,7 +23,7 @@ export const MOMENTS = ['stillness', 'falling', 'sound', 'hush', 'weight', 'floa
 export const SACRED = ['rama', 'sita', 'lakshmana', 'hanuman', 'sacred-fire', 'bow', 'bridge'];
 // placeholder icons (simple marks, to be replaced by the friends' card art)
 const ICON = {
-  stillness: 'M-6,-8 v16 M6,-8 v16', falling: 'M0,-9 v16 M-6,1 l6,7 l6,-7', sound: 'M-8,-3 h4 l6,-6 v18 l-6,-6 h-4z M6,-5 q4,5 0,10',
+  stillness: 'M-6,-9 h12 M-6,9 h12 M-5,-9 l10,18 M5,-9 l-10,18', // an hourglass: (||) read as the pause button falling: 'M0,-9 v16 M-6,1 l6,7 l6,-7', sound: 'M-8,-3 h4 l6,-6 v18 l-6,-6 h-4z M6,-5 q4,5 0,10',
   hush: 'M-8,0 h16 M-5,-6 l10,12', weight: 'M-8,8 h16 l-3,-12 h-10z M-2,-8 h4', floating: 'M0,9 v-16 M-6,-1 l6,-7 l6,7',
   slam: 'M-9,-9 l18,18 M9,-9 l-18,18', heat: 'M0,9 c-8,-4 -4,-10 0,-18 c4,8 8,14 0,18z', cool: 'M0,-9 v18 M-8,-5 l16,10 M-8,5 l16,-10',
   force: 'M-9,0 h14 M1,-6 l6,6 l-6,6', smallness: 'M-3,-3 h6 v6 h-6z M-9,-9 l4,4 M9,9 l-4,-4',
@@ -101,7 +101,12 @@ export class Moments {
     const lift = t.liftable(this.flags.chain);
     if (t.gold) svgEl('ellipse', { cx: t.cx, cy: t.cy, rx: t.w * 0.75, ry: t.h * 0.7, class: 'halo' }, g);
     if (t.sealed) svgEl('ellipse', { cx: t.cx, cy: t.cy, rx: t.w * 0.65, ry: t.h * 0.6, class: 'ink' }, g);
-    else if (lift.length) svgEl('ellipse', { cx: t.cx, cy: t.cy, rx: t.w * 0.65, ry: t.h * 0.6, class: lift.some((m) => m.purple) ? 'purple' : 'soft' }, g);
+    else if (lift.length) {
+      svgEl('ellipse', { cx: t.cx, cy: t.cy, rx: t.w * 0.65, ry: t.h * 0.6, class: lift.some((m) => m.purple) ? 'purple' : 'soft' }, g);
+      // what each glowing thing would give, as small badges over it, so the player can plan before the breath runs out
+      const n = lift.length, y = t.cy - t.h * 0.6 - 16;
+      lift.forEach((m, i) => { const b = icon((m.rev ? '-' : '') + m.tag, g, t.cx + (i - (n - 1) / 2) * 22, y, 0.7); b.classList.add('badge'); if (m.purple) b.classList.add('badge-p'); });
+    }
     this.marks.set(t, g);
   }
   /** The thing under a point (stage units), if it glows this freeze. */

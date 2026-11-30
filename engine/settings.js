@@ -1,7 +1,7 @@
 // Settings (Stage 5: K3, K6, K7). Kept per device with the save: volumes, text speed and size, language, picture
 // quality, captions for sound cues and reduced motion. The same panel shows in the pause menu and on the title screen.
 import { G, div } from './game.js';
-import { mix, setMuted, cueListeners, setVoiceBlend } from './audio.js';
+import { mix, setMuted, cueListeners, setVoiceBlend, applyMix } from './audio.js';
 import { speech } from './speech.js';
 import { save, load } from './save.js';
 import { setBlend } from './lines.js';
@@ -53,6 +53,7 @@ export function applySettings() {
   G.reducedMotion = !!S.reducedMotion;
   if (g) g.classList.toggle('reduced-motion', !!S.reducedMotion);
   if (!TEST) quality.set(S.quality);
+  applyMix(); // volumes and mute, from the saved settings or a slider
 }
 /** Load the saved settings and put them into effect (at boot). */
 export async function loadSettings() {
