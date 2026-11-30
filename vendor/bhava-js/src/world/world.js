@@ -254,7 +254,7 @@ export class World {
     this.baked = bakePlace(this); this._trackMemory();
     if (this.opts.cache && this.place) { const b = this.baked, k = cacheKey(this._bakeKey(this.place, this.WW), this.place); setTimeout(() => saveBaked(k, b, this.opts.cacheMax ?? 8), 0); }
   }
-  resize() { if (!this.running) return; this._reshape(); this.K = this.layers.size(this.W, this.maxDpr); this.dropPrebaked(); this.renderer.bakeClouds(); this.bake(); }
+  resize() { if (!this.running) return; this._reshape(); this.K = this.layers.size(this.W, this.maxDpr); this.dropPrebaked(); this.renderer.bakeClouds(); if (!(this.baked && this.baked.fromFiles && this.baked.fromFiles === this.place?.name)) this.bake(); } // Again Ramayana patch: a place from image files is drawn at any size, so a resize keeps it
   /** An element given an explicit height (a phone preview, a game's own layout) gets a world as wide as its shape. */
   _reshape() {
     let W = this._W0;
@@ -299,9 +299,23 @@ export class World {
         }, () => { if (alive()) this._onPage(job); });
       } else this._onPage(job);
     };
+    const fromDevice = () => this._prebakeRest(job, alive, fix, paint);
+    // Again Ramayana patch: a place shipped as image files (world option files(place) -> Promise<baked | null>)
+    // loads like one kept on the device; with none it falls through to the device cache and then to painting.
+    const files = this.opts.files && this.opts.files(place, this);
+    if (files) {
+      files.then((b) => {
+        if (!alive()) { if (b) freeBaked(b); return; }
+        if (b) { job.fromCache = true; job.fromFiles = true; this._done(job, fix(b)); } else fromDevice();
+      }, fromDevice);
+    } else fromDevice();
+    return job.promise;
+  }
+  /** (Again Ramayana patch) the device-cache-or-paint half of prebake, split out so shipped files go first */
+  _prebakeRest(job, alive, fix, paint) {
     // kept on this device from an earlier visit? (world option cache: true)
     if (this.opts.cache) {
-      job.ck = cacheKey(key, place);
+      job.ck = cacheKey(job.key, job.place);
       loadBaked(job.ck).then((b) => {
         if (!alive()) { if (b) freeBaked(b); return; }
         if (b) { job.fromCache = true; this._done(job, fix(b)); } else paint();

@@ -2,7 +2,7 @@
 //   node build.mjs            every page in PAGES
 //   PAGE=spike node build.mjs  just one
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { execSync } from 'node:child_process';
@@ -60,6 +60,7 @@ const rows = PAGES.map((p) => `<li><a href="${p.id}.html">${esc(p.title)}</a><sp
 // On main the site's front door is the game itself, and the hub moves to hub.html. On a branch the hub is the front door.
 const hubFile = branch === 'main' ? 'hub.html' : 'index.html';
 if (branch === 'main') copyFileSync(join(dist, 'game.html'), join(dist, 'index.html'));
+if (existsSync(join(root, 'baked'))) cpSync(join(root, 'baked'), join(dist, 'baked'), { recursive: true }); // places as image files (tools/bake-places.mjs)
 writeFileSync(join(dist, hubFile), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Again Ramayana previews</title><style>body{font:16px/1.4 system-ui,sans-serif;background:#f3e8d2;color:#2a1d17;margin:0;padding:20px;max-width:720px}
 h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px;color:#6b5848}ul{list-style:none;padding:0;margin:0}li{background:#fbf3e2;border:1px solid #d9c7a8;border-radius:10px;padding:12px 14px;margin:0 0 10px}

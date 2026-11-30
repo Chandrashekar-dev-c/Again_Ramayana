@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http'; import { readFileSync, existsSync, writeFileSync } from 'node:fs'; import { join, extname } from 'node:path';
+const dist='/home/user/again_ramayana/dist';
+const s=createServer((q,r)=>{const p=join(dist,new URL(q.url,'http://x').pathname); if(!existsSync(p)){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':extname(p)=='.html'?'text/html':'text/javascript'}); r.end(readFileSync(p));}).listen(0);
+const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:844,height:390},deviceScaleFactor:3,isMobile:true,hasTouch:true}); const p=await ctx.newPage();
+const cdp=await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+await b.startTracing(p,{categories:['devtools.timeline','disabled-by-default-devtools.timeline','v8']});
+await p.goto('http://127.0.0.1:'+s.address().port+'/game.html?at='+(process.argv[2]||'2.3')+'&perf=1&unlock=all');
+await p.waitForFunction(()=>{const w=window.__G&&window.__G.world;return w&&w.place&&w.place.name&&w.place.name!=='mahati-void'},null,{timeout:120000,polling:100});
+const t=await b.stopTracing(); writeFileSync('/tmp/claude-0/-home-user/e5597846-0493-53e7-a181-4dd9782724d5/scratchpad/trace.json',t); await b.close(); s.close();

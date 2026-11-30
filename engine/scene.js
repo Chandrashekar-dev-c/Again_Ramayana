@@ -8,11 +8,13 @@ import { World } from 'bhava-js/world';
 import { G, A_, svgEl, onClear, killLoops } from './game.js';
 import { attachWorld, TEST } from './clocks.js';
 import { testHooks } from './boot.js';
+import { bakedFiles } from './baked-files.js';
+const FILES = typeof location !== 'undefined' && /[?&]bakedFiles=1/.test(location.search); // prototype: places from image files
 
 /** Build the World and the front stage inside the screen parts from makeScreen(). */
 export function makeScene(screen, { place = 'mahati-void', time = 19.5 } = {}) {
   const H = screen.game.clientHeight;
-  const w = new World(Bhava, screen.world, { place, time, pan: false, height: H, cache: true, quality: TEST ? 'high' : 'auto' });
+  const w = new World(Bhava, screen.world, { place, time, pan: false, height: H, cache: true, quality: TEST ? 'high' : 'auto', files: FILES ? bakedFiles() : undefined });
   w.layers.clockEl.style.display = 'none';
   if (TEST) testHooks(w);
   w.dayRun = false;
@@ -43,6 +45,7 @@ export async function setPlace(name, { time, weather = 'clear', cut = null, then
     if (then) await then();
   };
   if (w.place?.id === name && !cut) { await change(); return; }
+  if (FILES && w.place?.name !== name) { try { await w.prebake(name); } catch (e) { /* painted on the spot */ } } // load its files (or paint it) before the cut
   if (cut) await A_(w.cut(cut, { place: name, then: change }));
   else { w.setPlace(name); await change(); }
 }

@@ -42,7 +42,9 @@ placeholderTag(s.hud, 'Narada and the cast: procedural stand-ins; all sound is s
 loadVoiceManifest().catch(() => {}); // no voice files yet: every line runs silent on its script timing
 const heads = bakeRavanaHeads(G.SC * 1.05).catch(() => {}); // the nine heads, baked once in the background
 
-if (TEST) { window.__G = G; window.__P = P; }
+import { startFreeze } from '../engine/freeze.js';
+import { serializeBaked } from '../engine/baked-files.js';
+if (TEST || /[?&]perf=1/.test(location.search)) { window.__G = G; window.__P = P; window.__freeze = startFreeze; window.__serializeBaked = serializeBaked; } // perf=1: the measuring script (tools/perf-bake.mjs) reads the world
 const shots = [...coldopen, ...slip, ...level1, ...again, ...ch2a, ...ch2b, ...ch3, ...ch4, ...ch5, ...ch6, ...ch7, ...ch8, ...ch9, ...ch10, sEnd];
 const director = (G.director = new Director(shots, {
   onShot(shot) {
