@@ -151,7 +151,7 @@ const sR2 = round(R72, 'Room: the boulder and the queue');
 const sR3 = round(R73, 'Room: borrow a punch');
 const sR4 = round(R74, 'Room: up to the lookout');
 const sK8 = {
-  id: 'K8', title: 'Set piece: send it into the hills', place: 'kishkindha-arena', time: 16, kind: 'gameplay', enter: 'fade',
+  id: 'K8', title: 'Set piece: send it into the hills', place: 'kishkindha-arena', time: 16, kind: 'gameplay', enter: 'torn',
   async setup() { arena(); },
   async run() {
     const close = effect('strings'); await wait(1); close(); // strings glow across the arena floor
@@ -181,7 +181,7 @@ const sK9 = {
 
 /* ---------- the Ramayana, restored (KR1 to KR6) ---------- */
 const sKR1 = {
-  id: 'KR1', title: 'The leaf: two brothers', place: 'kishkindha', time: 9, kind: 'restored', enter: 'fade',
+  id: 'KR1', title: 'The leaf: two brothers', place: 'kishkindha', time: 9, kind: 'restored', enter: 'palm',
   async run() {
     setSkin(null);
     tagged('Palm leaf: drawn placeholder');

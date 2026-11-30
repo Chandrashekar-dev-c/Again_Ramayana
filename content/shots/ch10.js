@@ -65,7 +65,7 @@ const sZ2 = {
   },
 };
 const sZ3 = {
-  id: 'Z3', title: '"Still flat."', place: 'lanka-dusk', time: 19.2, weather: 'fog', prebake: 'lanka-throne', kind: 'dialogue', enter: 'fade',
+  id: 'Z3', title: '"Still flat."', place: 'lanka-dusk', time: 19.2, weather: 'fog', prebake: 'lanka-throne', kind: 'dialogue', enter: 'whip-pan',
   async run() {
     const { r } = seated(true); // Mahati across his knees
     const n = cast('narada', X(0.16), { face: 1 }); n.motion.walk = 1;
@@ -155,7 +155,7 @@ const sZ8 = {
 
 /* ---------- the Ramayana, restored (ZR1 to ZR7) ---------- */
 const sZR1 = {
-  id: 'ZR1', title: 'The last leaf', place: 'tamasa', time: 9, kind: 'restored', enter: 'fade',
+  id: 'ZR1', title: 'The last leaf', place: 'tamasa', time: 9, kind: 'restored', enter: 'palm',
   async run() {
     tagged('Palm leaf: drawn placeholder');
     const l = leaf(), ink = l.querySelector('.ink');
@@ -205,7 +205,7 @@ const sZR4 = {
   },
 };
 const sZR5 = {
-  id: 'ZR5', title: 'The Tamasa, dawn', place: 'tamasa', time: 6.2, kind: 'restored', enter: 'fade',
+  id: 'ZR5', title: 'The Tamasa, dawn', place: 'tamasa', time: 6.2, kind: 'restored', enter: 'ripple',
   async run() {
     const v = cast('valmiki', X(0.36), { face: 1 }); v.pose('sit', { duration: 0.01 }); // he sets down the stylus
     const n = cast('narada', X(0.54), { face: -1 }); carryVeena(n);

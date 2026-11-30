@@ -85,7 +85,7 @@ function show() {
   return { ban, scr };
 }
 const sP4 = {
-  id: 'P4', title: "Today's special", place: 'panchavati-clearing', time: 12, kind: 'cinematic', enter: 'wipe',
+  id: 'P4', title: "Today's special", place: 'panchavati-clearing', time: 12, kind: 'cinematic', enter: 'torn',
   async run() {
     camReset();
     kitchen();
@@ -133,7 +133,7 @@ const sP6 = {
   },
 };
 const sP7 = {
-  id: 'P7', title: '"Everything always gets away."', place: 'panchavati-clearing', time: 12, kind: 'cinematic', enter: 'wipe',
+  id: 'P7', title: '"Everything always gets away."', place: 'panchavati-clearing', time: 12, kind: 'cinematic', enter: 'whip-pan',
   async run() {
     const { scr } = show();
     const d = goldenDeer(X(0.6), gy(X(0.6)));
@@ -152,7 +152,7 @@ const sP7 = {
 
 /* ---------- the Ramayana, restored (PR1 to PR7) ---------- */
 const sPR1 = {
-  id: 'PR1', title: 'The leaf: winter sun', place: 'panchavati', time: 10, kind: 'restored', enter: 'fade',
+  id: 'PR1', title: 'The leaf: winter sun', place: 'panchavati', time: 10, kind: 'restored', enter: 'palm',
   async run() {
     setSkin(null);
     tagged('Palm leaf: drawn placeholder');
