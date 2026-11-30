@@ -14,7 +14,7 @@ import { on as onInput } from './input.js';
 export const mix = { voice: 1, music: 0.8, sfx: 0.9, amb: 0.7, muted: false };
 let manifest = {}; // { blend: { lineId: { src, loud } } }, filled by loadVoiceManifest
 let blend = 'en';
-let ducking = 0;
+let ducking = 1; // 1 = music at full, 0.35 under a voice
 
 /** Start sound on the first tap (browsers block audio before one). */
 export function startAudio() {
@@ -23,11 +23,20 @@ export function startAudio() {
   onFrame((dt) => {
     // music sits under any voice that is playing, and comes back up after
     const want = playing.size ? 0.35 : 1;
+    if (Math.abs(want - ducking) < 0.005) return;
     ducking += (want - ducking) * Math.min(1, dt * 6);
+    S.setLevels({ music: mix.music * ducking });
   });
+  applyMix();
 }
-export function setVolume(ch, v) { mix[ch] = v; Howler.volume(mix.muted ? 0 : 1); }
-export function setMuted(m) { mix.muted = m; Howler.mute(m); S.setMuted(m); }
+/** Put the mix into effect: the synth buses, Howler's master and mute, and any voice now playing. */
+export function applyMix() {
+  S.setLevels({ music: mix.music * ducking, sfx: mix.sfx, muted: mix.muted });
+  Howler.mute(mix.muted);
+  for (const v of playing) v.howl.volume(mix.voice);
+}
+export function setVolume(ch, v) { mix[ch] = v; applyMix(); }
+export function setMuted(m) { mix.muted = m; applyMix(); }
 
 /** The voice pack for a blend, if any recordings exist (they don't yet: the folder is empty). */
 export async function loadVoiceManifest(url = 'voice/manifest.json') {
@@ -45,11 +54,12 @@ export function voice(id) {
   const e = (manifest[blend] && manifest[blend][id]) || (manifest.en && manifest.en[id]);
   if (!e) return null;
   const h = new Howl({ src: [e.src], volume: mix.voice });
-  const v = { howl: h, loud: e.loud || null, stop() { h.stop(); playing.delete(v); },
+  const done = () => { playing.delete(v); h.unload(); }; // a line plays once: let its audio go
+  const v = { howl: h, loud: e.loud || null, stop() { h.stop(); done(); },
     loudness() { if (!v.loud) return 0; const i = Math.floor(h.seek() * (v.loud.rate || 50)); return v.loud.values[i] || 0; } };
   if (e.loud && typeof e.loud === 'string') { v.loud = null; fetch(e.loud).then((r) => r.json()).then((j) => { v.loud = j; }).catch(() => {}); }
   playing.add(v);
-  h.on('end', () => playing.delete(v));
+  h.on('end', done); h.on('loaderror', done); h.on('playerror', done);
   h.play();
   return v;
 }

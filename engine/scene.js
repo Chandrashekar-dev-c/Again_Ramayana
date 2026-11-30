@@ -5,7 +5,7 @@ import { keepWorldSize } from './resize.js';
 import { useHeights } from './height.js';
 import * as Bhava from 'bhava-js';
 import { World } from 'bhava-js/world';
-import { G, A_, svgEl, onClear } from './game.js';
+import { G, A_, svgEl, onClear, killLoops } from './game.js';
 import { attachWorld, TEST } from './clocks.js';
 import { testHooks } from './boot.js';
 
@@ -58,6 +58,7 @@ export function clearScene() {
   G.under.innerHTML = ''; G.over.innerHTML = ''; G.frontUnder.innerHTML = ''; G.frontOver.innerHTML = '';
   G.worldEl.style.transform = ''; G.worldEl.style.filter = ''; G.worldEl.style.visibility = '';
   G.camReset && G.camReset();
+  killLoops();
   const list = G.cleanups; G.cleanups = [];
   for (const f of list) { try { f(); } catch (e) { /* best effort */ } }
 }

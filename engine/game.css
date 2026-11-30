@@ -232,6 +232,7 @@
 /* ---------- Stage 2 ---------- */
 /* moments (M1, M2): ink-sealed sources, reversed cards, the deck, room cleared */
 .m-mark .ink{fill:rgba(110,40,150,.25);stroke:#6e2896;stroke-width:3}
+.m-mark .badge{pointer-events:none;opacity:.92}.m-mark .badge-p circle{stroke:#9b59d0;fill:#efe4f7}
 .m-icon.rev circle{stroke:#6e2896}
 .fx-shh{font:700 22px Kalam;fill:#8ac0e0;paint-order:stroke;stroke:#1b1410;stroke-width:3}
 .deck{position:absolute;left:2%;bottom:4%;height:16%;width:30%;pointer-events:none;z-index:12}

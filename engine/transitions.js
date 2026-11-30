@@ -9,6 +9,7 @@
 //   palm       a palm leaf sweeps across, the new scene under it
 import { G, gsap, A_, div } from './game.js';
 import { holdSteps } from './clocks.js';
+import { quality } from './quality.js';
 
 const tw = (t, v) => A_(new Promise((r) => gsap.to(t, { ...v, onComplete: r })));
 const fromTo = (t, a, b) => A_(new Promise((r) => gsap.fromTo(t, a, { ...b, onComplete: r })));
@@ -22,6 +23,7 @@ async function takeSnapshot() {
   const cam = G.screen.cam, box = cam.getBoundingClientRect(), g = game.getBoundingClientRect();
   const dx = box.left - g.left, dy = box.top - g.top, sw = box.width, sh = box.height;
   for (const cv of G.screen.world.querySelectorAll('canvas')) if (cv.width > 2) x.drawImage(cv, dx, dy, sw, sh);
+  if (quality.level === 'low') return c; // serialising the figure stages is the slow part: a slow phone keeps the painted layers only
   for (const st of [G.stage, G.front]) {
     const svg = st && st.svg; if (!svg) continue;
     try {
@@ -54,10 +56,10 @@ export const TRANSITIONS = {
     const s = cover(await snapshot());
     try {
       await then();
-      s.style.filter = 'url(#ar-ripple)';
-      ensureRipple();
+      const lite = quality.level === 'low'; // the displacement filter is costly on a slow phone: a plain closing circle there
+      if (!lite) { s.style.filter = 'url(#ar-ripple)'; ensureRipple(); }
       const o = { r: 0 };
-      await tw(o, { r: 1, duration: 0.9, ease: 'sine.in', onUpdate: () => { s.style.clipPath = `circle(${(1 - o.r) * 80}% at 50% 50%)`; G.ripple && G.ripple.setAttribute('scale', 30 * (1 - o.r) + 4); } });
+      await tw(o, { r: 1, duration: 0.9, ease: 'sine.in', onUpdate: () => { s.style.clipPath = `circle(${(1 - o.r) * 80}% at 50% 50%)`; !lite && G.ripple && G.ripple.setAttribute('scale', 30 * (1 - o.r) + 4); } });
     } finally { s.remove(); }
   },
   async torn({ then }) {

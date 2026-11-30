@@ -6,7 +6,29 @@ import * as Bhava from 'bhava-js';
 import { wait as clockWait, onFrame, clocks, TEST } from './clocks.js';
 import { on as onInput } from './input.js';
 
-export const { gsap } = Bhava;
+// Our gsap: Bhava's own copy, except that every endless tween (repeat: -1) a scene starts is remembered, so
+// clearScene() can kill it. Without that a stumbling king or a flickering fire keeps ticking after its scene is gone.
+// Bhava's internal tweens use Bhava.gsap directly and are never touched.
+const loops = new Set();
+const keep = (t, v) => { if (v && v.repeat === -1) loops.add(t); return t; };
+const own = {
+  to: (t, v) => keep(Bhava.gsap.to(t, v), v),
+  from: (t, v) => keep(Bhava.gsap.from(t, v), v),
+  fromTo: (t, a, b) => keep(Bhava.gsap.fromTo(t, a, b), b),
+  timeline: (v) => keep(Bhava.gsap.timeline(v), v),
+};
+const bound = new Map();
+export const gsap = new Proxy(Bhava.gsap, {
+  get(o, k) {
+    if (k in own) return own[k];
+    const x = o[k];
+    if (typeof x !== 'function') return x;
+    if (!bound.has(k)) bound.set(k, x.bind(o));
+    return bound.get(k);
+  },
+});
+/** Kill every endless tween the scene started (clearScene calls this). */
+export function killLoops() { for (const t of loops) t.kill(); loops.clear(); }
 export const G = { run: 0, cleanups: [], skipping: false };
 export class Abort extends Error { constructor() { super('abort'); this.abort = true; } }
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

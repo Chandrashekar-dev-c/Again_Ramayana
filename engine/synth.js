@@ -16,20 +16,34 @@ export function unlock() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   ctx = new AC();
-  master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
-  // a short synthetic room
+  master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  // a short synthetic room, built at a quarter of the rate (the tail is soft noise: nobody hears the difference)
+  // so the first tap stays cheap on a slow phone
   rev = ctx.createConvolver();
-  const len = ctx.sampleRate * 2.2, b = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (rnd() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  const sr = Math.round(ctx.sampleRate / 4), len = Math.round(sr * 1.8), b = ctx.createBuffer(2, len, sr);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) { const k = 1 - i / len; d[i] = (rnd() * 2 - 1) * k * k * k; } }
   rev.buffer = b;
   const revGain = ctx.createGain(); revGain.gain.value = 0.28; rev.connect(revGain).connect(master);
   musicBus = ctx.createGain(); musicBus.connect(master); musicBus.connect(rev);
   sfxBus = ctx.createGain(); sfxBus.connect(master);
+  setLevels(); // the player's volumes and mute, even if they were set before this first tap
 }
 export const ready = () => !!ctx;
-export function setMuted(m) { if (master) master.gain.setTargetAtTime(m ? 0 : 0.8, ctx.currentTime, 0.05); }
+// What the buses should be at. Kept here so settings chosen before the first tap (when there is no audio yet)
+// take effect the moment there is.
+const lv = { music: 1, sfx: 1, muted: false, sfxOn: true };
+const to = (node, v, t = 0.05) => { if (node && Math.abs(node.gain.value - v) > 0.002) node.gain.setTargetAtTime(v, ctx.currentTime, t); };
+/** Set any of { music, sfx, muted } (0..1, music already including ducking) and apply them if audio is running. */
+export function setLevels(o = {}) {
+  Object.assign(lv, o);
+  if (!ctx) return;
+  to(master, lv.muted ? 0 : 0.8);
+  to(musicBus, lv.music);
+  to(sfxBus, lv.sfxOn ? lv.sfx : 0, 0.2);
+}
+export function setMuted(m) { setLevels({ muted: m }); }
 /** Hide every sound effect (painful scenes: music only). */
-export function sfxOn(on) { if (sfxBus) sfxBus.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.2); }
+export function sfxOn(on) { setLevels({ sfxOn: on }); }
 
 /* ───────────── veena pluck (Karplus-Strong) ───────────── */
 function ksBuffer(freq, dur = 2.6, bright = 0.5) {

@@ -24,8 +24,12 @@ export function deck(room) {
     const at = (ev) => ({ x: (ev.clientX - g.left) / g.width, y: (ev.clientY - g.top) / g.height });
     const move = (ev) => { const p = at(ev); ghost.style.left = p.x * 100 + '%'; ghost.style.top = p.y * 100 + '%'; };
     move(e); chip.style.opacity = 0.3;
+    let over = false;
+    const off = () => { if (over) return false; over = true; removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancel); return true; };
+    const cancel = () => { if (!off()) return; ghost.remove(); chip.style.opacity = ''; draw(); }; // a call, a swipe home, a lost touch: the card goes back
+    onClear(cancel); // the scene ending mid-drag never leaves a ghost card on screen
     const up = (ev) => {
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+      if (!off()) return;
       const s = room.toStage(at(ev));
       const t = room.thingAt(s.x, s.y);
       if (t && !t.gold) {
@@ -35,7 +39,7 @@ export function deck(room) {
       } else { ghost.remove(); }
       draw();
     };
-    addEventListener('pointermove', move); addEventListener('pointerup', up);
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', cancel);
   }
   draw();
   return { draw, el: box };
