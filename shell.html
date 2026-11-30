@@ -182,6 +182,8 @@ html,body{margin:0;height:100%;background:#1b1410;overflow:hidden;touch-action:m
 #start,.end,.level-card{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(58,40,28,.92),rgba(13,9,7,.97))}
 .level-card{flex-direction:column;z-index:30;background:radial-gradient(ellipse at 50% 50%,rgba(20,12,8,.75),rgba(13,9,7,.9));transition:opacity .5s}
 .level-card.out{opacity:0}
+/* Title and placeholder cards wait for a tap anywhere: let the tap through to the game, which ignores taps on .ui (beats .ui{pointer-events:auto} below) */
+.level-card.ui,.end.ui,.ph-card.ui{pointer-events:none}
 .level-card small,#start small,.end small{letter-spacing:.3em;text-transform:uppercase;font-size:clamp(10px,1.4cqw,16px);opacity:.75}
 .level-card h2,.end h2{font-family:'Yatra One',Kalam,serif;font-weight:400;font-size:6cqw;margin:.1em 0;color:#f2c14e}
 .level-card p,.end p{font-size:clamp(13px,2cqw,24px);max-width:60cqw;margin:.4em auto}
