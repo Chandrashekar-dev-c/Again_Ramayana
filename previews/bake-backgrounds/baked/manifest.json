@@ -1,0 +1,48 @@
+{
+ "places": {
+  "ayodhya-market": {
+   "1": {
+    "meta": "ayodhya-market@1.json",
+    "bytes": 109766,
+    "images": 11,
+    "pixels": 6248880
+   },
+   "2": {
+    "meta": "ayodhya-market@2.json",
+    "bytes": 271656,
+    "images": 21,
+    "pixels": 25051680
+   }
+  },
+  "kishkindha": {
+   "1": {
+    "meta": "kishkindha@1.json",
+    "bytes": 85348,
+    "images": 6,
+    "pixels": 4414950
+   },
+   "2": {
+    "meta": "kishkindha@2.json",
+    "bytes": 215274,
+    "images": 16,
+    "pixels": 17419402
+   }
+  },
+  "ayodhya-longstreet": {
+   "1": {
+    "meta": "ayodhya-longstreet@1.json",
+    "bytes": 116684,
+    "images": 14,
+    "pixels": 7962480
+   },
+   "2": {
+    "meta": "ayodhya-longstreet@2.json",
+    "bytes": 288554,
+    "images": 24,
+    "pixels": 31871520
+   }
+  }
+ },
+ "W": 1138,
+ "H": 640
+}
