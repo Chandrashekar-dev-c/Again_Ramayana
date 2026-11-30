@@ -420,7 +420,12 @@ html[data-quality=low] .room-string .str{filter:none}
 #game .sb{zoom:var(--ts,1)}
 .cue-caption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font:700 calc(clamp(11px,1.6cqw,18px) * var(--ts,1)) Kalam,cursive;color:#fbf3e2;background:rgba(20,12,8,.7);padding:.15em .7em;border-radius:8px;opacity:0;pointer-events:none;z-index:28}
 .cue-caption.on{opacity:1}
-.pm-card select{font:inherit}
+.pm-card select{font:inherit;color:#2a1d17;background:#f4ecd8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a1d17' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6em center;border:1.5px solid #2a1d17;border-radius:999px;padding:.15em 2em .15em .8em;min-height:36px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.pm-card select:focus-visible{outline:2px solid #c0392b;outline-offset:2px}
+.pm-card select option{background:#fbf3e2;color:#2a1d17}
+.pm-list{scrollbar-width:thin;scrollbar-color:#b5562e #efe2c4;padding-right:.4em;padding-bottom:.3em}
+.pm-list::-webkit-scrollbar{width:8px}.pm-list::-webkit-scrollbar-track{background:#efe2c4;border-radius:8px}.pm-list::-webkit-scrollbar-thumb{background:#b5562e;border-radius:8px}
+body.dbg-on .pause-menu{padding-bottom:56px;box-sizing:border-box}
 .ts-btns.small button{font-size:.85em;padding:.4em .9em;opacity:.9}
 .ts-panel{z-index:60}
 .pm-list{display:flex;flex-direction:column;gap:.35em;max-height:46vh;overflow:auto;margin:.4em 0}

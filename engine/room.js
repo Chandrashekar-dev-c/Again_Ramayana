@@ -112,7 +112,7 @@ export class Room {
       if (!t) { this.walk(s.x); return; }
       this.busy = true;
       try {
-        await this.walk(t.cx - 70 * Math.sign(t.cx - n.x || 1), 260);
+        await this.walk(t.cx - (t.stand ?? 70) * Math.sign(t.cx - n.x || 1), 260); // t.stand: how far from its centre to stop (a long body)
         n.pose('point', { duration: 0.15 });
         const r = this.moments.touch(t);
         this.def.onTouch && this.def.onTouch(this, r);

@@ -19,6 +19,8 @@ export function startDebug() {
   bar.id = 'dbg';
   bar.className = 'ui';
   document.body.appendChild(bar);
+  // while the bar shows, the body says so, so modals can leave room for it at the bottom
+  new MutationObserver(() => document.body.classList.toggle('dbg-on', bar.classList.contains('on'))).observe(bar, { attributes: true, attributeFilter: ['class'] });
   const out = document.createElement('div');
   out.className = 'r';
   let prof = null;

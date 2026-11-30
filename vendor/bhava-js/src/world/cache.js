@@ -7,7 +7,7 @@
 import { PIECES } from './registry.js';
 import { BUILTIN_PIECES } from './pieces.js';
 
-export const BAKE_VERSION = 1;
+export const BAKE_VERSION = 2; // 2: outdoor walls stop at the ground (Again Ramayana patch)
 const DB = 'bhava-world', STORE = 'places';
 
 let dbp = null;
