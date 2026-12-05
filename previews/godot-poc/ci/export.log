@@ -1,0 +1,81 @@
+libfontconfig.so.1: cannot open shared object file: No such file or directory
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+ERROR: Unable to load fontconfig, system font support is disabled.
+   at: get_system_font_path (platform/linuxbsd/os_linuxbsd.cpp:843)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/city_far.png-22db69f8b86883e68dc7216d4dbdff5e.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/art/city_far.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/city_mid.png-bde6237a28bee2eb0a6c4cce4457d766.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://assets/art/city_mid.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_far.png-297d49ce4d398f6f9f98cab45bf51560.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://assets/art/forest_far.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_mid.png-8394a4cb7d8476aca6b74f35d0bec02b.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://assets/art/forest_mid.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sky_dawn.png-80817a977a7175ae1e6de71d473867c7.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://assets/art/sky_dawn.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sky_forest.png-942f11dd760805ab4704f66e37685a48.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://assets/art/sky_forest.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bell.wav-c9e8b15c72938ff0cc4247d900f73a2f.sample[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://assets/audio/bell.wav.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/drone.wav-cbcd0ac80cda41308dac929c9ea6d44a.sample[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://assets/audio/drone.wav.import[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pluck.wav-8e51b852508d5e39d3fe339860f51270.sample[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://assets/audio/pluck.wav.import[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pluck_sour.wav-dae7cddde5d34d9425b5380eca835338.sample[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://assets/audio/pluck_sour.wav.import[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/kalam-400.woff2-243db11debfeabb42d2b01292793f47a.fontdata[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/kalam-400.woff2.import[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/kalam-700.woff2-1cc6827080a485b4bf3a8ac144c3630b.fontdata[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/kalam-700.woff2.import[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/yatra-one.woff2-f113495126a55ae6c163aed8933767e1.fontdata[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/yatra-one.woff2.import[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/narada.glb-f9e01f49811c7104402b874acf04f006.scn[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://assets/narada.glb.import[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/narada_Color.jpg-ecfa283b922c124689e3c81080186580.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://assets/narada_Color.jpg.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://scripts/backdrop.gdshader[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://scripts/level.gdc[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gdc[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://scripts/outline.gdshader[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://scripts/player.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://scripts/ui.gdc[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://scripts/water.gdshader[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://scenes/main.tscn.remap[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://scripts/level.gd.remap[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gd.remap[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://scripts/player.gd.remap[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://scripts/ui.gd.remap[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
