@@ -584,6 +584,8 @@ func _process(delta: float) -> void:
 		player.position = Vector3(checkpoint.x, checkpoint.y + 1.0, 0)
 		player.vel = Vector2.ZERO
 	_update_camera(dt)
+	if autoplay and Engine.get_process_frames() % 300 == 0:
+		print("t=", snappedf(time, 0.1), " x=", snappedf(player.position.x, 0.1), " y=", snappedf(player.position.y, 0.1), " ", player.state)
 	if autoplay and time > 300.0:
 		print("AUTOPLAY STUCK at x=", player.position.x, " y=", player.position.y, " state=", player.state)
 		get_tree().quit(1)
@@ -640,14 +642,14 @@ func _auto_input() -> Dictionary:
 			inp.y = 1.0
 			inp.x = 0.0 if absf(px - 50.0) < 0.2 else signf(50.0 - px)
 			return inp
-	if player.on_ground:
+	# hop obstacles: hold jump for a moment, then let go so the next jump is a fresh press
+	auto_jump_hold = maxf(auto_jump_hold - 1.0 / 60.0, -1.0)
+	if player.on_ground and auto_jump_hold <= -0.08:
 		for s in level.solids:
 			var r: Rect2 = s.rect
 			if s.oneway:
 				continue
 			if r.position.x > px + 0.2 and r.position.x < px + 1.8 and r.end.y > py + 0.3 and r.end.y < py + 3.5:
-				auto_jump_hold = 0.35
-	if auto_jump_hold > 0.0:
-		auto_jump_hold -= 1.0 / 60.0
-		inp.jump = true
+				auto_jump_hold = 0.4
+	inp.jump = auto_jump_hold > 0.0
 	return inp

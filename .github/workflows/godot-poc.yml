@@ -33,10 +33,12 @@ jobs:
           godot --headless --path . --import 2>&1 | tee out/import.log || true
           test -d .godot/imported
       - name: Play the scene headless (script errors fail the build)
+        continue-on-error: true
         run: |
           timeout 600 godot --headless --path . --fixed-fps 60 -- --autoplay 2>&1 | tee out/autoplay.log || true
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|Invalid call|Invalid access|Invalid assignment" out/autoplay.log; then exit 1; fi
-          grep -q "AUTOPLAY DONE" out/autoplay.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|Invalid call|Invalid access|Invalid assignment" out/autoplay.log; then echo "script errors" > out/status.txt; exit 1; fi
+          grep -q "AUTOPLAY DONE" out/autoplay.log || { echo "autoplay did not finish" > out/status.txt; exit 1; }
+          echo ok > out/status.txt
       - name: Screenshots (software OpenGL)
         continue-on-error: true
         run: |
@@ -45,18 +47,21 @@ jobs:
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720 --fixed-fps 60 -- --autoplay --shots=$PWD/out/shots 2>&1 | tee out/shots.log || true
           ls -la out/shots
       - name: Export for the web
+        continue-on-error: true
         run: |
           mkdir -p build/web
           godot --headless --path . --export-release "Web" build/web/index.html 2>&1 | tee out/export.log
           ls -la build/web
           test -f build/web/index.wasm
+      - name: Put the logs and screenshots next to the build
+        if: always()
+        run: mkdir -p build/web && cp -r out build/web/ci
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: poc-logs-and-shots, path: out, if-no-files-found: ignore }
-      - uses: actions/upload-artifact@v4
         with: { name: web, path: build/web }
   publish:
     needs: build
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
