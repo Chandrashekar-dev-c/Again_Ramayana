@@ -30,7 +30,3 @@ t=70.0 x=186.1 y=-3.0 idle
 t=75.0 x=186.1 y=-3.0 idle
 shot 09_end_card at x=186.1
 AUTOPLAY DONE in 76.1 s
-WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 1 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
