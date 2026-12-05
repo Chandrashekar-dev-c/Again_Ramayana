@@ -205,13 +205,9 @@ func step(dt: float, inp: Dictionary, level) -> void:
 			state = "climb"
 			x += vel.x * dt
 			y = clampf(y + vel.y * dt, zone.position.y, zone.end.y - 0.3)
-			# step off the top of a ladder onto a platform
-			for s in solids:
-				var r: Rect2 = s.rect
-				if s.oneway and absf(y - r.end.y) < 0.3 and x > r.position.x and x < r.end.x and inp.y >= 0:
-					y = r.end.y
-					if inp.x != 0:
-						climbing = false
+			# at the top of the ladder, step off sideways onto the platform there
+			if y >= zone.end.y - 0.35 and inp.x != 0:
+				climbing = false
 			position.x = x
 			position.y = y
 			_collide_y(solids, y)
