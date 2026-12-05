@@ -286,13 +286,13 @@ func _build() -> void:
 		var forest := Node3D.new()
 		add_child(town)
 		add_child(forest)
-		var hh := 3.0 + fmod(idx * 1.7, 3.5)
-		var col: Color = [Color(0.93, 0.8, 0.62), Color(0.85, 0.55, 0.45), Color(0.7, 0.75, 0.82), Color(0.95, 0.88, 0.7)][idx % 4]
-		box(bx, -3.0, bx + 4.6, -3.0 + hh, -7.0, -4.0, col, town)
-		box(bx + 0.6, -3.0 + hh - 1.4, bx + 1.4, -3.0 + hh - 0.5, -3.99, -3.95, Color(0.3, 0.22, 0.2), town)
-		box(bx + 2.6, -3.0 + hh - 1.4, bx + 3.4, -3.0 + hh - 0.5, -3.99, -3.95, Color(0.3, 0.22, 0.2), town)
+		var hh := 2.2 + fmod(idx * 1.7, 2.6)
+		var col: Color = [Color(0.8, 0.6, 0.5), Color(0.72, 0.46, 0.42), Color(0.62, 0.58, 0.66), Color(0.84, 0.7, 0.54)][idx % 4]
+		box(bx, -3.0, bx + 4.6, -3.0 + hh, -11.0, -8.0, col, town)
+		box(bx + 0.6, -3.0 + hh - 1.2, bx + 1.4, -3.0 + hh - 0.5, -7.99, -7.95, Color(0.95, 0.7, 0.4), town)
+		box(bx + 2.6, -3.0 + hh - 1.2, bx + 3.4, -3.0 + hh - 0.5, -7.99, -7.95, Color(0.3, 0.22, 0.2), town)
 		if idx % 3 == 0:
-			cyl(bx + 2.3, -3.0 + hh, -3.0 + hh + 2.2, -5.5, 0.04, Color(0.2, 0.2, 0.2), town)  # antenna
+			cyl(bx + 2.3, -3.0 + hh, -3.0 + hh + 1.8, -9.5, 0.04, Color(0.2, 0.2, 0.2), town)  # antenna
 		cyl(bx + 2.3, -3.0, -3.0 + hh * 0.6, -5.5, 0.22, Color(0.36, 0.24, 0.16), forest)
 		for k in 3:
 			var leaf := MeshInstance3D.new()

@@ -45,6 +45,13 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
+	# The fade sits under every label, so title cards and prompts stay readable over it
+	fade = ColorRect.new()
+	fade.color = Color(0.1, 0.05, 0.04, 1)
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(fade)
+
 	# Subtitles
 	sub_panel = PanelContainer.new()
 	var sb := StyleBoxFlat.new()
@@ -123,11 +130,6 @@ func _ready() -> void:
 
 	_build_touch(root)
 
-	fade = ColorRect.new()
-	fade.color = Color(0.1, 0.05, 0.04, 1)
-	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(fade)
 
 	touch_enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile")
 	touch_root.visible = touch_enabled

@@ -555,7 +555,7 @@ func _hook() -> void:
 	tw3.tween_property(ui.title, "modulate:a", 1.0, 1.0)
 	ui.caption.text = "Scene 1 · look-and-feel test\nNext: Valmiki's ashram"
 	ui.caption.modulate.a = 1.0
-	ui.caption.offset_top = 420
+	ui.caption.offset_top = 520
 	ui.set_prompt("Press Space to play again.", "Tap JUMP to play again.")
 	await wait(1.2)
 	shot("09_end_card")
