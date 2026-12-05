@@ -14,18 +14,23 @@ t=20.0 x=27.0 y=2.4 idle
 shot 03_market_tv at x=29.0
 t=25.0 x=49.8 y=5.1 climb
 shot 04_hoarding at x=49.8
-t=30.0 x=49.8 y=9.6 climb
-t=35.0 x=49.8 y=9.6 climb
-t=40.0 x=49.8 y=9.6 climb
-t=45.0 x=49.8 y=9.6 climb
-t=50.0 x=49.8 y=9.6 climb
-t=55.0 x=49.8 y=9.6 climb
-t=60.0 x=49.8 y=9.6 climb
-t=65.0 x=49.8 y=9.6 climb
-t=70.0 x=49.8 y=9.6 climb
-t=75.0 x=49.8 y=9.6 climb
-t=80.0 x=49.8 y=9.6 climb
-t=85.0 x=49.8 y=9.6 climb
-t=90.0 x=49.8 y=9.6 climb
-t=95.0 x=49.8 y=9.6 climb
-t=100.0 x=49.8 y=9.6 climb
+t=30.0 x=70.0 y=0.0 freeze
+shot 05_again_ramayana at x=70.0
+shot 06_freeze at x=70.0
+t=35.0 x=82.3 y=-1.2 freeze
+t=40.0 x=100.1 y=-3.0 freeze
+t=45.0 x=114.9 y=-3.0 run
+shot 07_repaint_run at x=136.0
+t=50.0 x=147.4 y=-3.0 run
+t=55.0 x=179.9 y=-3.0 run
+t=60.0 x=186.1 y=-3.0 idle
+t=65.0 x=186.1 y=-3.0 idle
+shot 08_forest at x=186.1
+t=70.0 x=186.1 y=-3.0 idle
+t=75.0 x=186.1 y=-3.0 idle
+shot 09_end_card at x=186.1
+AUTOPLAY DONE in 76.1 s
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

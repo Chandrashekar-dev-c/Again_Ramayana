@@ -9,27 +9,42 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 [  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
 [92m[ DONE ][39m [1mfirst_scan_filesystem[22m
 [0m
-[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (4 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (9 steps)[39m[0m
 [   0% ] [90m[1m_update_scan_actions[22m | 01_temple_wall.png[39m[0m
-[  20% ] [90m[1m_update_scan_actions[22m | 02_marigolds.png[39m[0m
-[  40% ] [90m[1m_update_scan_actions[22m | 03_market_tv.png[39m[0m
-[  60% ] [90m[1m_update_scan_actions[22m | 04_hoarding.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | 02_marigolds.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | 03_market_tv.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | 04_hoarding.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 05_again_ramayana.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | 06_freeze.png[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | 07_repaint_run.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | 08_forest.png[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | 09_end_card.png[39m[0m
 [92m[ DONE ][39m [1m_update_scan_actions[22m
 [0m
-[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (4 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (9 steps)[39m[0m
 [   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
 [   0% ] [90m[1mreimport[22m | 01_temple_wall.png[39m[0m
-[  20% ] [90m[1mreimport[22m | 02_marigolds.png[39m[0m
-[  40% ] [90m[1mreimport[22m | 03_market_tv.png[39m[0m
-[  60% ] [90m[1mreimport[22m | 04_hoarding.png[39m[0m
-[  80% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[  10% ] [90m[1mreimport[22m | 02_marigolds.png[39m[0m
+[  20% ] [90m[1mreimport[22m | 03_market_tv.png[39m[0m
+[  30% ] [90m[1mreimport[22m | 04_hoarding.png[39m[0m
+[  40% ] [90m[1mreimport[22m | 05_again_ramayana.png[39m[0m
+[  50% ] [90m[1mreimport[22m | 06_freeze.png[39m[0m
+[  60% ] [90m[1mreimport[22m | 07_repaint_run.png[39m[0m
+[  70% ] [90m[1mreimport[22m | 08_forest.png[39m[0m
+[  80% ] [90m[1mreimport[22m | 09_end_card.png[39m[0m
+[  90% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
 [92m[ DONE ][39m [1mreimport[22m
 [0m
-[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (4 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (9 steps)[39m[0m
 [   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
 [92m[ DONE ][39m [1mreimport[22m
 [0m
@@ -38,47 +53,57 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 [   1% ] [90m[1msavepack[22m | Storing File: res://assets/art/city_far.png.import[39m[0m
 [   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/city_mid.png-bde6237a28bee2eb0a6c4cce4457d766.ctex[39m[0m
 [   4% ] [90m[1msavepack[22m | Storing File: res://assets/art/city_mid.png.import[39m[0m
-[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_far.png-297d49ce4d398f6f9f98cab45bf51560.ctex[39m[0m
-[   8% ] [90m[1msavepack[22m | Storing File: res://assets/art/forest_far.png.import[39m[0m
-[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_mid.png-8394a4cb7d8476aca6b74f35d0bec02b.ctex[39m[0m
-[  12% ] [90m[1msavepack[22m | Storing File: res://assets/art/forest_mid.png.import[39m[0m
-[  15% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sky_dawn.png-80817a977a7175ae1e6de71d473867c7.ctex[39m[0m
-[  15% ] [90m[1msavepack[22m | Storing File: res://assets/art/sky_dawn.png.import[39m[0m
-[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sky_forest.png-942f11dd760805ab4704f66e37685a48.ctex[39m[0m
-[  19% ] [90m[1msavepack[22m | Storing File: res://assets/art/sky_forest.png.import[39m[0m
-[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bell.wav-c9e8b15c72938ff0cc4247d900f73a2f.sample[39m[0m
-[  23% ] [90m[1msavepack[22m | Storing File: res://assets/audio/bell.wav.import[39m[0m
-[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/drone.wav-cbcd0ac80cda41308dac929c9ea6d44a.sample[39m[0m
-[  26% ] [90m[1msavepack[22m | Storing File: res://assets/audio/drone.wav.import[39m[0m
-[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pluck.wav-8e51b852508d5e39d3fe339860f51270.sample[39m[0m
-[  30% ] [90m[1msavepack[22m | Storing File: res://assets/audio/pluck.wav.import[39m[0m
-[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pluck_sour.wav-dae7cddde5d34d9425b5380eca835338.sample[39m[0m
-[  33% ] [90m[1msavepack[22m | Storing File: res://assets/audio/pluck_sour.wav.import[39m[0m
-[  37% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/kalam-400.woff2-243db11debfeabb42d2b01292793f47a.fontdata[39m[0m
-[  37% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/kalam-400.woff2.import[39m[0m
-[  40% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/kalam-700.woff2-1cc6827080a485b4bf3a8ac144c3630b.fontdata[39m[0m
-[  40% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/kalam-700.woff2.import[39m[0m
-[  44% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/yatra-one.woff2-f113495126a55ae6c163aed8933767e1.fontdata[39m[0m
-[  44% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/yatra-one.woff2.import[39m[0m
-[  48% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/narada.glb-f9e01f49811c7104402b874acf04f006.scn[39m[0m
-[  48% ] [90m[1msavepack[22m | Storing File: res://assets/narada.glb.import[39m[0m
-[  51% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/narada_Color.jpg-ecfa283b922c124689e3c81080186580.ctex[39m[0m
-[  51% ] [90m[1msavepack[22m | Storing File: res://assets/narada_Color.jpg.import[39m[0m
-[  55% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/01_temple_wall.png-7c2d949f9adc965ad7660b9cce496447.ctex[39m[0m
-[  55% ] [90m[1msavepack[22m | Storing File: res://out/shots/01_temple_wall.png.import[39m[0m
-[  59% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/02_marigolds.png-4be5c39fb029da4278c4cdc4c4efebd3.ctex[39m[0m
-[  59% ] [90m[1msavepack[22m | Storing File: res://out/shots/02_marigolds.png.import[39m[0m
-[  62% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/03_market_tv.png-ebd7b0e4c7960f8b441c30361d7e8ca9.ctex[39m[0m
-[  62% ] [90m[1msavepack[22m | Storing File: res://out/shots/03_market_tv.png.import[39m[0m
-[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/04_hoarding.png-e53fbde066d63067d9936e4ea0cb19e2.ctex[39m[0m
-[  66% ] [90m[1msavepack[22m | Storing File: res://out/shots/04_hoarding.png.import[39m[0m
-[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
-[  73% ] [90m[1msavepack[22m | Storing File: res://scripts/backdrop.gdshader[39m[0m
-[  76% ] [90m[1msavepack[22m | Storing File: res://scripts/level.gdc[39m[0m
-[  80% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gdc[39m[0m
-[  84% ] [90m[1msavepack[22m | Storing File: res://scripts/outline.gdshader[39m[0m
-[  87% ] [90m[1msavepack[22m | Storing File: res://scripts/player.gdc[39m[0m
-[  91% ] [90m[1msavepack[22m | Storing File: res://scripts/ui.gdc[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_far.png-297d49ce4d398f6f9f98cab45bf51560.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://assets/art/forest_far.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_mid.png-8394a4cb7d8476aca6b74f35d0bec02b.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://assets/art/forest_mid.png.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sky_dawn.png-80817a977a7175ae1e6de71d473867c7.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://assets/art/sky_dawn.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sky_forest.png-942f11dd760805ab4704f66e37685a48.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://assets/art/sky_forest.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bell.wav-c9e8b15c72938ff0cc4247d900f73a2f.sample[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://assets/audio/bell.wav.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/drone.wav-cbcd0ac80cda41308dac929c9ea6d44a.sample[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://assets/audio/drone.wav.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pluck.wav-8e51b852508d5e39d3fe339860f51270.sample[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://assets/audio/pluck.wav.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pluck_sour.wav-dae7cddde5d34d9425b5380eca835338.sample[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://assets/audio/pluck_sour.wav.import[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/kalam-400.woff2-243db11debfeabb42d2b01292793f47a.fontdata[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/kalam-400.woff2.import[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/kalam-700.woff2-1cc6827080a485b4bf3a8ac144c3630b.fontdata[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/kalam-700.woff2.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/yatra-one.woff2-f113495126a55ae6c163aed8933767e1.fontdata[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/yatra-one.woff2.import[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/narada.glb-f9e01f49811c7104402b874acf04f006.scn[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://assets/narada.glb.import[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/narada_Color.jpg-ecfa283b922c124689e3c81080186580.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://assets/narada_Color.jpg.import[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/01_temple_wall.png-7c2d949f9adc965ad7660b9cce496447.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://out/shots/01_temple_wall.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/02_marigolds.png-4be5c39fb029da4278c4cdc4c4efebd3.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://out/shots/02_marigolds.png.import[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/03_market_tv.png-ebd7b0e4c7960f8b441c30361d7e8ca9.ctex[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://out/shots/03_market_tv.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/04_hoarding.png-e53fbde066d63067d9936e4ea0cb19e2.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://out/shots/04_hoarding.png.import[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/05_again_ramayana.png-5002fb708157b8a6016e758d73c6854a.ctex[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://out/shots/05_again_ramayana.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/06_freeze.png-ec67723144db8748175fd7e8fd9de153.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://out/shots/06_freeze.png.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/07_repaint_run.png-e96dfa1d8ca977291cca84f292421203.ctex[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://out/shots/07_repaint_run.png.import[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/08_forest.png-99ce875c132d06776db6a52e9dd86ccd.ctex[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://out/shots/08_forest.png.import[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/09_end_card.png-2912ed0ce64c38b6399b564e41a20991.ctex[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://out/shots/09_end_card.png.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://scripts/backdrop.gdshader[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://scripts/level.gdc[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gdc[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://scripts/outline.gdshader[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://scripts/player.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://scripts/ui.gdc[39m[0m
 [  95% ] [90m[1msavepack[22m | Storing File: res://scripts/water.gdshader[39m[0m
 [  95% ] [90m[1msavepack[22m | Storing File: res://scenes/main.tscn.remap[39m[0m
 [  95% ] [90m[1msavepack[22m | Storing File: res://scripts/level.gd.remap[39m[0m
