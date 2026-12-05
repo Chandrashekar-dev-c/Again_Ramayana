@@ -11,7 +11,7 @@ uniform float edge = -1.0;
 uniform vec3 tint = vec3(1.0);
 
 void fragment() {
-	vec2 uv = vec2(UV.x * tiles + scroll, UV.y);
+	vec2 uv = vec2(UV.x * tiles + scroll, clamp(UV.y, 0.004, 0.996));
 	vec4 a = texture(tex_a, uv);
 	vec4 b = texture(tex_b, uv);
 	float wobble = sin(SCREEN_UV.y * 37.0) * 0.006 + sin(SCREEN_UV.y * 11.0 + 2.0) * 0.014;

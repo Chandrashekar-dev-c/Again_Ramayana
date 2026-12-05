@@ -43,8 +43,8 @@ jobs:
         continue-on-error: true
         run: |
           apt-get update -qq && apt-get install -y -qq xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 libxcursor1 libxinerama1 libxrandr2 libxi6 libxext6 libxrender1 libx11-6 libxkbcommon0 libxkbcommon-x11-0 libfontconfig1 libasound2t64 libpulse0 > /dev/null
-          mkdir -p out/shots
-          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --display-driver x11 --audio-driver Dummy --rendering-driver opengl3 --resolution 1280x720 --fixed-fps 60 -- --autoplay --shots=$PWD/out/shots 2>&1 | tee out/shots.log || true
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --display-driver x11 --audio-driver Dummy --rendering-driver opengl3 --resolution 1280x720 --fixed-fps 60 -- --autoplay --shots=/tmp/shots 2>&1 | tee out/shots.log || true
+          mkdir -p out/shots && cp /tmp/shots/*.png out/shots/ || true
           ls -la out/shots
       - name: Export for the web
         continue-on-error: true

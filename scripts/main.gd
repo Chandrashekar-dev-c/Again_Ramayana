@@ -52,6 +52,7 @@ func _ready() -> void:
 			autoplay = true
 		elif a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+			DirAccess.make_dir_recursive_absolute(shots_dir)
 	rng.seed = 7
 	_environment()
 	level = LevelScript.new()
@@ -80,22 +81,23 @@ func _environment() -> void:
 	env.background_color = Color(0.93, 0.66, 0.6)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.66, 0.52, 0.6)
-	env.ambient_light_energy = 0.75
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.05
 	env.glow_enabled = true
-	env.glow_intensity = 0.5
+	env.glow_intensity = 0.35
 	env.glow_bloom = 0.05
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.95, 0.72, 0.66)
-	env.fog_density = 0.004
+	env.fog_density = 0.0025
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.08
+	env.adjustment_saturation = 1.15
+	env.adjustment_contrast = 1.1
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1.0, 0.8, 0.62)
-	sun.light_energy = 1.25
+	sun.light_energy = 1.35
 	sun.rotation_degrees = Vector3(-32, 58, 0)
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 45.0
@@ -118,9 +120,9 @@ func _camera() -> void:
 	cam.make_current()
 	var sky_a: Texture2D = load("res://assets/art/sky_dawn.png")
 	var sky_b: Texture2D = load("res://assets/art/sky_forest.png")
-	_backdrop(sky_a, sky_b, 95.0, 1.0, 0.0, 2.0, 0.0006)
-	_backdrop(load("res://assets/art/city_far.png"), load("res://assets/art/forest_far.png"), 70.0, 0.5, -0.14, 4.0, 0.0035)
-	_backdrop(load("res://assets/art/city_mid.png"), load("res://assets/art/forest_mid.png"), 45.0, 0.55, -0.24, 4.0, 0.008)
+	_backdrop(sky_a, sky_b, 95.0, 1.0, 0.5, 0.0, 2.0, 0.0006)
+	_backdrop(load("res://assets/art/city_far.png"), load("res://assets/art/forest_far.png"), 70.0, 0.42, 0.86, -0.22, 4.0, 0.0035)
+	_backdrop(load("res://assets/art/city_mid.png"), load("res://assets/art/forest_mid.png"), 45.0, 0.5, 0.93, -0.34, 4.0, 0.008)
 	# drifting dust and petals in the dawn light
 	var motes := CPUParticles3D.new()
 	motes.amount = 50
@@ -145,8 +147,11 @@ func _camera() -> void:
 	motes.position = Vector3(0, 0, -12)
 	cam.add_child(motes)
 
-func _backdrop(a: Texture2D, b: Texture2D, dist: float, hfrac: float, yoff: float, tex_aspect: float, factor: float) -> void:
-	var full_h := 2.0 * dist * tan(deg_to_rad(cam.fov * 0.5)) * 1.3
+# hfrac: layer height as a share of the screen; base: where the painted skyline's foot sits in the texture
+# (0 top, 1 bottom); at: where on screen that foot goes (-0.5 bottom edge, 0 centre, 0.5 top edge).
+func _backdrop(a: Texture2D, b: Texture2D, dist: float, hfrac: float, base: float, at: float, tex_aspect: float, factor: float) -> void:
+	var view_h := 2.0 * dist * tan(deg_to_rad(cam.fov * 0.5))
+	var full_h := view_h * 1.3
 	var w := full_h * 2.7
 	var h := full_h * hfrac
 	var mi := MeshInstance3D.new()
@@ -161,7 +166,7 @@ func _backdrop(a: Texture2D, b: Texture2D, dist: float, hfrac: float, yoff: floa
 	m.set_shader_parameter("edge", -1.0)
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = Vector3(0, yoff * full_h, -dist)
+	mi.position = Vector3(0, at * view_h + h * (base - 0.5), -dist)
 	cam.add_child(mi)
 	backdrops.append({"mat": m, "factor": factor})
 
@@ -195,6 +200,10 @@ func clang() -> void:
 
 func say(who: String, text: String) -> void:
 	lines.append([who, text])
+
+# A new story beat: drop older lines still waiting, so what's said matches what's on screen.
+func beat() -> void:
+	lines.clear()
 
 func lines_done() -> bool:
 	return lines.is_empty() and line_t <= 0.0
@@ -325,14 +334,17 @@ func _triggers() -> void:
 	var y: float = player.position.y
 	if x > 9.0 and not flags.has("market"):
 		flags["market"] = true
+		beat()
 		say("Father", "…and the Pushpaka Vimana had everything. Even wifi.")
 		say("Narada", "It did not have wifi. I've been on it. Terrible legroom.")
 	if x > 29.0 and y > 3.0 and not flags.has("tv"):
 		flags["tv"] = true
+		beat()
 		say("Narada", "That monkey is me. I'll be on four channels by noon, and none of them will get my name right.")
 		shot("03_market_tv")
 	if y > 9.3 and x > 47.0 and x < 57.0 and not flags.has("hoarding"):
 		flags["hoarding"] = true
+		beat()
 		say("Narada", "He built one toilet.")
 		say("Narada", "The river has looked after this town for ten thousand years and never once put up a poster.")
 		shot("04_hoarding")
@@ -350,6 +362,7 @@ func _triggers() -> void:
 		_hook()
 
 func _title_gag() -> void:
+	beat()
 	say("Boy", "…and Rohan got the new phone, and his dad also got him the game, and his sister also got…")
 	await until_lines_done()
 	var gm: Node3D = level.get_node("Grandmother")
@@ -361,6 +374,7 @@ func _title_gag() -> void:
 	say("Narada", "Rude. Accurate, about the boy.")
 
 func _girl() -> void:
+	beat()
 	var girl: Node3D = level.get_node("Girl")
 	gate_freeze = true
 	player.vel.x = 0.0
@@ -591,9 +605,9 @@ func _process(delta: float) -> void:
 		get_tree().quit(1)
 
 func _update_camera(dt: float) -> void:
-	var target := Vector3(player.position.x + player.face * 2.2, player.position.y + 2.3, 19.0)
+	var target := Vector3(player.position.x + player.face * 1.8, player.position.y + 1.9, 13.5)
 	if not player.controlled and player.position.y > 5.0:
-		target = Vector3(-3.5, 7.6, 17.0)  # the opening shot: Narada on the temple wall, the bell above
+		target = Vector3(-3.6, 7.4, 14.0)  # the opening shot: Narada on the temple wall, the bell above
 	cam_pos = cam_pos.lerp(target, minf(1.0, dt * 3.0))
 	shake = maxf(shake - dt * 0.8, 0.0)
 	var jitter := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), 0) * shake * 0.5
@@ -632,7 +646,7 @@ func _auto_input() -> Dictionary:
 				inp.x = 0.0
 				inp.freeze = true
 				return inp
-	if player.hanging or player.climbing:
+	if player.hanging or (player.climbing and py < 9.5):
 		inp.y = 1.0
 		inp.x = 0.0
 	if not auto_scaffold_done and px > 48.6 and px < 51.0:

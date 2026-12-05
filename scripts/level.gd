@@ -13,10 +13,10 @@ var font_hand: Font
 var bell: Node3D
 var basket: Node3D
 
-const STONE := Color(0.86, 0.66, 0.5)
-const STONE_DARK := Color(0.66, 0.46, 0.38)
-const GROUND := Color(0.6, 0.42, 0.34)
-const GHAT := Color(0.8, 0.68, 0.56)
+const STONE := Color(0.84, 0.6, 0.42)
+const STONE_DARK := Color(0.6, 0.38, 0.3)
+const GROUND := Color(0.56, 0.36, 0.28)
+const GHAT := Color(0.78, 0.62, 0.48)
 const WOOD := Color(0.55, 0.34, 0.2)
 const SIL := Color(0.25, 0.14, 0.17)
 
@@ -122,7 +122,7 @@ func _build() -> void:
 	solid(205, -6, 207, 20, Color(0, 0, 0, 0))
 
 	# --- 1. The temple wall where Narada sits, with the bell above him
-	solid(-14, -1, 76, 0, GROUND, false, -3.0, 1.5)
+	solid(-14, -14, 76, 0, GROUND, false, -3.0, 1.5)
 	solid(-8, 0, -1, 6, STONE)
 	for i in 7:  # crenellations
 		box(-7.8 + i * 1.0, 6, -7.4 + i * 1.0, 6.45, -1.5, -0.6, STONE_DARK)
@@ -237,8 +237,13 @@ func _build() -> void:
 	face.position = Vector3(57.5, 10.0, -1.3)
 	face.material_override = mat(Color(0.86, 0.62, 0.45))
 	add_child(face)
-	box(56.2, 9.0, 58.8, 9.25, -1.06, -1.0, Color(0.95, 0.95, 0.95))  # the smile
-	label("New public toilet,\nthanks to me", Vector3(53.3, 10.0, -1.35), 56, Color(0.15, 0.25, 0.5), font_title, 0)
+	box(56.0, 9.0, 59.0, 9.3, -1.06, -1.0, Color(0.98, 0.98, 0.95))  # the smile
+	box(55.9, 9.35, 59.1, 9.75, -1.07, -1.02, Color(0.15, 0.1, 0.08))  # moustache
+	box(56.3, 10.6, 56.9, 11.0, -1.06, -1.0, Color(0.15, 0.1, 0.08))  # eyes
+	box(58.1, 10.6, 58.7, 11.0, -1.06, -1.0, Color(0.15, 0.1, 0.08))
+	box(55.6, 11.6, 59.4, 12.4, -1.08, -1.03, Color(0.12, 0.08, 0.06))  # hair
+	box(56.4, 6.8, 58.6, 8.0, -1.4, -1.3, Color(1, 1, 1))  # collar
+	label("New public toilet,\nthanks to me", Vector3(53.2, 11.2, -1.35), 52, Color(0.15, 0.25, 0.5), font_title, 0)
 
 	# --- 4. The grandmother's step
 	solid(61.5, 0, 67.5, 0.45, GHAT)
@@ -254,8 +259,8 @@ func _build() -> void:
 	# --- 5. The ghat steps down to the river, full of children playing statues
 	for i in 5:
 		var x0 := 76.0 + i * 5.0
-		solid(x0, -6, x0 + 5.0, -0.6 * (i + 1), GHAT.darkened(i * 0.03), false, -3.0, 1.5)
-	solid(101, -6, 205, -3.0, GROUND.lightened(0.05), false, -3.0, 1.0)
+		solid(x0, -16, x0 + 5.0, -0.6 * (i + 1), GHAT.darkened(i * 0.03), false, -3.0, 1.5)
+	solid(101, -16, 205, -3.0, GROUND.lightened(0.05), false, -3.0, 1.0)
 	for cx in [83.0, 92.0, 99.5]:
 		var c := person(cx, ground_below(cx, 5), -0.3, 1.1)
 		children_nodes.append(c)
