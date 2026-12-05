@@ -1,19 +1,31 @@
-libfontconfig.so.1: cannot open shared object file: No such file or directory
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-libXcursor.so.1: cannot open shared object file: No such file or directory
-ERROR: Can't load XCursor dynamically.
-   at: DisplayServerX11 (platform/linuxbsd/x11/display_server_x11.cpp:6853)
-WARNING: Display driver x11 failed, falling back to wayland.
-     at: setup2 (main/main.cpp:3380)
-libwayland-cursor.so.0: cannot open shared object file: No such file or directory
-WARNING: Can't load the Wayland cursor library.
-     at: init (platform/linuxbsd/wayland/wayland_thread.cpp:5536)
-ERROR: Could not initialize the Wayland thread.
-   at: DisplayServerWayland (platform/linuxbsd/wayland/display_server_wayland.cpp:2296)
-ERROR: Can't create the Wayland display server.
-   at: create_func (platform/linuxbsd/wayland/display_server_wayland.cpp:2264)
-ERROR: Unable to create DisplayServer, all display drivers failed.
-Use "--headless" command line argument to run the engine in headless mode if this is desired (e.g. for continuous integration).
-   at: setup2 (main/main.cpp:3390)
-WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-     at: cleanup (core/object/object.cpp:2536)
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+Narada animations: ["walk_001"]
+t=0.0 x=-4.0 y=6.0 idle
+shot 01_temple_wall at x=-4.0
+t=5.0 x=-4.0 y=6.0 idle
+t=10.0 x=-4.0 y=6.0 idle
+t=15.0 x=2.7 y=0.9 float
+shot 02_marigolds at x=3.2
+t=20.0 x=27.0 y=2.4 idle
+shot 03_market_tv at x=29.0
+t=25.0 x=49.8 y=5.1 climb
+shot 04_hoarding at x=49.8
+t=30.0 x=49.8 y=9.6 climb
+t=35.0 x=49.8 y=9.6 climb
+t=40.0 x=49.8 y=9.6 climb
+t=45.0 x=49.8 y=9.6 climb
+t=50.0 x=49.8 y=9.6 climb
+t=55.0 x=49.8 y=9.6 climb
+t=60.0 x=49.8 y=9.6 climb
+t=65.0 x=49.8 y=9.6 climb
+t=70.0 x=49.8 y=9.6 climb
+t=75.0 x=49.8 y=9.6 climb
+t=80.0 x=49.8 y=9.6 climb
+t=85.0 x=49.8 y=9.6 climb
+t=90.0 x=49.8 y=9.6 climb
+t=95.0 x=49.8 y=9.6 climb
+t=100.0 x=49.8 y=9.6 climb
